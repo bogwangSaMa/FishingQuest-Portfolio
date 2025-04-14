@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: FishDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::FishDatabase
+  fishInfos:
+  - fishName: "\uACE0\uB4F1\uC5B4"
+    description: '-'
+    catchProbability: 50
+    fishType: '-'
+    hp: 1000
+    fishImage: {fileID: -9192638271177797499, guid: 6450ef149ab4df14188dacdebef6f877, type: 3}
+  - fishName: "\uB18D\uC5B4"
+    description: '-'
+    catchProbability: 50
+    fishType: '-'
+    hp: 5000
+    fishImage: {fileID: 3341038579246827153, guid: 227f5294a17788643a11629d045da42b, type: 3}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: SpotInfoDB
+  m_EditorClassIdentifier: Assembly-CSharp::SpotInfoDatabase
+  spotInfos:
+  - id: test_fishing
+    spotName: "\uB09A\uC2DC\uD130"
+    description: "\uB09A\uC2DC\uD130\uC785\uB2C8\uB2E4."
+    sceneToLoad: FishingScene
+    spotImage: {fileID: 214582040267025251, guid: 9b0709a355dd0ee4ebd19289c481816d, type: 3}
+  - id: test_town
+    spotName: "\uB9C8\uC744"
+    description: "\uB9C8\uC744\uC785\uB2C8\uB2E4."
+    sceneToLoad: TownScene
+    spotImage: {fileID: 5260750666308694636, guid: 223394b8c464de84db98f2398dbcc3c7, type: 3}
