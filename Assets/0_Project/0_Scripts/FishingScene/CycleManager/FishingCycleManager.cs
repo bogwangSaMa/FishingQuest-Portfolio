@@ -33,12 +33,14 @@ public class FishingCycleManager : MonoBehaviour
     public float BaitingElapsedTime => baitingElapsedTime;
 
     [Header("매니저/데이터 참조")]
-    [SerializeField] private BaitManager baitManager;
+    [SerializeField] public BaitManager baitManager;
     [SerializeField] private FishingCalculator calculator;
     [SerializeField] private RewardUIController rewardUI;
     [SerializeField] public FightingUIController fightingUI;
+    [SerializeField] public EnergyUIController energyUIController;
+    [SerializeField] public SkillButtonController skillButtonController;
+    [SerializeField] public TensionController tensionController;
 
-    private float finalAttackPower;
     private DamageResolver damageResolver;
     private Coroutine fightingCoroutine;
 
@@ -50,8 +52,8 @@ public class FishingCycleManager : MonoBehaviour
     private void Start()
     {
         currentState = FishingState.Idle;
-        calculator = new FishingCalculator();
-        damageResolver = new DamageResolver(calculator);
+        //calculator = new FishingCalculator();
+        //damageResolver = new DamageResolver(calculator);
 
         FishingEventManager.OnReelPressed += HandleReelPressed;
         FishingEventManager.OnBaitLanded += OnBaitLanded;
@@ -96,23 +98,24 @@ public class FishingCycleManager : MonoBehaviour
 
                 baitingElapsedTime = Time.time - baitingStartTime;
 
-                float baseAttack = 100f;
+                float baseAttack = PlayerManager.Instance.GetFinalAttack();
                 Vector3 baitPos = baitManager.GetCurrentBaitPosition();
 
-                ISkillData skill = new DummySkillData_Bait();
+                SkillSO skill = SkillManager.Instance.GetSkillById("skill_bait"); // 예시 ID
 
                 // 전투용 물고기 선정 및 등록
-                IFishData fish = FishData.GetRandomFish(); // 새 물고기 선택
-                damageResolver.SetCurrentFightingFish(fish); // 내부 currentFish 설정
+                var fish = FishManager.Instance.GetRandomFish(); // 새 물고기 선택
+                DamageResolver.Instance.SetCurrentFightingFish(fish);
 
                 // 데미지 계산 실행
                 StartCoroutine(
-                    damageResolver.ApplySkillDamage(
+                    DamageResolver.Instance.ApplySkillDamage(
+                        this,
                         skill,
                         baseAttack,
                         baitPos,
-                        interval: 0.1f,
-                        isCrit: false
+                        0.1f,
+                        false
                     )
                 );
 
@@ -121,22 +124,35 @@ public class FishingCycleManager : MonoBehaviour
         }
     }
 
-
     private void HandleReelHoldStart()
     {
-        if (currentState != FishingState.Fighting) return;
 
-        if (fightingCoroutine == null)
+        if (currentState == FishingState.Fighting)
         {
-            float baseAttack = 100f;
-            Vector3 pos = baitManager.GetCurrentBaitPosition();
+            var fish = DamageResolver.Instance.GetCurrentFightingFish();
+            if (fish != null)
+            {
+                tensionController.StartReeling(fish.tensionPower);
+            }
 
-            fightingCoroutine = damageResolver.StartFightingLoop(this, baseAttack, pos, () => currentState == FishingState.Fighting);
+            var bait = BaitManager.Instance.GetCurrentBait();
+            bait?.GetComponentInChildren<FishMovementController>()?.SetPulling(true);
+
+            if (fightingCoroutine == null)
+            {
+                Vector3 pos = baitManager.GetCurrentBaitPosition();
+                fightingCoroutine = DamageResolver.Instance.StartFightingLoop(this,() => currentState == FishingState.Fighting);
+            }
         }
     }
 
+
     private void HandleReelHoldEnd()
     {
+        var bait = BaitManager.Instance.GetCurrentBait();
+        bait?.GetComponentInChildren<FishMovementController>()?.SetPulling(false);
+
+        tensionController.StopReeling();
         if (fightingCoroutine != null)
         {
             StopCoroutine(fightingCoroutine);
@@ -178,6 +194,9 @@ public class FishingCycleManager : MonoBehaviour
         currentState = FishingState.Bite;
         baitingStartTime = Time.time;
 
+        var lineCtrl = FindObjectOfType<FishingLineController>();
+        lineCtrl?.SnapToStraight(); // 여기서 줄을 팽팽하게
+
         Debug.Log("[FishingCycleManager] 상태 전환 → Bite");
     }
 
@@ -188,19 +207,23 @@ public class FishingCycleManager : MonoBehaviour
     public void ResetCycle()
     {
         currentState = FishingState.Idle;
-        finalAttackPower = 0f;
+
+        fightingUI.ResetUI();
+        skillButtonController.ResetAllCooldowns();
+        tensionController.ResetTension();
+        energyUIController.ResetEnergy();
         Debug.Log("낚시 사이클 리셋");
     }
 
     /// <summary>
     /// 물고기를 한번에 처리하고 리워드 창을 출력
     /// </summary>
-    public void EnterRewardState(IFishData fish)
+    public void EnterRewardState(FishSO fish)
     {
         fightingUI.Hide();
 
         currentState = FishingState.Reward;
-        Debug.Log($"[FishingCycleManager] 상태 전환 → Reward ({fish.Name})");
+        Debug.Log($"[FishingCycleManager] 상태 전환 → Reward ({fish.fishName})");
 
         // Reward 상태에서만 미끼 회수
         baitManager.RetrieveCurrentBait();
@@ -219,13 +242,16 @@ public class FishingCycleManager : MonoBehaviour
     /// <summary>
     /// Fighting 상태 진입
     /// </summary>
-    public void EnterFightingState(IFishData fish)
+    public void EnterFightingState(FishSO fish)
     {
+        if (currentState == FishingState.Fighting) return;
+
         currentState = FishingState.Fighting;
-        Debug.Log($"[FishingCycleManager] 상태 전환 → Fighting ({fish.Name})");
+        Debug.Log($"[FishingCycleManager] 상태 전환 → Fighting ({fish.fishName})");
 
         fightingUI.Show();
+
+        var bait = baitManager.GetCurrentBait(); // 또는 baitManager.GetCurrentBait()
+        bait.GetComponentInChildren<FishMovementController>()?.Activate();
     }
-
-
 }

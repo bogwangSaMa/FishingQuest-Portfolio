@@ -8,10 +8,10 @@ public class RewardUIController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI rewardText;
     [SerializeField] private Image fishImage; // 나중에 sprite 표시할 때 사용
 
-    public void ShowReward(IFishData fish)
+    public void ShowReward(FishSO fish)
     {
         rewardPanel.SetActive(true);
-        rewardText.text = $"{fish.Name}";
+        rewardText.text = $"{fish.fishName}";
 
         // fish.Sprite가 있다면 여기서 적용 (지금은 생략 가능)
         // fishImage.sprite = fish.Sprite;

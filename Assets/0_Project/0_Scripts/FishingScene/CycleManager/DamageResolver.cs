@@ -1,117 +1,144 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// 데미지를 계산하고 적용하며, 연출(DamageManager)을 호출하는 클래스.
-/// 데미지 수치 계산은 FishingCalculator에게 위임.
-/// 데미지 출력은 DamageManager에게 위임.
-/// 전투용 물고기 상태를 내부에서 관리한다.
-/// </summary>
 public class DamageResolver
 {
-    private readonly FishingCalculator calculator;
+    public static DamageResolver Instance { get; private set; } = new DamageResolver();
 
-    // 전투 대상 물고기
-    private IFishData currentFish;
+    private FishSO currentFish;
     private float currentFishHp;
 
-    public DamageResolver(FishingCalculator calculator)
+    private bool rewardTriggered = false;
+
+    public DamageResolver() { }
+
+    public FishSO GetCurrentFightingFish()
     {
-        this.calculator = calculator;
+        return currentFish;
     }
 
-    /// <summary>
-    /// 스킬 데미지를 다단히트 방식으로 적용 (Bite 상태에서 사용)
-    /// </summary>
     public IEnumerator ApplySkillDamage(
-        ISkillData skill,
+        MonoBehaviour caller,
+        SkillSO skill,
         float baseAttack,
-        Vector3 hitPosition,
+        Vector3 initialHitPosition,
         float interval = 0.1f,
         bool isCrit = false)
     {
-        float totalDamage = baseAttack * skill.DamageMultiplier * skill.HitCount;
-        float damagePerHit = baseAttack * skill.DamageMultiplier;
+        rewardTriggered = false;
 
-        //currentFish = FishData.GetRandomFish();
-        //currentFishHp = currentFish.MaxHP;
+        float damagePerHit = baseAttack * skill.damageMultiplier;
+        Vector3 basePosition = initialHitPosition;
 
-        for (int i = 0; i < skill.HitCount; i++)
+        for (int cast = 0; cast < skill.castCount; cast++)
         {
-            currentFishHp -= damagePerHit;
-
-            DamageManager.Instance?.ShowDamage(
-                hitPosition + new Vector3(0, i * 0.5f, 0),
-                Mathf.RoundToInt(damagePerHit),
-                isCrit
-            );
-
-            UpdateFishHPUI();
-
-            yield return new WaitForSeconds(interval);
+            Vector3 castPosition = basePosition;
+            caller.StartCoroutine(RunCastRoutine(skill, damagePerHit, castPosition, interval, isCrit));
+            yield return new WaitForSeconds(0.2f);
         }
 
-        Debug.Log($"[ApplySkillDamage] Skill {skill.SkillId} → {currentFish.Name}에게 총 {totalDamage} 피해 (남은 HP: {currentFishHp})");
-
-        if (currentFishHp <= 0)
-        {
-            FishingCycleManager.Instance?.EnterRewardState(currentFish);
-        }
-        else
-        {
-            FishingCycleManager.Instance?.EnterFightingState(currentFish);
-        }
+        // ApplySkillDamage는 상태 전환을 하지 않음 (RunCastRoutine이 책임짐)
     }
 
-    /// <summary>
-    /// Fishing 상태에서 릴을 누르고 있는 동안 주기적으로 데미지를 적용.
-    /// </summary>
-    public IEnumerator ApplyFightingDamageLoop(float baseAttack, Vector3 hitPosition, System.Func<bool> isFightingActive)
+    private IEnumerator RunCastRoutine(
+        SkillSO skill,
+        float damagePerHit,
+        Vector3 basePosition,
+        float interval,
+        bool isCrit)
     {
-        float interval = 0.1f;
-
-        while (isFightingActive())
+        for (int hit = 0; hit < skill.hitPerCast; hit++)
         {
-            if (currentFish == null || currentFishHp <= 0)
+            if (currentFishHp <= 0 || rewardTriggered) yield break;
+
+            currentFishHp -= damagePerHit;
+
+            Vector3 currentBaitPos = FishingCycleManager.Instance?.baitManager?.GetCurrentBaitPosition() ?? basePosition;
+            Vector3 damagePosition = currentBaitPos + new Vector3(0, hit * 1.0f, 0);
+
+            DamageManager.Instance?.ShowDamage(
+                damagePosition,
+                Mathf.RoundToInt(damagePerHit),
+                isCrit,
+                riseHeight: 1.5f,
+                duration: 1.0f
+            );
+
+            if (hit == 0)
             {
-                yield break;
+                Debug.Log("스킬 발동됨");
+                HitEffectManager.Instance?.PlayEffect(damagePosition);
             }
-
-            currentFishHp -= baseAttack;
-
-            DamageManager.Instance?.ShowDamage(hitPosition, (int)baseAttack, false);
 
             UpdateFishHPUI();
 
-            if (currentFishHp <= 0)
+            if (currentFishHp <= 0 && !rewardTriggered)
             {
+                rewardTriggered = true;
                 FishingCycleManager.Instance?.EnterRewardState(currentFish);
                 yield break;
             }
 
             yield return new WaitForSeconds(interval);
         }
+
+        // 만약 끝까지 살아있다면 상태를 전환
+        if (!rewardTriggered && currentFishHp > 0)
+        {
+            FishingCycleManager.Instance?.EnterFightingState(currentFish);
+        }
     }
 
-    /// <summary>
-    /// 외부에서 전투용 물고기를 강제로 세팅할 수 있도록 함.
-    /// </summary>
-    public void SetCurrentFightingFish(IFishData fish)
+    public IEnumerator ApplyFightingDamageLoop(System.Func<bool> isFightingActive)
+    {
+        float attackInterval = 0.1f;
+        float playerDamageInterval = 0.5f;
+        float nextPlayerDamageTime = Time.time + playerDamageInterval;
+
+        var fish = GetCurrentFightingFish(); // fishSO
+
+        while (isFightingActive())
+        {
+            // 2. 데미지 처리 (릴 데미지)
+            float attack = PlayerManager.Instance.GetFinalAttack();
+            currentFishHp -= attack;
+
+            // 3. 에너지 게이지 상승
+            FishingCycleManager.Instance?.energyUIController?.UpdateEnergyByReeling(1f);
+
+            Vector3 hitPosition = FishingCycleManager.Instance?.baitManager?.GetCurrentBaitPosition() ?? Vector3.zero;
+
+            // 4. 데미지 숫자 출력
+            DamageManager.Instance?.ShowDamage(hitPosition, Mathf.RoundToInt(attack), false);
+
+            // 5. 물고기 HP UI 업데이트
+            UpdateFishHPUI();
+
+            // 6. 전투 종료 조건
+            if (currentFishHp <= 0)
+            {
+                FishingCycleManager.Instance?.EnterRewardState(currentFish);
+                yield break;
+            }
+
+            yield return new WaitForSeconds(attackInterval);
+        }
+    }
+
+
+    public void SetCurrentFightingFish(FishSO fish)
     {
         currentFish = fish;
-        currentFishHp = fish.MaxHP;
+        currentFishHp = currentFish.maxHp;
     }
 
-    /// <summary>
-    /// 코루틴을 외부 MonoBehaviour에서 실행할 수 있도록 도와줌.
-    /// </summary>
-    public Coroutine StartFightingLoop(MonoBehaviour host, float baseAttack, Vector3 pos, System.Func<bool> isFightingActive)
+    public Coroutine StartFightingLoop(MonoBehaviour host,System.Func<bool> isFightingActive)
     {
-        return host.StartCoroutine(ApplyFightingDamageLoop(baseAttack, pos, isFightingActive));
+        return host.StartCoroutine(ApplyFightingDamageLoop(isFightingActive));
     }
 
     private void UpdateFishHPUI()
     {
-        FishingCycleManager.Instance?.fightingUI?.UpdateFishHP(currentFishHp, currentFish?.MaxHP ?? 1f);
+        FishingCycleManager.Instance?.fightingUI?.UpdateFishHP(currentFishHp, currentFish?.maxHp ?? 1f);
     }
 }

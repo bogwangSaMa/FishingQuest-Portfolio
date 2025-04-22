@@ -155,4 +155,6 @@ MonoBehaviour:
   rodEndPoint: {fileID: 0}
   baitTransform: {fileID: 0}
   segmentCount: 20
-  sagAmount: 1
+  sagAmount: 3
+  sagLerpSpeed: 6
+  forceStraight: 0

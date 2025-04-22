@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c19ff698bfa2f29499b02c40b53fcfae, type: 3}
+  m_Name: Fish_Epic
+  m_EditorClassIdentifier: 
+  id: Fish_Epic
+  fishName: Fish_Epic
+  sprite: {fileID: 0}
+  description: Fish_Epic
+  minSize: 100
+  maxSize: 400
+  moveSpeed: 40
+  rarity: 3
+  maxHp: 100000
+  tensionPower: 0.1
+  preferredBaits: []
+  rewards: []
+  patternPool:
+  - pattern: {fileID: 11400000, guid: 6c5c4c587ed917842b938d00b1541693, type: 2}
+    weight: 100

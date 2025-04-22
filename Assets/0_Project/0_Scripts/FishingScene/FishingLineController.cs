@@ -3,20 +3,27 @@ using UnityEngine;
 public class FishingLineController : MonoBehaviour
 {
     public Transform rodEndPoint;   // 낚싯대 끝 위치
-    public Transform baitTransform;  // 낚싯줄이 연결될 미끼(또는 dummy bait) Transform
+    public Transform baitTransform; // 미끼 위치
 
-    [Header("Curve Settings")]
-    public int segmentCount = 20;     // 곡선 세그먼트 수 (미끼가 물에 착지한 후에만 사용)
-    public float sagAmount = 1f;      // 곡선의 처짐 정도
+    [Header("곡선 설정")]
+    public int segmentCount = 20;
+    public float sagAmount = 2.5f;             // 최대 처짐량
+    [SerializeField] private float sagLerpSpeed = 6f;
+
+    [Header("상태 제어")]
+    public bool forceStraight = false;       // 외부에서 팽팽하게 강제할 때 사용
+
+    private float curveAmount = 0f;          // 0 = 직선, 1 = 최대 곡선
+    private bool transitioningToCurve = false;
 
     private LineRenderer lineRenderer;
 
-    void Awake()
+    private void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();
     }
 
-    void Update()
+    private void Update()
     {
         if (baitTransform == null)
         {
@@ -24,30 +31,14 @@ public class FishingLineController : MonoBehaviour
             return;
         }
 
-        bool drawStraight = false;
-
-        // baitTransform에 직접 BaitBehavior를 찾고, 없으면 부모에서 찾습니다.
-        BaitBehavior baitBehavior = baitTransform.GetComponent<BaitBehavior>();
-        if (baitBehavior == null && baitTransform.parent != null)
+        // 곡선으로 전환 중이라면 curveAmount 증가
+        if (transitioningToCurve)
         {
-            baitBehavior = baitTransform.parent.GetComponent<BaitBehavior>();
+            curveAmount = Mathf.MoveTowards(curveAmount, 1f, Time.deltaTime * sagLerpSpeed);
         }
 
-        // 원본 미끼가 물에 착지하여 회수 가능한 상태면 곡선, 그렇지 않으면 직선으로 그립니다.
-        if (baitBehavior != null)
-        {
-            if (!baitBehavior.IsRetrievable || baitBehavior.IsRetrievingAnimation)
-                drawStraight = true;
-        }
-        else
-        {
-            // BaitBehavior가 없다면 기본적으로 직선으로 처리
-            drawStraight = true;
-        }
-
-        // 미끼 오브젝트가 비활성 상태면 직선으로 그립니다.
-        if (!baitTransform.gameObject.activeSelf)
-            drawStraight = true;
+        // 팽팽한 상태일 경우 curveAmount 무시
+        bool drawStraight = forceStraight || curveAmount < 1e-2f;
 
         if (drawStraight)
         {
@@ -57,16 +48,33 @@ public class FishingLineController : MonoBehaviour
             return;
         }
 
-        // drawStraight가 false면, 곡선으로 그립니다.
+        // 곡선 줄 그리기
         lineRenderer.positionCount = segmentCount + 1;
+
         Vector3 start = rodEndPoint.position;
         Vector3 end = baitTransform.position;
-        Vector3 control = (start + end) / 2 + Vector3.down * sagAmount;
+
+        Vector3 control = (start + end) / 2f + Vector3.down * sagAmount * curveAmount;
+
         for (int i = 0; i <= segmentCount; i++)
         {
             float t = i / (float)segmentCount;
             Vector3 pos = Mathf.Pow(1 - t, 2) * start + 2 * (1 - t) * t * control + Mathf.Pow(t, 2) * end;
             lineRenderer.SetPosition(i, pos);
         }
+    }
+
+    // 외부에서 호출해서 자연스러운 곡선 전환 시작
+    public void BeginCurveTransition()
+    {
+        transitioningToCurve = true;
+        curveAmount = 0f;
+    }
+
+    public void SnapToStraight()
+    {
+        forceStraight = true;
+        curveAmount = 0f;
+        transitioningToCurve = false;
     }
 }

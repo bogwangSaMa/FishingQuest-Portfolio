@@ -6,6 +6,8 @@ public class DamageText : MonoBehaviour
 {
     public TextMeshProUGUI damageTMP;
 
+    private Sequence activeSequence;
+
     /// <summary>
     /// 데미지 텍스트를 표시하고, 지정된 높이만큼 위로 이동하며 서서히 사라지는 애니메이션을 실행합니다.
     /// </summary>
@@ -15,22 +17,32 @@ public class DamageText : MonoBehaviour
     /// <param name="riseHeight">텍스트가 위로 이동할 높이</param>
     /// <param name="duration">애니메이션 전체 지속 시간 (이동 및 페이드아웃)</param>
     /// <param name="onComplete">애니메이션 완료 후 호출될 콜백</param>
-    public void ShowDamage(int amount, Vector3 worldPosition, bool isCrit, float riseHeight, float duration, System.Action onComplete)
+    public void ShowDamage(int amount, Vector3 worldPosition, bool isCrit, float riseHeight, float duration, System.Action onComplete = null)
     {
-        // 데미지 텍스트 세팅
+        // 기존 시퀀스가 있다면 제거
+        activeSequence?.Kill();
+
         damageTMP.text = amount.ToString();
         damageTMP.color = isCrit ? Color.yellow : Color.red;
-
-        // 테스트용으로 항상 (0,0,0)에서 시작하도록 함 (필요 시 worldPosition 적용 가능)
         transform.position = worldPosition;
-
-        // 알파값 초기화 (완전 불투명)
         damageTMP.alpha = 1f;
 
-        // DOTween Sequence를 사용해 텍스트를 위로 이동시키면서 페이드아웃 처리
-        Sequence seq = DOTween.Sequence();
-        seq.Append(transform.DOMoveY(transform.position.y + riseHeight, duration).SetEase(Ease.OutQuad));
-        seq.Join(damageTMP.DOFade(0f, duration));
-        seq.OnComplete(() => onComplete?.Invoke());
+        // 새로운 시퀀스 구성
+        activeSequence = DOTween.Sequence()
+            .Append(transform.DOMoveY(transform.position.y + riseHeight, duration).SetEase(Ease.OutQuad))
+            .Join(damageTMP.DOFade(0f, duration))
+            .OnComplete(() =>
+            {
+                // 애니메이션 완료 후 오브젝트 비활성화 (풀링 고려)
+                gameObject.SetActive(false);
+                onComplete?.Invoke();
+            });
+    }
+
+    private void OnDisable()
+    {
+        // 비활성화될 때 시퀀스 정리
+        activeSequence?.Kill();
+        activeSequence = null;
     }
 }

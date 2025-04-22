@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class FightingUIController : MonoBehaviour
+public class FishStatusUIController : MonoBehaviour
 {
     [SerializeField] private GameObject rootPanel;
     [SerializeField] private Image fishHPBar;
