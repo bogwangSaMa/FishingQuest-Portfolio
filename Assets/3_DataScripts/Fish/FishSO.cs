@@ -11,12 +11,16 @@ public class FishSO : ScriptableObject
     [TextArea] public string description;
 
     [Header("물리적 특성")]
+    [Tooltip("최소크기")]
     public float minSize;
+    [Tooltip("최대크기")]
     public float maxSize;
+    [Tooltip("이동속도")]
     public float moveSpeed;
 
     [Header("스탯 정보")]
     public Rarity rarity;
+    [Tooltip("체력")]
     public int maxHp;
 
     [Tooltip("릴 당김 시 텐션 상승량 (물고기의 강함을 나타냄)")]

@@ -109,15 +109,13 @@ public class FishingCycleManager : MonoBehaviour
 
                 // 데미지 계산 실행
                 StartCoroutine(
-                    DamageResolver.Instance.ApplySkillDamage(
+                    DamageResolver.Instance.ApplySkillEffect(
                         this,
                         skill,
-                        baseAttack,
-                        baitPos,
-                        0.1f,
-                        false
+                        baseAttack
                     )
                 );
+
 
                 return;
 

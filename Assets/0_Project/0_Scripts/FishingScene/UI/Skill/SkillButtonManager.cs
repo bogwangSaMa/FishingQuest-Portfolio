@@ -26,10 +26,11 @@ public class SkillButtonManager : MonoBehaviour
         Vector3 targetPos = baitManager.GetCurrentBaitPosition();
 
         FishingCycleManager.Instance.StartCoroutine(
-            DamageResolver.Instance.ApplySkillDamage(
-                FishingCycleManager.Instance, skill, attack, targetPos
+            DamageResolver.Instance.ApplySkillEffect(
+                FishingCycleManager.Instance, skill, attack
             )
         );
+
 
         return true;
     }

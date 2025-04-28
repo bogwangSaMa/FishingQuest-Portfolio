@@ -109,4 +109,23 @@ public class BaitManager : MonoBehaviour
         return realBaitTransform != null ? realBaitTransform.position : Vector3.zero;
     }
 
+    public Transform GetCurrentRealBaitTransform()
+    {
+        return realBaitTransform;
+    }
+    // RealBait의 로컬 좌표를 가져온다
+    public Vector2 GetRealBaitLocalPosition()
+    {
+        if (realBaitTransform == null) return Vector2.zero;
+        return realBaitTransform.localPosition;
+    }
+
+    // RealBait의 로컬 좌표를 세팅한다
+    public void SetRealBaitLocalPosition(Vector2 pos)
+    {
+        if (realBaitTransform == null) return;
+        realBaitTransform.localPosition = pos;
+    }
+
+
 }

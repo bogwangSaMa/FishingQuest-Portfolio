@@ -18,9 +18,10 @@ public class PlayerSkillTrigger : MonoBehaviour, IPointerDownHandler
         float attack = PlayerManager.Instance.GetFinalAttack();
         Vector3 pos = baitManager.GetCurrentBaitPosition();
 
-        StartCoroutine(DamageResolver.Instance.ApplySkillDamage(
-            FishingCycleManager.Instance, playerSkill, attack, pos
+        StartCoroutine(DamageResolver.Instance.ApplySkillEffect(
+            FishingCycleManager.Instance, playerSkill, attack
         ));
+
     }
 
 }

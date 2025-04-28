@@ -4,9 +4,13 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class SkillEffect : MonoBehaviour
 {
-    Animator animator;
-    public event Action<Vector3> OnHit;
-    public event Action OnComplete;
+    private Animator animator;
+    private Transform targetFollow; // 따라갈 대상
+    private Vector3 offset;
+    private bool isFollowing;
+
+    public Action<Vector3> OnHit;
+    public Action OnComplete;
 
     void Awake()
     {
@@ -14,23 +18,35 @@ public class SkillEffect : MonoBehaviour
     }
 
     /// <summary>
-    /// 스킬이 재생될 때 호출
+    /// 스킬 재생. followTarget이 있으면 따라간다.
     /// </summary>
-    public void Play(AnimatorOverrideController overrideCtrl)
+    public void Play(AnimatorOverrideController overrideCtrl, Transform followTarget = null, Vector3? positionOffset = null)
     {
-        // 1) 오버라이드 컨트롤러 교체
         animator.runtimeAnimatorController = overrideCtrl;
-        // 2) Play 트리거 발동
         animator.SetTrigger("Play");
+
+        targetFollow = followTarget;
+        offset = positionOffset ?? Vector3.zero;
+        isFollowing = targetFollow != null;
+
+        // 초기 위치 설정
+        transform.position = isFollowing ? targetFollow.position + offset : transform.position;
     }
 
-    // ▶ AnimationEvent로 호출
+    void LateUpdate()
+    {
+        if (isFollowing && targetFollow != null)
+        {
+            transform.position = targetFollow.position + offset;
+        }
+    }
+
+    // 애니메이션 이벤트
     void AnimationEvent_OnHit()
     {
-        var pos = FishingCycleManager.Instance.baitManager.GetCurrentBaitPosition();
-        OnHit?.Invoke(pos);
+        OnHit?.Invoke(transform.position);
     }
-    // ▶ AnimationEvent로 호출
+
     void AnimationEvent_OnComplete()
     {
         OnComplete?.Invoke();
