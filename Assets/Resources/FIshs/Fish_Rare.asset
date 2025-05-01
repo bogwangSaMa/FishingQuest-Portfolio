@@ -26,4 +26,10 @@ MonoBehaviour:
   rewards: []
   patternPool:
   - pattern: {fileID: 11400000, guid: 6c5c4c587ed917842b938d00b1541693, type: 2}
-    weight: 100
+    weight: 70
+  - pattern: {fileID: 11400000, guid: 497d4ce4f9ec97543b06e835d6e48ed9, type: 2}
+    weight: 20
+  - pattern: {fileID: 11400000, guid: dac044244aae5614182aa6414f309cb7, type: 2}
+    weight: 10
+  - pattern: {fileID: 11400000, guid: 8147f4e32cccf09458e9784c33113fc9, type: 2}
+    weight: 0

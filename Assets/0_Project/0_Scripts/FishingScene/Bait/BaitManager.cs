@@ -7,6 +7,12 @@ public class BaitManager : MonoBehaviour
     [SerializeField] private GameObject baitPrefab;
     [SerializeField] private GameObject fishingLinePrefab;
 
+    [Header("Movement Bounds (Local X)")]
+    [Tooltip("미끼 로컬 좌표 X 최소값")]
+    [SerializeField] private float minLocalX = 6f;
+    [Tooltip("미끼 로컬 좌표 X 최대값")]
+    [SerializeField] private float maxLocalX = 21f;
+
     [Header("Positions")]
     [SerializeField] private Transform baitSpawnPoint;
     [SerializeField] private Transform rodEndPoint;
@@ -39,7 +45,7 @@ public class BaitManager : MonoBehaviour
     {
         // 미끼 생성
         Vector3 spawnPos = baitSpawnPoint.position;
-        spawnPos.z = -4f;
+        spawnPos.z = -4.1f;
         currentBait = Instantiate(baitPrefab, spawnPos, Quaternion.identity);
 
         // realBait를 찾아서 스크립트 연결
@@ -124,6 +130,9 @@ public class BaitManager : MonoBehaviour
     public void SetRealBaitLocalPosition(Vector2 pos)
     {
         if (realBaitTransform == null) return;
+
+        // X축만 상한선 안에 머무르도록 강제
+        pos.x = Mathf.Clamp(pos.x, minLocalX, maxLocalX);
         realBaitTransform.localPosition = pos;
     }
 

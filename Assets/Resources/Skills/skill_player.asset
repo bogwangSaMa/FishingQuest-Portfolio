@@ -18,4 +18,7 @@ MonoBehaviour:
   cooldown: 0
   damageMultiplier: 5
   castCount: 5
-  hitPerCast: 5
+  effectPrefab: {fileID: 0}
+  animTriggerName: 
+  effectOffset: {x: 0, y: 0, z: 0}
+  overrideController: {fileID: 22100000, guid: 4d62a6232f29c77439af352c523c6bf6, type: 2}

@@ -1,0 +1,596 @@
+fileFormatVersion: 2
+guid: a57d9a7c4450aea4eb128bb4bfe1959a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5186071941984899095
+    second: Fire-bomb-Sheet_0
+  - first:
+      213: -4698456344931443351
+    second: Fire-bomb-Sheet_1
+  - first:
+      213: 562318361994292490
+    second: Fire-bomb-Sheet_2
+  - first:
+      213: -1735927696763760918
+    second: Fire-bomb-Sheet_3
+  - first:
+      213: 3256502818111335005
+    second: Fire-bomb-Sheet_4
+  - first:
+      213: 3497970557294042263
+    second: Fire-bomb-Sheet_5
+  - first:
+      213: 7132733410889563583
+    second: Fire-bomb-Sheet_6
+  - first:
+      213: 6834166288785662275
+    second: Fire-bomb-Sheet_7
+  - first:
+      213: -3490302985921565905
+    second: Fire-bomb-Sheet_8
+  - first:
+      213: 7556751961069070096
+    second: Fire-bomb-Sheet_9
+  - first:
+      213: -4684087955775757462
+    second: Fire-bomb-Sheet_10
+  - first:
+      213: 5583819994805774998
+    second: Fire-bomb-Sheet_11
+  - first:
+      213: 1702336452110450510
+    second: Fire-bomb-Sheet_12
+  - first:
+      213: -2716452714602452122
+    second: Fire-bomb-Sheet_13
+  - first:
+      213: 331434282673417660
+    second: Fire-bomb-Sheet_14
+  - first:
+      213: -5831137494836876447
+    second: Fire-bomb-Sheet_15
+  - first:
+      213: 619259886805253958
+    second: Fire-bomb-Sheet_16
+  - first:
+      213: 3147404786258400113
+    second: Fire-bomb-Sheet_17
+  - first:
+      213: 4579861164055839343
+    second: Fire-bomb-Sheet_18
+  - first:
+      213: -8015309932078767215
+    second: Fire-bomb-Sheet_19
+  - first:
+      213: -3945634771254356800
+    second: Fire-bomb-Sheet_20
+  - first:
+      213: -1162315559604085218
+    second: Fire-bomb-Sheet_21
+  - first:
+      213: 6349364299866681131
+    second: Fire-bomb-Sheet_22
+  - first:
+      213: 7702202213115162208
+    second: Fire-bomb-Sheet_23
+  - first:
+      213: 3865800587920921817
+    second: Fire-bomb-Sheet_24
+  - first:
+      213: 2634848804343813970
+    second: Fire-bomb-Sheet_25
+  - first:
+      213: -2768340313325904706
+    second: Fire-bomb-Sheet_26
+  - first:
+      213: -3424977434658224504
+    second: Fire-bomb-Sheet_27
+  - first:
+      213: 3177989294608491715
+    second: Fire-bomb-Sheet_28
+  - first:
+      213: 8159565962985010562
+    second: Fire-bomb-Sheet_29
+  - first:
+      213: 7373516486636097340
+    second: Fire-bomb-Sheet_30
+  - first:
+      213: 7538624212138777939
+    second: Fire-bomb-Sheet_31
+  - first:
+      213: -4915877426276362796
+    second: Fire-bomb-Sheet_32
+  - first:
+      213: -6340405132072952477
+    second: Fire-bomb-Sheet_33
+  - first:
+      213: 4920509554328627380
+    second: Fire-bomb-Sheet_34
+  - first:
+      213: -1484728338002621733
+    second: Fire-bomb-Sheet_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9efae56bb0f5708b0800000000000000
+      internalID: -5186071941984899095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d5ea709dabbceb0800000000000000
+      internalID: -4698456344931443351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d69592291cdc700800000000000000
+      internalID: 562318361994292490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee42a605feb8e7e0800000000000000
+      internalID: -1735927696763760918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5aa5933f0c613d20800000000000000
+      internalID: 3256502818111335005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c594650b94b8030800000000000000
+      internalID: 3497970557294042263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbdf1a11f3f8cf260800000000000000
+      internalID: 7132733410889563583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 341e40bd706d7de50800000000000000
+      internalID: 6834166288785662275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2be8ad3de3ff8fc0800000000000000
+      internalID: -3490302985921565905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01722470fd9fed860800000000000000
+      internalID: 7556751961069070096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a63ec4352d6cefeb0800000000000000
+      internalID: -4684087955775757462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a2f1073b6bd7d40800000000000000
+      internalID: 5583819994805774998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ffd3cdbf9ef9710800000000000000
+      internalID: 1702336452110450510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ba9f006a83d4ad0800000000000000
+      internalID: -2716452714602452122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire-bomb-Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56057305894c4fa4ab73b2faceb3c6e9
+      internalID: -1014055105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 82383f396233b474190b6c3f653ffabc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Fire-bomb-Sheet_0: -5186071941984899095
+      Fire-bomb-Sheet_1: -4698456344931443351
+      Fire-bomb-Sheet_10: -4684087955775757462
+      Fire-bomb-Sheet_11: 5583819994805774998
+      Fire-bomb-Sheet_12: 1702336452110450510
+      Fire-bomb-Sheet_13: -2716452714602452122
+      Fire-bomb-Sheet_14: -1014055105
+      Fire-bomb-Sheet_2: 562318361994292490
+      Fire-bomb-Sheet_3: -1735927696763760918
+      Fire-bomb-Sheet_4: 3256502818111335005
+      Fire-bomb-Sheet_5: 3497970557294042263
+      Fire-bomb-Sheet_6: 7132733410889563583
+      Fire-bomb-Sheet_7: 6834166288785662275
+      Fire-bomb-Sheet_8: -3490302985921565905
+      Fire-bomb-Sheet_9: 7556751961069070096
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

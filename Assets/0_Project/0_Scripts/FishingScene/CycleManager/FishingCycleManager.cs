@@ -39,7 +39,7 @@ public class FishingCycleManager : MonoBehaviour
     [SerializeField] public FightingUIController fightingUI;
     [SerializeField] public EnergyUIController energyUIController;
     [SerializeField] public SkillButtonController skillButtonController;
-    [SerializeField] public TensionController tensionController;
+    //[SerializeField] public TensionController tensionController;
 
     private DamageResolver damageResolver;
     private Coroutine fightingCoroutine;
@@ -124,39 +124,56 @@ public class FishingCycleManager : MonoBehaviour
 
     private void HandleReelHoldStart()
     {
-
         if (currentState == FishingState.Fighting)
         {
+            // 기존 tension 처리
             var fish = DamageResolver.Instance.GetCurrentFightingFish();
-            if (fish != null)
+            TensionController.Instance.StartReeling(fish.tensionPower);
+            //tensionController.StartReeling(fish.tensionPower);
+
+            // Pull 로직: PatternExecutor에게 알리기
+            var bait = BaitManager.Instance.GetCurrentBait();
+            var executor = bait.GetComponentInChildren<PatternExecutor>();
+            if (executor != null)
             {
-                tensionController.StartReeling(fish.tensionPower);
+                // pullSpeed는 물고기 스펙이나 임의 값 사용
+                float pullSpeed = PlayerManager.Instance.GetFinalAttack();
+                executor.StartPulling(1);
             }
 
-            var bait = BaitManager.Instance.GetCurrentBait();
-            bait?.GetComponentInChildren<FishMovementController>()?.SetPulling(true);
-
+            // 전투 루프 시작 (기존)
             if (fightingCoroutine == null)
             {
-                Vector3 pos = baitManager.GetCurrentBaitPosition();
-                fightingCoroutine = DamageResolver.Instance.StartFightingLoop(this,() => currentState == FishingState.Fighting);
+                fightingCoroutine = DamageResolver.Instance.StartFightingLoop(
+                    this,
+                    () => currentState == FishingState.Fighting
+                );
             }
         }
     }
 
-
     private void HandleReelHoldEnd()
     {
-        var bait = BaitManager.Instance.GetCurrentBait();
-        bait?.GetComponentInChildren<FishMovementController>()?.SetPulling(false);
+        // 기존 tension 정지
+        TensionController.Instance.StopReeling();
+        //tensionController.StopReeling();
 
-        tensionController.StopReeling();
+        // Pull 코루틴 중단 & 패턴 재개
+        var bait = BaitManager.Instance.GetCurrentBait();
+        var executor = bait.GetComponentInChildren<PatternExecutor>();
+        if (executor != null)
+        {
+            executor.StopPulling();
+        }
+
+        // 기존 전투 루프 정지
         if (fightingCoroutine != null)
         {
             StopCoroutine(fightingCoroutine);
             fightingCoroutine = null;
         }
     }
+
 
     /// <summary>
     /// 미끼가 목표 지점에 착수했을 때(포물선 이동 완료)
@@ -206,11 +223,28 @@ public class FishingCycleManager : MonoBehaviour
     {
         currentState = FishingState.Idle;
 
-        fightingUI.ResetUI();
+        // 기존 하단 UI 리셋
+        
         skillButtonController.ResetAllCooldowns();
-        tensionController.ResetTension();
+        //tensionController.ResetTension();
+        //TensionController.Instance.ResetTension();
+        // 릴 누르고 있던 상태 해제 → 텐션 상승 중단
+        TensionController.Instance.StopReeling();
+        // 패턴에서 적용했던 배수도 초기화
+        TensionController.Instance.ResetMultiplier();
+        // 실제 텐션 값(0)으로 완전 초기화
+        TensionController.Instance.ResetTension();
         energyUIController.ResetEnergy();
+        fightingUI.ResetUI();
         Debug.Log("낚시 사이클 리셋");
+
+        // Bait 인스턴스에서 UI 컨트롤러 가져와서 물고기 위 UI 끄기
+        var bait = baitManager.GetCurrentBait();
+        if (bait != null)
+        {
+            var baitUI = bait.GetComponent<BaitUIController>();
+            baitUI.HidePatternUI();
+        }
     }
 
     /// <summary>
@@ -245,11 +279,11 @@ public class FishingCycleManager : MonoBehaviour
         if (currentState == FishingState.Fighting) return;
 
         currentState = FishingState.Fighting;
-        Debug.Log($"[FishingCycleManager] 상태 전환 → Fighting ({fish.fishName})");
-
         fightingUI.Show();
 
-        var bait = baitManager.GetCurrentBait(); // 또는 baitManager.GetCurrentBait()
-        bait.GetComponentInChildren<FishMovementController>()?.Activate();
+        var bait = baitManager.GetCurrentBait();
+        var executor = bait.GetComponentInChildren<PatternExecutor>();
+        executor.Initialize(fish);
+        executor.Activate();
     }
 }

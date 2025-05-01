@@ -8,7 +8,6 @@ public class SpotButtonHandler : MonoBehaviour
 
     public void OnClick()
     {
-        Debug.Log("´­·¶´Â°¨?");
         MapUIManager.Instance.OnSpotSelected(spotId);
     }
 }

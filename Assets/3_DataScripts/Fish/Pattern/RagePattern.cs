@@ -2,26 +2,23 @@ using System.Collections;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Fishing/Patterns/RagePattern")]
-public class RagePattern : ScriptableObject, IFishPattern
+public class RagePattern : FishPatternSO
 {
-    public float duration = 3f;          // 패턴 지속 시간
-    public float moveSpeed = 0.5f;        // 초당 이동 거리
-    public float tensionMultiplier = 1.5f; // 텐션 상승량 배수 (기본 1.5배)
+    [Header("Rage Pattern Settings")]
+    [Tooltip("패턴 지속 시간(초)")]
+    public float duration = 3f;
 
-    private float elapsed = 0f;
+    [Tooltip("초당 이동 속도")]
+    public float moveSpeed = 1f;
 
-
-    public IEnumerator Execute()
+    public override IEnumerator Execute(PatternExecutor executor)
     {
-        elapsed = 0f;
-
-        Vector2 startLocalPosition = BaitManager.Instance.GetRealBaitLocalPosition();
-
+        float elapsed = 0f;
         while (elapsed < duration)
         {
-            float offsetX = moveSpeed * elapsed;
-            Vector2 newPos = startLocalPosition + new Vector2(offsetX, 0f);
-            BaitManager.Instance.SetRealBaitLocalPosition(newPos);
+            Vector2 pos = executor.BaitManager.GetRealBaitLocalPosition();
+            pos += Vector2.right * (moveSpeed * Time.deltaTime);
+            executor.BaitManager.SetRealBaitLocalPosition(pos);
 
             elapsed += Time.deltaTime;
             yield return null;

@@ -7,22 +7,41 @@ public class TensionController : MonoBehaviour
     [SerializeField] private Image tensionBar;
 
     [Header("수치 설정")]
-    [SerializeField] private float tensionDecayPerSecond = 0.1f;   // 시간에 따라 내려가는 속도
-    [SerializeField] private float maxTension = 1f;                // 텐션 절대 상한
+    [SerializeField] private float tensionDecayPerSecond = 0.1f;
+    [SerializeField] private float maxTension = 1f;
 
     private float currentTension = 0f;
-    private float gainPerReel = 0f;
+    private float tensionGainPerReel = 0f;
     private bool isReeling = false;
 
-    private float tensionGainPerReel = 0f; // 설정만 저장
+    // 새로 추가: 패턴에 따른 배수 (기본 1×)
+    private float tensionMultiplier = 1f;
 
-    // 외부에서 릴 시작 시 tension 상승 속도 설정
-    public void StartReeling(float tensionGain)
+    public static TensionController Instance { get; private set; }
+
+    private void Awake()
     {
-        isReeling = true;
-        tensionGainPerReel = tensionGain;
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
     }
 
+
+    /// <summary>
+    /// 외부에서 릴 시작 시 tension 상승 속도 설정
+    /// </summary>
+    public void StartReeling(float baseGain)
+    {
+        isReeling = true;
+        tensionGainPerReel = baseGain;
+    }
+
+    /// <summary>
+    /// 릴에서 손 떼기
+    /// </summary>
     public void StopReeling()
     {
         isReeling = false;
@@ -30,12 +49,12 @@ public class TensionController : MonoBehaviour
 
     private void Update()
     {
-        //Debug.Log($"Tension: {currentTension:F2}, Reeling: {isReeling}");
-
         if (isReeling)
         {
-            // 릴 누르고 있는 동안만 상승
-            currentTension += tensionGainPerReel * Time.deltaTime;
+            // baseGain × multiplier × Δt
+            currentTension += tensionGainPerReel
+                              * tensionMultiplier
+                              * Time.deltaTime;
         }
         else
         {
@@ -46,31 +65,33 @@ public class TensionController : MonoBehaviour
         UpdateUI();
     }
 
-    // UI Fill 업데이트
     private void UpdateUI()
     {
         if (tensionBar != null)
-        {
             tensionBar.fillAmount = currentTension;
-        }
     }
 
-    // 텐션이 최대치 도달 여부 확인
-    public bool IsOverloaded()
+    /// <summary>
+    /// 패턴 실행 중에 배수를 설정합니다.
+    /// </summary>
+    public void SetMultiplier(float m)
     {
-        return currentTension >= maxTension;
+        tensionMultiplier = m;
     }
 
-    // 텐션 수치 리셋
+    /// <summary>
+    /// 배수를 1× (기본)로 되돌립니다.
+    /// </summary>
+    public void ResetMultiplier()
+    {
+        tensionMultiplier = 1f;
+    }
+
+    public bool IsOverloaded() => currentTension >= maxTension;
     public void ResetTension()
     {
+        Debug.Log("텐션 리셋됨");
         currentTension = 0f;
         UpdateUI();
-    }
-
-    // 현재 tension 수치 반환 (선택)
-    public float GetCurrentTension()
-    {
-        return currentTension;
     }
 }

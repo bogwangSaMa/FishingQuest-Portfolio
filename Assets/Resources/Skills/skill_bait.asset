@@ -16,9 +16,9 @@ MonoBehaviour:
   skillName: skill_bait
   manaCost: 5
   cooldown: 0
-  damageMultiplier: 1
-  castCount: 2
-  hitPerCast: 5
+  damageMultiplier: 1.5
+  castCount: 10
   effectPrefab: {fileID: 0}
   animTriggerName: 
-  overrideController: {fileID: 22100000, guid: 60545622476e3234b93d4b2906f426e9, type: 2}
+  effectOffset: {x: 0, y: 0, z: 0}
+  overrideController: {fileID: 22100000, guid: 4d62a6232f29c77439af352c523c6bf6, type: 2}

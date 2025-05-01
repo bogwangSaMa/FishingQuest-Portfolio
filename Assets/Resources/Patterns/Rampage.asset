@@ -9,12 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6bdc807ceb0dac43bb7339d4862d565, type: 3}
+  m_Script: {fileID: 11500000, guid: 714865793fb18cf47bb4aa308ac8f7b4, type: 3}
   m_Name: Rampage
   m_EditorClassIdentifier: 
-  patternId: rampage
-  patternName: rampage
+  icon: {fileID: 2722739299631872061, guid: f07212c96911fd0449341871807b6b95, type: 3}
+  tensionMultiplier: 3
   duration: 2
-  type: 2
-  tensionMultiplier: 2
-  pullResistance: 0.2
+  moveSpeed: 2

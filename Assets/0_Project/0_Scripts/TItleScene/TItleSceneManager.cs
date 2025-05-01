@@ -14,9 +14,9 @@ public class TitleSceneManager : MonoBehaviour
     void Start()
     {
         // 임시로 넣은거임. 로딩 없애려고.
-        //StartCoroutine(LoadResources());
-        isReadyToStart = true;
-        touchBlocker.SetActive(false); // 클릭 허용
+        StartCoroutine(LoadResources());
+        //isReadyToStart = true;
+        //touchBlocker.SetActive(false); // 클릭 허용
     }
 
     IEnumerator LoadResources()
@@ -29,13 +29,13 @@ public class TitleSceneManager : MonoBehaviour
             loadingBarFill.fillAmount = progress;
 
             int percent = Mathf.FloorToInt(progress * 100);
-            loadingText.text = $"리소스를 불러오는 중... {percent}%";
+            loadingText.text = $"Loading... {percent}%";
 
             yield return null;
         }
 
         isReadyToStart = true;
-        loadingText.text = $"로딩 완료!";
+        loadingText.text = $"Touch to Start";
         touchBlocker.SetActive(false); // 클릭 허용
     }
 

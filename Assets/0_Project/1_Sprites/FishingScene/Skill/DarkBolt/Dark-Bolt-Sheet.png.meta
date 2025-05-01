@@ -1,0 +1,515 @@
+fileFormatVersion: 2
+guid: e094aa15bfd5f3a42a808ff17bd560f1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8240782392429981096
+    second: Dark-Bolt-Sheet_0
+  - first:
+      213: 818890624434935060
+    second: Dark-Bolt-Sheet_1
+  - first:
+      213: -7673119096436940347
+    second: Dark-Bolt-Sheet_2
+  - first:
+      213: -7314586508092843354
+    second: Dark-Bolt-Sheet_3
+  - first:
+      213: -4978469873341440263
+    second: Dark-Bolt-Sheet_4
+  - first:
+      213: 6839371715850877862
+    second: Dark-Bolt-Sheet_5
+  - first:
+      213: -1522131916015651127
+    second: Dark-Bolt-Sheet_6
+  - first:
+      213: -1010021815810404888
+    second: Dark-Bolt-Sheet_7
+  - first:
+      213: 7660901887300234965
+    second: Dark-Bolt-Sheet_8
+  - first:
+      213: -1228304095976436165
+    second: Dark-Bolt-Sheet_9
+  - first:
+      213: 9110774612848497677
+    second: Dark-Bolt-Sheet_10
+  - first:
+      213: 7919599148221907851
+    second: Dark-Bolt-Sheet_11
+  - first:
+      213: 5703560751878617754
+    second: Dark-Bolt-Sheet_12
+  - first:
+      213: -913996379779297161
+    second: Dark-Bolt-Sheet_13
+  - first:
+      213: 5510792282539943345
+    second: Dark-Bolt-Sheet_14
+  - first:
+      213: 211654221337319248
+    second: Dark-Bolt-Sheet_15
+  - first:
+      213: -6524283516617042622
+    second: Dark-Bolt-Sheet_16
+  - first:
+      213: 5189381578891274414
+    second: Dark-Bolt-Sheet_17
+  - first:
+      213: 1183755739945628567
+    second: Dark-Bolt-Sheet_18
+  - first:
+      213: -5040052910871368844
+    second: Dark-Bolt-Sheet_19
+  - first:
+      213: -5506482838842025567
+    second: Dark-Bolt-Sheet_20
+  - first:
+      213: -6211439893801546709
+    second: Dark-Bolt-Sheet_21
+  - first:
+      213: 4217426068904559125
+    second: Dark-Bolt-Sheet_22
+  - first:
+      213: -8984587530494496295
+    second: Dark-Bolt-Sheet_23
+  - first:
+      213: -3511351334546877714
+    second: Dark-Bolt-Sheet_24
+  - first:
+      213: 341421182091054794
+    second: Dark-Bolt-Sheet_25
+  - first:
+      213: 4967557622916518371
+    second: Dark-Bolt-Sheet_26
+  - first:
+      213: -3730525115651346269
+    second: Dark-Bolt-Sheet_27
+  - first:
+      213: -6041853987671139686
+    second: Dark-Bolt-Sheet_28
+  - first:
+      213: -5899834857520465338
+    second: Dark-Bolt-Sheet_29
+  - first:
+      213: -7217988966517880019
+    second: Dark-Bolt-Sheet_30
+  - first:
+      213: -1103651317540113427
+    second: Dark-Bolt-Sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad2514ace32d5270800000000000000
+      internalID: 8240782392429981096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415975b2fa84d5b00800000000000000
+      internalID: 818890624434935060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c12c91f5da938590800000000000000
+      internalID: -7673119096436940347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aad242435e5d7a90800000000000000
+      internalID: -7314586508092843354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fedf7af60ce8eab0800000000000000
+      internalID: -4978469873341440263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab352ac6545aee50800000000000000
+      internalID: 6839371715850877862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c63a94461d40eae0800000000000000
+      internalID: -1522131916015651127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edc935828eabf1f0800000000000000
+      internalID: -1010021815810404888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de66a36dadf05a60800000000000000
+      internalID: 7660901887300234965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3eca2bbeef24fee0800000000000000
+      internalID: -1228304095976436165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d045b7b4d39ff6e70800000000000000
+      internalID: 9110774612848497677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dark-Bolt-Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f1a067c15c65d648be67030c6f99bfb
+      internalID: 7919599148221907851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 04af45bdee382804e9225bd917b1e1c5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dark-Bolt-Sheet_0: 8240782392429981096
+      Dark-Bolt-Sheet_1: 818890624434935060
+      Dark-Bolt-Sheet_10: 9110774612848497677
+      Dark-Bolt-Sheet_11: 7919599148221907851
+      Dark-Bolt-Sheet_2: -7673119096436940347
+      Dark-Bolt-Sheet_3: -7314586508092843354
+      Dark-Bolt-Sheet_4: -4978469873341440263
+      Dark-Bolt-Sheet_5: 6839371715850877862
+      Dark-Bolt-Sheet_6: -1522131916015651127
+      Dark-Bolt-Sheet_7: -1010021815810404888
+      Dark-Bolt-Sheet_8: 7660901887300234965
+      Dark-Bolt-Sheet_9: -1228304095976436165
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

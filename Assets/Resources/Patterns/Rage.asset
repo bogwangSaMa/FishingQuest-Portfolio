@@ -9,12 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6bdc807ceb0dac43bb7339d4862d565, type: 3}
+  m_Script: {fileID: 11500000, guid: c076d79c66288a94e8676ab7cdde388f, type: 3}
   m_Name: Rage
   m_EditorClassIdentifier: 
-  patternId: rage
-  patternName: rage
-  duration: 2
-  type: 1
-  tensionMultiplier: 1.5
-  pullResistance: 0.5
+  icon: {fileID: 5908257470138330340, guid: 6fea8cc45eed61a4e8e350170d299a5e, type: 3}
+  tensionMultiplier: 2
+  duration: 3
+  moveSpeed: 1

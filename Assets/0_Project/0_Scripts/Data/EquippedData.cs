@@ -7,3 +7,4 @@ public class EquippedData
     public string hookId = "Hook_1";
     public string floatId = "Float_1";
 }
+

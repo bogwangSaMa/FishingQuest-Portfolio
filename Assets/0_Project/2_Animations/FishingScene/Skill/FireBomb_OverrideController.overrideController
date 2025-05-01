@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FireBomb_OverrideController
+  m_Controller: {fileID: 9100000, guid: e9afb60a67a69a244a7f9a8614a146a6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -5116407738340798132, guid: fb8b9c401ba654e48bd5d94495c3eb16, type: 3}
+    m_OverrideClip: {fileID: 7400000, guid: ff8ad803c2139a147984094398aebab6, type: 2}
