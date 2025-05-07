@@ -14,7 +14,7 @@ public class EquipmentManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            foreach (var rod in Resources.LoadAll<RodSO>("Equipments/Rods"))
+            foreach (var rod in Resources.LoadAll<RodSO>("Items"))
                 rodDict[rod.id] = rod;
         }
         else

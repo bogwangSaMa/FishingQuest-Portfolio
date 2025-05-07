@@ -10,7 +10,7 @@ public class SkillButtonController : MonoBehaviour
         {
             skillButtons[i].slotIndex = i;
 
-            string petId = PlayerManager.Instance.playerData.equippedPetIds[i];
+            string petId = PlayerDataManager.Instance.playerData.equippedPetIds[i];
             PetSO pet = PetManager.Instance.GetPetById(petId);
             if (pet != null && pet.skill != null)
             {

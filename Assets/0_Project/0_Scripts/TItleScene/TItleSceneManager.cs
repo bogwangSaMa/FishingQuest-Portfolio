@@ -14,9 +14,9 @@ public class TitleSceneManager : MonoBehaviour
     void Start()
     {
         // 임시로 넣은거임. 로딩 없애려고.
-        StartCoroutine(LoadResources());
-        //isReadyToStart = true;
-        //touchBlocker.SetActive(false); // 클릭 허용
+        //StartCoroutine(LoadResources());
+        isReadyToStart = true;
+        touchBlocker.SetActive(false); // 클릭 허용
     }
 
     IEnumerator LoadResources()

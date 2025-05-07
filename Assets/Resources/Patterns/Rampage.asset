@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Rampage
   m_EditorClassIdentifier: 
   icon: {fileID: 2722739299631872061, guid: f07212c96911fd0449341871807b6b95, type: 3}
-  tensionMultiplier: 3
+  tensionMultiplier: 1
   duration: 2
   moveSpeed: 2

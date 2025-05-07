@@ -1,0 +1,136 @@
+﻿{
+  "RootPath": "Assets/3_DataScripts",
+  "FolderStructure": {
+    "Assets\\3_DataScripts\\Equipments": [
+      "EquipmentBaseSO.cs",
+      "FloatSO.cs",
+      "HookSO.cs",
+      "LineSO.cs",
+      "ReelSO.cs",
+      "RodSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Fish": [
+      "FishSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Pattern": [
+      "CalmPatternSO.cs",
+      "FishPatternSO.cs",
+      "IFishPattern.cs",
+      "PatternExecutor.cs",
+      "RagePatternSO.cs",
+      "RampagePatternSO.cs",
+      "StunPatternSO.cs",
+      "WeightedRandomPicker.cs"
+    ],
+    "Assets\\3_DataScripts\\Pet": [
+      "PetSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Skill": [
+      "SkillSO.cs"
+    ]
+  },
+  "Scripts": [
+    {
+      "Name": "EquipmentBaseSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Equipments/EquipmentBaseSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\npublic abstract class EquipmentBaseSO : ScriptableObject\r\n{\r\n    public string id;\r\n    public string displayName;\r\n    public Sprite icon;\r\n}\r\n"
+    },
+    {
+      "Name": "FloatSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Equipments/FloatSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Float\")]\r\npublic class FloatSO : EquipmentBaseSO\r\n{\r\n    public float bigFishChance;\r\n    public float rareFishChance;\r\n}\r\n"
+    },
+    {
+      "Name": "HookSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Equipments/HookSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Hook\")]\r\npublic class HookSO : EquipmentBaseSO\r\n{\r\n    public int criticalRate;\r\n}\r\n"
+    },
+    {
+      "Name": "LineSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Equipments/LineSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Line\")]\r\npublic class LineSO : EquipmentBaseSO\r\n{\r\n    public int HP;\r\n}\r\n"
+    },
+    {
+      "Name": "ReelSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Equipments/ReelSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Reel\")]\r\npublic class ReelSO : EquipmentBaseSO\r\n{\r\n    public int attackSpeed;\r\n}\r\n"
+    },
+    {
+      "Name": "RodSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Equipments/RodSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Rod\")]\r\npublic class RodSO : EquipmentBaseSO\r\n{\r\n    public int attack;\r\n}\r\n"
+    },
+    {
+      "Name": "FishSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Fish/FishSO.cs",
+      "Summary": "",
+      "Content": "using System.Collections.Generic;\r\nusing UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Fish/Fish\")]\r\npublic class FishSO : ScriptableObject\r\n{\r\n    [Header(\"기본 정보\")]\r\n    public string id;\r\n    public string fishName;\r\n    public Sprite sprite;\r\n    [TextArea] public string description;\r\n\r\n    [Header(\"물리적 특성\")]\r\n    [Tooltip(\"최소크기\")]\r\n    public float minSize;\r\n    [Tooltip(\"최대크기\")]\r\n    public float maxSize;\r\n    [Tooltip(\"이동속도\")]\r\n    public float moveSpeed;\r\n\r\n    [Header(\"스탯 정보\")]\r\n    public Rarity rarity;\r\n    [Tooltip(\"체력\")]\r\n    public int maxHp;\r\n\r\n    [Tooltip(\"릴 당김 시 텐션 상승량 (물고기의 강함을 나타냄)\")]\r\n    public float tensionPower;\r\n\r\n    [Header(\"선호 미끼 (미끼 ID 기준)\")]\r\n    public List<string> preferredBaits;\r\n\r\n    [Header(\"드랍 아이템\")]\r\n    public List<RewardItem> rewards;\r\n\r\n    [Header(\"행동 패턴\")]\r\n    public List<PatternWeight> patternPool;\r\n\r\n    public float GetRandomSize()\r\n    {\r\n        return Random.Range(minSize, maxSize);\r\n    }\r\n\r\n    public enum Rarity\r\n    {\r\n        Common,\r\n        Uncommon,\r\n        Rare,\r\n        Epic,\r\n        Legendary\r\n    }\r\n}\r\n\r\n[System.Serializable]\r\npublic class RewardItem\r\n{\r\n    public string itemId;\r\n    public int minAmount = 1;\r\n    public int maxAmount = 1;\r\n    public float dropRate = 1.0f;\r\n}\r\n\r\n[System.Serializable]\r\npublic class PatternWeight\r\n{\r\n    public FishPatternSO pattern;\r\n    public int weight = 1;\r\n}\r\n"
+    },
+    {
+      "Name": "CalmPatternSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/CalmPatternSO.cs",
+      "Summary": "/ <summary> / 천천히 우측으로 이동하는 패턴 / </summary>",
+      "Content": "using System.Collections;\r\nusing UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Fishing/Patterns/CalmPattern\")]\r\npublic class CalmPatternSO : FishPatternSO\r\n{\r\n    [Header(\"Calm Pattern Settings\")]\r\n    [Tooltip(\"패턴 지속 시간(초)\")]\r\n    public float duration = 3f;\r\n\r\n    [Tooltip(\"초당 이동 거리\")]\r\n    public float moveSpeed = 0.2f;\r\n\r\n    /// <summary>\r\n    /// 천천히 우측으로 이동하는 패턴\r\n    /// </summary>\r\n    public override IEnumerator Execute(PatternExecutor executor)\r\n    {\r\n        float elapsed = 0f;\r\n        while (elapsed < duration)\r\n        {\r\n            Vector2 pos = executor.BaitManager.GetRealBaitLocalPosition();\r\n            pos += Vector2.right * (moveSpeed * Time.deltaTime);\r\n            executor.BaitManager.SetRealBaitLocalPosition(pos);\r\n\r\n            elapsed += Time.deltaTime;\r\n            yield return null;\r\n        }\r\n    }\r\n\r\n\r\n}\r\n"
+    },
+    {
+      "Name": "FishPatternSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/FishPatternSO.cs",
+      "Summary": "/ <summary> / 모든 패턴 SO의 공통 베이스 클래스. / FishPatternSO를 상속한 SO만 PatternExecutor에서 실행할 수 있습니다. / </summary>",
+      "Content": "using System.Collections;\r\nusing UnityEngine;\r\n\r\n/// <summary>\r\n/// 모든 패턴 SO의 공통 베이스 클래스.\r\n/// FishPatternSO를 상속한 SO만 PatternExecutor에서 실행할 수 있습니다.\r\n/// </summary>\r\npublic abstract class FishPatternSO : ScriptableObject, IFishPattern\r\n{\r\n    [Tooltip(\"말풍선으로 표시할 아이콘 스프라이트\")]\r\n    public Sprite icon;\r\n\r\n    [Header(\"Tension Settings\")]\r\n    [Tooltip(\"패턴 실행 중 텐션 상승량 배수 (기본 1×)\")]\r\n    public float tensionMultiplier = 1f;\r\n\r\n    /// <summary>\r\n    /// 이 패턴을 실행하는 코루틴.\r\n    /// </summary>\r\n    /// <param name=\"executor\">패턴 실행 컨텍스트</param>\r\n    public abstract IEnumerator Execute(PatternExecutor executor);\r\n}\r\n"
+    },
+    {
+      "Name": "IFishPattern.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/IFishPattern.cs",
+      "Summary": "/ <summary> / 물고기 행동 패턴 인터페이스 / Execute 코루틴에 PatternExecutor 컨텍스트를 전달받습니다. / </summary>",
+      "Content": "using System.Collections;\r\n\r\n/// <summary>\r\n/// 물고기 행동 패턴 인터페이스\r\n/// Execute 코루틴에 PatternExecutor 컨텍스트를 전달받습니다.\r\n/// </summary>\r\npublic interface IFishPattern\r\n{\r\n    /// <param name=\"executor\">\r\n    /// 현재 전투 컨텍스트:\r\n    /// - executor.BaitManager: 미끼 위치 제어\r\n    /// - executor.StatController: 물고기 스탯 제어\r\n    /// - executor.UIController: 물고기 UI 제어\r\n    /// </param>\r\n    IEnumerator Execute(PatternExecutor executor);\r\n}\r\n"
+    },
+    {
+      "Name": "PatternExecutor.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/PatternExecutor.cs",
+      "Summary": "/ <summary> / 물고기 전투 중 행동 패턴을 순차 실행하고, / 릴 당김 시 물고기를 끌어오며, / 스턴 스킬에 의한 기절 패턴도 지원합니다. / BaitUIController를 통해 UI(패턴 아이콘, HP 바)를 제어하고, / TensionController.Instance를 통해 텐션 배수를 조절합니다. / </summary>",
+      "Content": "using System.Collections;\r\nusing System.Collections.Generic;\r\nusing UnityEngine;\r\n\r\n/// <summary>\r\n/// 물고기 전투 중 행동 패턴을 순차 실행하고,\r\n/// 릴 당김 시 물고기를 끌어오며,\r\n/// 스턴 스킬에 의한 기절 패턴도 지원합니다.\r\n/// BaitUIController를 통해 UI(패턴 아이콘, HP 바)를 제어하고,\r\n/// TensionController.Instance를 통해 텐션 배수를 조절합니다.\r\n/// </summary>\r\npublic class PatternExecutor : MonoBehaviour\r\n{\r\n    // FishSO에서 전달된 패턴 리스트와 그 가중치\r\n    private List<FishPatternSO> patterns;\r\n    private List<int> weights;\r\n\r\n    // 실행 중인 코루틴 핸들\r\n    private Coroutine patternRoutine;\r\n    private Coroutine activePatternRoutine;\r\n    private Coroutine pullRoutine;\r\n    private Coroutine stunRoutine;\r\n\r\n    // 스턴 실행 중 플래그\r\n    private bool isStunned = false;\r\n\r\n    [Header(\"UI Controller\")]\r\n    [Tooltip(\"미끼 위 UI 제어 컴포넌트\")]\r\n    [SerializeField] private BaitUIController baitUIController;\r\n\r\n    [Header(\"Special Pattern\")]\r\n    [Tooltip(\"스턴 스킬로 강제 실행할 StunPattern (weight=0으로 설정)\")]\r\n    [SerializeField] private FishPatternSO stunPattern;\r\n\r\n    /// <summary>\r\n    /// 전투 시작 직전에 호출하여 UI를 숨기고,\r\n    /// FishSO의 patternPool을 읽어 패턴 목록과 가중치를 준비합니다.\r\n    /// </summary>\r\n    public void Initialize(FishSO fish)\r\n    {\r\n        // 전투 전 UI 숨김\r\n        baitUIController.HidePatternUI();\r\n\r\n        // 패턴 풀 & 가중치 초기화\r\n        patterns = new List<FishPatternSO>();\r\n        weights = new List<int>();\r\n        foreach (var pw in fish.patternPool)\r\n        {\r\n            patterns.Add(pw.pattern);\r\n            weights.Add(pw.weight);\r\n        }\r\n    }\r\n\r\n    /// <summary>\r\n    /// 전투 진입 시 호출하여 UI를 켜고, 랜덤 패턴 루프를 시작합니다.\r\n    /// </summary>\r\n    public void Activate()\r\n    {\r\n        // UI 활성화\r\n        baitUIController.ShowPatternUI();\r\n\r\n        // 이미 시작된 패턴 루프가 없으면 시작\r\n        if (patternRoutine == null)\r\n            patternRoutine = StartCoroutine(RunPatterns());\r\n    }\r\n\r\n    /// <summary>\r\n    /// 릴 당김 시작 시 호출: PullRoutine만 추가 실행합니다.\r\n    /// </summary>\r\n    public void StartPulling(float pullSpeed)\r\n    {\r\n        if (pullRoutine == null)\r\n            pullRoutine = StartCoroutine(PullRoutine(pullSpeed));\r\n    }\r\n\r\n    /// <summary>\r\n    /// 릴에서 손 떼면 호출: PullRoutine만 중단합니다.\r\n    /// </summary>\r\n    public void StopPulling()\r\n    {\r\n        if (pullRoutine != null)\r\n        {\r\n            StopCoroutine(pullRoutine);\r\n            pullRoutine = null;\r\n        }\r\n    }\r\n\r\n    /// <summary>\r\n    /// 스턴 스킬 발동 시 호출:\r\n    /// 랜덤 패턴 루프를 멈추고 StunPattern을 실행합니다.\r\n    /// </summary>\r\n    public void TriggerStun()\r\n    {\r\n        if (isStunned || stunPattern == null) return;\r\n\r\n        isStunned = true;\r\n        Debug.Log(\"스턴 진짜 됨\");\r\n\r\n        // 랜덤 패턴 루프 중단\r\n        if (patternRoutine != null)\r\n        {\r\n            StopCoroutine(patternRoutine);\r\n            patternRoutine = null;\r\n        }\r\n        if (activePatternRoutine != null)\r\n        {\r\n            StopCoroutine(activePatternRoutine);\r\n            activePatternRoutine = null;\r\n        }\r\n\r\n        // 스턴 패턴 실행\r\n        stunRoutine = StartCoroutine(RunStun());\r\n    }\r\n\r\n    private IEnumerator RunStun()\r\n    {\r\n        // 아이콘 교체\r\n        baitUIController.SetPatternIcon(stunPattern.icon);\r\n        // 텐션 배수는 FishPatternSO의 기본(1×) 그대로\r\n        TensionController.Instance.SetMultiplier(stunPattern.tensionMultiplier);\r\n\r\n        // 기절 패턴 실행 (3초 대기)\r\n        yield return StartCoroutine(stunPattern.Execute(this));\r\n\r\n        // 배수 복원\r\n        TensionController.Instance.ResetMultiplier();\r\n\r\n        isStunned = false;\r\n        stunRoutine = null;\r\n\r\n        // 랜덤 패턴 루프 재개\r\n        Activate();\r\n    }\r\n\r\n    // 실제 ‘끌어오기’ 루틴 (로컬 좌표 기반)\r\n    private IEnumerator PullRoutine(float pullSpeed)\r\n    {\r\n        Vector2 currentLocal = BaitManager.Instance.GetRealBaitLocalPosition();\r\n        while (true)\r\n        {\r\n            currentLocal += Vector2.left * (pullSpeed * Time.deltaTime);\r\n            BaitManager.Instance.SetRealBaitLocalPosition(currentLocal);\r\n            yield return null;\r\n        }\r\n    }\r\n\r\n    // 랜덤 패턴 루프\r\n    private IEnumerator RunPatterns()\r\n    {\r\n        while (!isStunned)\r\n        {\r\n            int idx = WeightedRandomPicker.SelectIndex(weights);\r\n            var pattern = patterns[idx];\r\n\r\n            // 아이콘 교체\r\n            baitUIController.SetPatternIcon(pattern.icon);\r\n            // 텐션 배수 설정\r\n            TensionController.Instance.SetMultiplier(pattern.tensionMultiplier);\r\n\r\n            // 패턴 실행\r\n            activePatternRoutine = StartCoroutine(pattern.Execute(this));\r\n            yield return activePatternRoutine;\r\n            activePatternRoutine = null;\r\n\r\n            // 배수 초기화\r\n            TensionController.Instance.ResetMultiplier();\r\n        }\r\n    }\r\n\r\n    /// <summary>Pattern.Execute 내부에서 미끼 위치·로직 제어 시 사용</summary>\r\n    public BaitManager BaitManager => BaitManager.Instance;\r\n}\r\n"
+    },
+    {
+      "Name": "RagePatternSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/RagePatternSO.cs",
+      "Summary": "",
+      "Content": "using System.Collections;\r\nusing UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Fishing/Patterns/RagePattern\")]\r\npublic class RagePatternSO : FishPatternSO\r\n{\r\n    [Header(\"Rage Pattern Settings\")]\r\n    [Tooltip(\"패턴 지속 시간(초)\")]\r\n    public float duration = 3f;\r\n\r\n    [Tooltip(\"초당 이동 속도\")]\r\n    public float moveSpeed = 1f;\r\n\r\n    public override IEnumerator Execute(PatternExecutor executor)\r\n    {\r\n        float elapsed = 0f;\r\n        while (elapsed < duration)\r\n        {\r\n            Vector2 pos = executor.BaitManager.GetRealBaitLocalPosition();\r\n            pos += Vector2.right * (moveSpeed * Time.deltaTime);\r\n            executor.BaitManager.SetRealBaitLocalPosition(pos);\r\n\r\n            elapsed += Time.deltaTime;\r\n            yield return null;\r\n        }\r\n    }\r\n}\r\n"
+    },
+    {
+      "Name": "RampagePatternSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/RampagePatternSO.cs",
+      "Summary": "",
+      "Content": "using System.Collections;\r\nusing UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Fishing/Patterns/RampagePattern\")]\r\npublic class RampagePatternSO : FishPatternSO\r\n{\r\n    [Header(\"Rampage Pattern Settings\")]\r\n    [Tooltip(\"패턴 지속 시간(초)\")]\r\n    public float duration = 2f;\r\n\r\n    [Tooltip(\"초당 이동 속도\")]\r\n    public float moveSpeed = 2f;\r\n\r\n    public override IEnumerator Execute(PatternExecutor executor)\r\n    {\r\n        float elapsed = 0f;\r\n        while (elapsed < duration)\r\n        {\r\n            Vector2 pos = executor.BaitManager.GetRealBaitLocalPosition();\r\n            pos += Vector2.right * (moveSpeed * Time.deltaTime);\r\n            executor.BaitManager.SetRealBaitLocalPosition(pos);\r\n\r\n            elapsed += Time.deltaTime;\r\n            yield return null;\r\n        }\r\n    }\r\n}\r\n"
+    },
+    {
+      "Name": "StunPatternSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/StunPatternSO.cs",
+      "Summary": "/ <summary> / 기절 상태(이동 없음). 텐션 multiplier는 FishPatternSO의 기본(1×) 사용. / </summary>",
+      "Content": "using System.Collections;\r\nusing UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Fishing/Patterns/StunPattern\")]\r\npublic class StunPatternSO : FishPatternSO\r\n{\r\n    [Header(\"Stun Pattern Settings\")]\r\n    [Tooltip(\"패턴 지속 시간(초)\")]\r\n    public float duration = 3f;\r\n\r\n    /// <summary>\r\n    /// 기절 상태(이동 없음). 텐션 multiplier는 FishPatternSO의 기본(1×) 사용.\r\n    /// </summary>\r\n    public override IEnumerator Execute(PatternExecutor executor)\r\n    {\r\n        float elapsed = 0f;\r\n        while (elapsed < duration)\r\n        {\r\n            // 아무 이동도 하지 않고 시간만 흘려 보냄\r\n            elapsed += Time.deltaTime;\r\n            yield return null;\r\n        }\r\n    }\r\n}\r\n"
+    },
+    {
+      "Name": "WeightedRandomPicker.cs",
+      "RelativePath": "Assets/3_DataScripts/Pattern/WeightedRandomPicker.cs",
+      "Summary": "/ <summary> / List[int] 형태의 가중치에서 무작위 인덱스를 뽑아주는 유틸리티 / </summary>",
+      "Content": "using System.Collections.Generic;\r\nusing UnityEngine;\r\n\r\n/// <summary>\r\n/// List[int] 형태의 가중치에서 무작위 인덱스를 뽑아주는 유틸리티\r\n/// </summary>\r\npublic static class WeightedRandomPicker\r\n{\r\n    public static int SelectIndex(List<int> weights)\r\n    {\r\n        int total = 0;\r\n        foreach (int w in weights) total += w;\r\n\r\n        int r = Random.Range(0, total);\r\n        int sum = 0;\r\n        for (int i = 0; i < weights.Count; i++)\r\n        {\r\n            sum += weights[i];\r\n            if (r < sum) return i;\r\n        }\r\n        return weights.Count - 1;\r\n    }\r\n}\r\n"
+    },
+    {
+      "Name": "PetSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Pet/PetSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Pet/Pet\")]\r\npublic class PetSO : ScriptableObject\r\n{\r\n    public string id;\r\n    public string petName;\r\n    public Sprite icon;\r\n    [TextArea] public string description;\r\n\r\n    public SkillSO skill; // 이 펫이 사용하는 고유 스킬\r\n}\r\n"
+    },
+    {
+      "Name": "SkillSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Skill/SkillSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Skill/Skill\")]\r\npublic class SkillSO : ScriptableObject\r\n{\r\n    public string skillId;\r\n    public string skillName;\r\n    public float manaCost;\r\n    public float cooldown;\r\n    public float damageMultiplier = 1.0f; // 배율\r\n    public int castCount = 1;             // 시전 횟수\r\n\r\n    [Header(\"Visual & Timing\")]\r\n    public GameObject effectPrefab;     // VFX / 애니메이션 프리팹\r\n    public string animTriggerName;   // Animator에서 사용할 Trigger 이름\r\n    public Vector3 effectOffset;        // ← 여기에 오프셋 정보 추가\r\n\r\n    [Header(\"Animation\")]\r\n    public AnimatorOverrideController overrideController;\r\n}\r\n"
+    }
+  ]
+}

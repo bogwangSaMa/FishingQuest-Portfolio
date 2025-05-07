@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Rage
   m_EditorClassIdentifier: 
   icon: {fileID: 5908257470138330340, guid: 6fea8cc45eed61a4e8e350170d299a5e, type: 3}
-  tensionMultiplier: 2
+  tensionMultiplier: 1
   duration: 3
   moveSpeed: 1

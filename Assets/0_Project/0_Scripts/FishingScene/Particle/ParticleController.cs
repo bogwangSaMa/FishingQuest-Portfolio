@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ParicleController : MonoBehaviour
+public class ParticleController : MonoBehaviour
 {
     private ParticleSystem ps;
 

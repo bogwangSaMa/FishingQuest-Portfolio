@@ -22,7 +22,7 @@ public class TestParticleButton : MonoBehaviour
 
         GameObject obj = Instantiate(particlePrefab, spawnPosition, Quaternion.identity);
 
-        ParicleController skill = obj.GetComponent<ParicleController>();
+        ParticleController skill = obj.GetComponent<ParticleController>();
         if (skill != null)
         {
             skill.PlayEffect(spawnPosition, testSpeed, testCount, testRadius);

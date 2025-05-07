@@ -33,7 +33,7 @@ public class SkillButtonManager : MonoBehaviour
     /// </summary>
     public bool TryCastSkill(int slotIndex)
     {
-        var petIds = PlayerManager.Instance.playerData.equippedPetIds;
+        var petIds = PlayerDataManager.Instance.playerData.equippedPetIds;
         if (slotIndex >= petIds.Count) return false;
 
         var pet = PetManager.Instance.GetPetById(petIds[slotIndex]);

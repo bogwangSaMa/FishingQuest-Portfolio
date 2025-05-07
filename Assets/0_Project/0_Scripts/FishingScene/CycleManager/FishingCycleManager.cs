@@ -81,20 +81,20 @@ public class FishingCycleManager : MonoBehaviour
             case FishingState.Idle:
                 currentState = FishingState.Casting;
                 FishingEventManager.RaiseFishingCycleStarted();
-                FindObjectOfType<PlayerAnimationController>()?.PlayCastAnimation();
+                Object.FindFirstObjectByType<PlayerAnimationController>()?.PlayCastAnimation();
                 return;
 
             case FishingState.WaitingBite:
                 Debug.Log("[Reel] 미끼를 회수하고 낚시 사이클을 종료합니다.");
                 currentState = FishingState.Bating;
 
-                FindObjectOfType<PlayerAnimationController>()?.PlayHooksetAnimation();
+                Object.FindFirstObjectByType<PlayerAnimationController>()?.PlayHooksetAnimation();
                 baitManager.RetrieveCurrentBait(); // 데미지 없이 회수
                 return;
 
             case FishingState.Bite:
                 currentState = FishingState.Bating;
-                FindObjectOfType<PlayerAnimationController>()?.PlayHooksetAnimation();
+                Object.FindFirstObjectByType<PlayerAnimationController>()?.PlayHooksetAnimation();
 
                 baitingElapsedTime = Time.time - baitingStartTime;
 
@@ -209,7 +209,7 @@ public class FishingCycleManager : MonoBehaviour
         currentState = FishingState.Bite;
         baitingStartTime = Time.time;
 
-        var lineCtrl = FindObjectOfType<FishingLineController>();
+        var lineCtrl = Object.FindFirstObjectByType<FishingLineController>();
         lineCtrl?.SnapToStraight(); // 여기서 줄을 팽팽하게
 
         Debug.Log("[FishingCycleManager] 상태 전환 → Bite");
@@ -224,7 +224,7 @@ public class FishingCycleManager : MonoBehaviour
         currentState = FishingState.Idle;
 
         // 기존 하단 UI 리셋
-        
+
         skillButtonController.ResetAllCooldowns();
         //tensionController.ResetTension();
         //TensionController.Instance.ResetTension();

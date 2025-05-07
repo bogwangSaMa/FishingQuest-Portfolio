@@ -18,19 +18,22 @@ EditorUserSettings:
       value: 500601000700595f5a0d5e72417a094443154b2b2e787669792c1937b4b7643d
       flags: 0
     RecentlyUsedSceneGuid-3:
-      value: 5007575f5205590b5b5d5c724073064410161a73747d2260292d1c64b1e46c69
-      flags: 0
-    RecentlyUsedSceneGuid-4:
-      value: 5001035501565a5f590f587416750744104f4f28787c25647d7e4f37b4b66d6b
-      flags: 0
-    RecentlyUsedSceneGuid-5:
       value: 5a020d03510c590c55580a7b137a5b444f161b7f2f297334747b1f36b6e23260
       flags: 0
-    RecentlyUsedSceneGuid-6:
+    RecentlyUsedSceneGuid-4:
       value: 550600535d015858550b587215775a444e164a792d7d77612f7a4a65b1e6326d
+      flags: 0
+    RecentlyUsedSceneGuid-5:
+      value: 5007575f5205590b5b5d5c724073064410161a73747d2260292d1c64b1e46c69
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 5001035501565a5f590f587416750744104f4f28787c25647d7e4f37b4b66d6b
       flags: 0
     RecentlyUsedSceneGuid-7:
       value: 0054060253560d0a5c0d0e2616270f444016497d2d7d71682e784d63b6e5356c
+      flags: 0
+    UnityRemoteDevice:
+      value: 225f4d46245b0d4902070862342649191512
       flags: 0
     vcSharedLogLevel:
       value: 0d5e400f0650

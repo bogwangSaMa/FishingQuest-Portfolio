@@ -1,12 +1,8 @@
 using UnityEngine;
-using System.IO;
 
 public class PlayerManager : MonoBehaviour
 {
     public static PlayerManager Instance;
-    public PlayerData playerData;
-
-    private string filePath => Path.Combine(Application.persistentDataPath, "player_data.json");
 
     private void Awake()
     {
@@ -14,58 +10,29 @@ public class PlayerManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            LoadOrCreate();
         }
-        else
-        {
-            Destroy(gameObject);
-        }
+        else Destroy(gameObject);
     }
 
-    private void LoadOrCreate()
-    {
-        if (File.Exists(filePath))
-        {
-            string json = File.ReadAllText(filePath);
-            playerData = JsonUtility.FromJson<PlayerData>(json);
-        }
-        else
-        {
-            playerData = CreateDefaultPlayerData();
-            Save();
-        }
-    }
-
-    private PlayerData CreateDefaultPlayerData()
-    {
-        return new PlayerData
-        {
-            playerId = "player_test",
-            nickname = "test",
-            baseStats = new PlayerBaseStats(),
-            equipped = new EquippedData()
-        };
-    }
-
-    public void Save()
-    {
-        string json = JsonUtility.ToJson(playerData, true);
-        File.WriteAllText(filePath, json);
-    }
-
+    /// <summary>
+    /// 장비 장착 효과 등을 반영한 최종 공격력 계산
+    /// </summary>
     public float GetFinalAttack()
     {
-        float baseAttack = playerData.baseStats.attack;
+        // JSON 입출력은 PlayerDataManager에서 이미 처리되었으니,
+        // 매번 최신 데이터를 PlayerDataManager에서 가져다 사용
+        var data = PlayerDataManager.Instance.playerData;
 
-        RodSO rod = EquipmentManager.Instance.GetRod(playerData.equipped.rodId);
+        float baseAttack = data.baseStats.attack;
 
+        // 장착한 릴(Rod) 스탯 추가
+        RodSO rod = EquipmentManager.Instance.GetRod(data.equipped.rodId);
         if (rod != null) baseAttack += rod.attack;
 
-        // ±3% 오차 적용
+        // ±3% 변동
         float offset = Random.Range(-0.03f, 0.03f);
         baseAttack *= 1f + offset;
 
         return baseAttack;
     }
 }
-
