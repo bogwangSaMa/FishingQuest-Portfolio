@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
 using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
@@ -24,16 +26,10 @@ public class InventoryManager : MonoBehaviour
     private void LoadItemDatabase()
     {
         _itemDatabase = new Dictionary<string, ItemSO>();
-        var allItems = Resources.LoadAll<ItemSO>("Items");
-        foreach (var so in allItems)
-        {
-            if (!_itemDatabase.ContainsKey(so.id))
-                _itemDatabase.Add(so.id, so);
-            else
-                Debug.LogWarning($"중복된 ItemSO id 발견: {so.id}");
-        }
-        Debug.Log($"ItemDatabase 로드 완료: {_itemDatabase.Count}개 아이템 등록");
+        foreach (var so in Resources.LoadAll<ItemSO>("Items"))
+            _itemDatabase[so.id] = so;
     }
+
 
     // 카테고리별 슬롯 리스트를 반환하는 헬퍼
     private List<InventorySlot> GetList(ItemCategory cat)
@@ -61,44 +57,16 @@ public class InventoryManager : MonoBehaviour
     public List<InventorySlot> GetAllSlots()
     {
         var inv = PlayerDataManager.Instance.playerData.inventory;
-        var all = new List<InventorySlot>();
-        all.AddRange(inv.equipmentSlots);
-        all.AddRange(inv.runeSlots);
-        all.AddRange(inv.consumableSlots);
-        all.AddRange(inv.othersSlots);
-        return all;
+        return inv.equipmentSlots
+            .Concat(inv.runeSlots)
+            .Concat(inv.consumableSlots)
+            .Concat(inv.othersSlots)
+            .ToList();
     }
 
-    /// <summary>
-    /// 아이템 추가: SO에서 카테고리 읽어서 해당 리스트에 넣음
-    /// </summary>
-/*    public bool AddItem(string itemId, int qty)
-    {
-        if (!_itemDatabase.TryGetValue(itemId, out var so))
-        {
-            Debug.LogWarning($"AddItem 실패: '{itemId}' 아이템 없음");
-            return false;
-        }
-
-        var list = GetList(so.category);
-        var slot = list.Find(s => s.itemId == itemId);
-        if (slot != null)
-        {
-            slot.count = Mathf.Min(slot.count + qty, so.maxStack);
-        }
-        else
-        {
-            list.Add(new InventorySlot
-            {
-                itemId = itemId,
-                count = Mathf.Min(qty, so.maxStack)
-            });
-        }
-
-        OnInventoryChanged?.Invoke();
-        PlayerDataManager.Instance.Save();
-        return true;
-    }*/
+    /// <summary>GUID로 슬롯 객체를 찾아옵니다.</summary>
+    public InventorySlot GetSlotByGuid(string guid)
+        => GetAllSlots().FirstOrDefault(s => s.guid == guid);
 
     public bool AddItem(string itemId, int qty)
     {
@@ -109,45 +77,38 @@ public class InventoryManager : MonoBehaviour
         }
 
         var inv = PlayerDataManager.Instance.playerData.inventory;
-
-        // 1) 네 개 리스트 합쳐서 사용 중인 슬롯 수 계산
-        int usedSlots = inv.equipmentSlots.Count
-                      + inv.runeSlots.Count
-                      + inv.consumableSlots.Count
-                      + inv.othersSlots.Count;
-
-        // 2) 같은 슬롯이 이미 있으면 새 슬롯 필요 없음
         var list = GetList(so.category);
-        bool hasSlot = list.Exists(s => s.itemId == itemId);
-        bool needsSlot = !hasSlot;
-
-        // 3) 빈 슬롯이 필요한데 이미 가득 찼으면 추가 차단
-        if (needsSlot && usedSlots >= inv.maxSlots)
+        bool exists = list.Exists(s => s.itemId == itemId);
+        int used = GetAllSlots().Count;
+        bool canAdd = exists || used < inv.maxSlots;
+        if (!canAdd)
         {
-            Debug.LogWarning("인벤토리가 가득 찼습니다. 슬롯을 확장하세요.");
+            Debug.LogWarning("인벤토리가 가득 찼습니다.");
             return false;
         }
 
-        // 4) 기존 로직: 중첩 가능 → count 증가, 아니면 새 슬롯 추가
-        if (hasSlot)
+        if (exists)
         {
             var slot = list.Find(s => s.itemId == itemId);
             slot.count = Mathf.Min(slot.count + qty, so.maxStack);
         }
         else
         {
-            list.Add(new InventorySlot
+            // 새 슬롯 생성 시 GUID·currentStats·equipmentType 세팅
+            var newSlot = new InventorySlot
             {
                 itemId = itemId,
-                count = Mathf.Min(qty, so.maxStack)
-            });
+                count = Mathf.Min(qty, so.maxStack),
+                guid = Guid.NewGuid().ToString(),
+                currentStats = so is EquipmentSO eq ? new List<StatEntry>(eq.baseStats) : new List<StatEntry>(),
+            };
+            list.Add(newSlot);
         }
 
         OnInventoryChanged?.Invoke();
         PlayerDataManager.Instance.Save();
         return true;
     }
-
 
     /// <summary>
     /// 아이템 제거: SO에서 카테고리 읽어서 해당 리스트에서 제거

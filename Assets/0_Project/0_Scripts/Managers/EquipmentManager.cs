@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EquipmentManager : MonoBehaviour
 {
-    public static EquipmentManager Instance;
+/*    public static EquipmentManager Instance;
 
     private Dictionary<string, RodSO> rodDict = new();
 
@@ -23,5 +23,5 @@ public class EquipmentManager : MonoBehaviour
         }
     }
 
-    public RodSO GetRod(string id) => rodDict.TryGetValue(id, out var rod) ? rod : null;
+    public RodSO GetRod(string id) => rodDict.TryGetValue(id, out var rod) ? rod : null;*/
 }

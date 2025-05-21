@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 public class PlayerSkillTrigger : MonoBehaviour, IPointerDownHandler
 {
     [SerializeField] private EnergyUIController energyUI;
-    [SerializeField] private SkillSO playerSkill;
+    [SerializeField] private ActiveSkillSO playerSkill;
 
     public void OnPointerDown(PointerEventData eventData)
     {
@@ -29,7 +29,6 @@ public class PlayerSkillTrigger : MonoBehaviour, IPointerDownHandler
             var executor = bait.GetComponentInChildren<PatternExecutor>();
             if (executor != null)
                 executor.TriggerStun();
-            Debug.Log("Ω∫≈œ Ω««‡µ ");
         }
 
     }

@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29f439c571593ed449f335e1bbee4ee9, type: 3}
+  m_Name: EgyptCat
+  m_EditorClassIdentifier: 
+  id: EgyptCat
+  petName: EgyptCat
+  icon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+  description: EgyptCat
+  activeSkill: {fileID: 11400000, guid: 8274e531464818d46953ee5b98c22976, type: 2}
+  passiveSkills: []
+  category: 5
+  baseStats:
+    ATK: 0
+    DMG: 0
+    STR: 10
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  statsPerLevel:
+    ATK: 0
+    DMG: 0
+    STR: 0
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  tiers:
+  - starCount: 1
+    tierName: EgyptCat_1
+    tierDescription: EgyptCat_1
+    tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 2
+    tierName: EgyptCat_2
+    tierDescription: EgyptCat_2
+    tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 3
+    tierName: EgyptCat_3
+    tierDescription: EgyptCat_3
+    tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 1
+  - starCount: 4
+    tierName: EgyptCat_4
+    tierDescription: EgyptCat_4
+    tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 2
+  - starCount: 5
+    tierName: EgyptCat_5
+    tierDescription: EgyptCat_5
+    tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 3

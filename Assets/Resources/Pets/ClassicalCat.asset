@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29f439c571593ed449f335e1bbee4ee9, type: 3}
+  m_Name: ClassicalCat
+  m_EditorClassIdentifier: 
+  id: ClassicalCat
+  petName: ClassicalCat
+  icon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+  description: ClassicalCat
+  activeSkill: {fileID: 11400000, guid: ba3fa53c9d227824a899c5a497410c44, type: 2}
+  passiveSkills:
+  - {fileID: 11400000, guid: 3672a07bfdfbd264eae5de6e9913c1b7, type: 2}
+  - {fileID: 11400000, guid: 3672a07bfdfbd264eae5de6e9913c1b7, type: 2}
+  - {fileID: 11400000, guid: 3672a07bfdfbd264eae5de6e9913c1b7, type: 2}
+  category: 3
+  baseStats:
+    ATK: 0
+    DMG: 0
+    STR: 10
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  statsPerLevel:
+    ATK: 0
+    DMG: 0
+    STR: 0
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  tiers:
+  - starCount: 1
+    tierName: ClassicalCat_1
+    tierDescription: ClassicalCat_1
+    tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 2
+    tierName: ClassicalCat_2
+    tierDescription: ClassicalCat_2
+    tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 3
+    tierName: ClassicalCat_3
+    tierDescription: ClassicalCat_3
+    tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 1
+  - starCount: 4
+    tierName: ClassicalCat_4
+    tierDescription: ClassicalCat_4
+    tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 2
+  - starCount: 5
+    tierName: ClassicalCat_5
+    tierDescription: ClassicalCat_5
+    tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 3

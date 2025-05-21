@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 762b4116d8340884cada3544b444a67c, type: 3}
+  m_Name: AS_Firebomb
+  m_EditorClassIdentifier: 
+  skillId: AS_Firebomb
+  skillName: AS_Firebomb
+  description: AS_Firebomb
+  cooldown: 0
+  icon: {fileID: -7921052967969465774, guid: 5b9794330790117468c9363c0ee7a3be, type: 3}
+  manualTrigger: {fileID: 11400000, guid: e1d8c314d3cc887479d3ca807e8c37e3, type: 2}
+  effects:
+  - {fileID: 11400000, guid: f1827b98580374843b3b7a098226e68d, type: 2}

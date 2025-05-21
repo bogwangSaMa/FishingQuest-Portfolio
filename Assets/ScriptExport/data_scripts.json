@@ -1,16 +1,12 @@
 ﻿{
   "RootPath": "Assets/3_DataScripts",
   "FolderStructure": {
-    "Assets\\3_DataScripts\\Equipments": [
-      "EquipmentBaseSO.cs",
-      "FloatSO.cs",
-      "HookSO.cs",
-      "LineSO.cs",
-      "ReelSO.cs",
-      "RodSO.cs"
-    ],
     "Assets\\3_DataScripts\\Fish": [
       "FishSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Item": [
+      "CraftingMaterialSO.cs",
+      "ItemSO.cs"
     ],
     "Assets\\3_DataScripts\\Pattern": [
       "CalmPatternSO.cs",
@@ -25,52 +21,54 @@
     "Assets\\3_DataScripts\\Pet": [
       "PetSO.cs"
     ],
+    "Assets\\3_DataScripts\\Player": [
+      "EquippedData.cs",
+      "InventoryData.cs",
+      "InventorySlot.cs",
+      "PlayerBaseStats.cs",
+      "PlayerData.cs",
+      "PlayerDataDebug.cs"
+    ],
     "Assets\\3_DataScripts\\Skill": [
       "SkillSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Item\\Consumable": [
+      "ConsumableSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Item\\Equipment": [
+      "EquipmentBaseSO.cs",
+      "EquipmentSO.cs",
+      "FloatSO.cs",
+      "HookSO.cs",
+      "LineSO.cs",
+      "ReelSO.cs",
+      "RodSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Item\\Others": [
+      "OthersSO.cs"
+    ],
+    "Assets\\3_DataScripts\\Item\\Rune": [
+      "RuneSO.cs"
     ]
   },
   "Scripts": [
-    {
-      "Name": "EquipmentBaseSO.cs",
-      "RelativePath": "Assets/3_DataScripts/Equipments/EquipmentBaseSO.cs",
-      "Summary": "",
-      "Content": "using UnityEngine;\r\n\r\npublic abstract class EquipmentBaseSO : ScriptableObject\r\n{\r\n    public string id;\r\n    public string displayName;\r\n    public Sprite icon;\r\n}\r\n"
-    },
-    {
-      "Name": "FloatSO.cs",
-      "RelativePath": "Assets/3_DataScripts/Equipments/FloatSO.cs",
-      "Summary": "",
-      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Float\")]\r\npublic class FloatSO : EquipmentBaseSO\r\n{\r\n    public float bigFishChance;\r\n    public float rareFishChance;\r\n}\r\n"
-    },
-    {
-      "Name": "HookSO.cs",
-      "RelativePath": "Assets/3_DataScripts/Equipments/HookSO.cs",
-      "Summary": "",
-      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Hook\")]\r\npublic class HookSO : EquipmentBaseSO\r\n{\r\n    public int criticalRate;\r\n}\r\n"
-    },
-    {
-      "Name": "LineSO.cs",
-      "RelativePath": "Assets/3_DataScripts/Equipments/LineSO.cs",
-      "Summary": "",
-      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Line\")]\r\npublic class LineSO : EquipmentBaseSO\r\n{\r\n    public int HP;\r\n}\r\n"
-    },
-    {
-      "Name": "ReelSO.cs",
-      "RelativePath": "Assets/3_DataScripts/Equipments/ReelSO.cs",
-      "Summary": "",
-      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Reel\")]\r\npublic class ReelSO : EquipmentBaseSO\r\n{\r\n    public int attackSpeed;\r\n}\r\n"
-    },
-    {
-      "Name": "RodSO.cs",
-      "RelativePath": "Assets/3_DataScripts/Equipments/RodSO.cs",
-      "Summary": "",
-      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Rod\")]\r\npublic class RodSO : EquipmentBaseSO\r\n{\r\n    public int attack;\r\n}\r\n"
-    },
     {
       "Name": "FishSO.cs",
       "RelativePath": "Assets/3_DataScripts/Fish/FishSO.cs",
       "Summary": "",
       "Content": "using System.Collections.Generic;\r\nusing UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Fish/Fish\")]\r\npublic class FishSO : ScriptableObject\r\n{\r\n    [Header(\"기본 정보\")]\r\n    public string id;\r\n    public string fishName;\r\n    public Sprite sprite;\r\n    [TextArea] public string description;\r\n\r\n    [Header(\"물리적 특성\")]\r\n    [Tooltip(\"최소크기\")]\r\n    public float minSize;\r\n    [Tooltip(\"최대크기\")]\r\n    public float maxSize;\r\n    [Tooltip(\"이동속도\")]\r\n    public float moveSpeed;\r\n\r\n    [Header(\"스탯 정보\")]\r\n    public Rarity rarity;\r\n    [Tooltip(\"체력\")]\r\n    public int maxHp;\r\n\r\n    [Tooltip(\"릴 당김 시 텐션 상승량 (물고기의 강함을 나타냄)\")]\r\n    public float tensionPower;\r\n\r\n    [Header(\"선호 미끼 (미끼 ID 기준)\")]\r\n    public List<string> preferredBaits;\r\n\r\n    [Header(\"드랍 아이템\")]\r\n    public List<RewardItem> rewards;\r\n\r\n    [Header(\"행동 패턴\")]\r\n    public List<PatternWeight> patternPool;\r\n\r\n    public float GetRandomSize()\r\n    {\r\n        return Random.Range(minSize, maxSize);\r\n    }\r\n\r\n    public enum Rarity\r\n    {\r\n        Common,\r\n        Uncommon,\r\n        Rare,\r\n        Epic,\r\n        Legendary\r\n    }\r\n}\r\n\r\n[System.Serializable]\r\npublic class RewardItem\r\n{\r\n    public string itemId;\r\n    public int minAmount = 1;\r\n    public int maxAmount = 1;\r\n    public float dropRate = 1.0f;\r\n}\r\n\r\n[System.Serializable]\r\npublic class PatternWeight\r\n{\r\n    public FishPatternSO pattern;\r\n    public int weight = 1;\r\n}\r\n"
+    },
+    {
+      "Name": "CraftingMaterialSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/CraftingMaterialSO.cs",
+      "Summary": "현재는 추가 필드 없음 향후 분해 보상, 판매 가격 등이 필요하면 이곳에 선언",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"FishingQuest/Item/CraftingMaterial\")]\r\npublic class CraftingMaterialSO : ItemSO\r\n{\r\n    // 현재는 추가 필드 없음\r\n    // 향후 분해 보상, 판매 가격 등이 필요하면 이곳에 선언\r\n}\r\n"
+    },
+    {
+      "Name": "ItemSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/ItemSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\npublic enum ItemCategory\r\n{\r\n    Equipment,        // 장비\r\n    Rune,             // 룬 (추후 스킬석 등)\r\n    Consumable,       // 소비템(포션, 음식 등)\r\n    Others            // 그 외(제작재료 등)\r\n}\r\n[CreateAssetMenu(menuName = \"FishingQuest/Item/Base\")]\r\npublic class ItemSO : ScriptableObject\r\n{\r\n    [Tooltip(\"아이템 고유 ID\")]\r\n    public string id;\r\n    public string displayName;\r\n    public Sprite icon;\r\n\r\n    [Tooltip(\"아이템 카테고리\")]\r\n    public ItemCategory category;\r\n\r\n    [Tooltip(\"최대 중첩 개수 (장비는 1로 설정)\")]\r\n    public int maxStack = 1;\r\n}\r\n"
     },
     {
       "Name": "CalmPatternSO.cs",
@@ -127,10 +125,106 @@
       "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Pet/Pet\")]\r\npublic class PetSO : ScriptableObject\r\n{\r\n    public string id;\r\n    public string petName;\r\n    public Sprite icon;\r\n    [TextArea] public string description;\r\n\r\n    public SkillSO skill; // 이 펫이 사용하는 고유 스킬\r\n}\r\n"
     },
     {
+      "Name": "EquippedData.cs",
+      "RelativePath": "Assets/3_DataScripts/Player/EquippedData.cs",
+      "Summary": "",
+      "Content": "[System.Serializable]\r\npublic class EquippedData\r\n{\r\n    public string rodId = \"Rod_1\";\r\n    public string lineId = \"Line_1\";\r\n    public string reelId = \"Reel_1\";\r\n    public string hookId = \"Hook_1\";\r\n    public string floatId = \"Float_1\";\r\n}\r\n\r\n"
+    },
+    {
+      "Name": "InventoryData.cs",
+      "RelativePath": "Assets/3_DataScripts/Player/InventoryData.cs",
+      "Summary": "카테고리별 슬롯 리스트",
+      "Content": "using System.Collections.Generic;\r\nusing UnityEngine;\r\n\r\n[System.Serializable]\r\npublic class InventoryData\r\n{\r\n    [Tooltip(\"플레이어가 사용할 수 있는 최대 슬롯 수\")]\r\n    public int maxSlots = 100;\r\n\r\n    // 카테고리별 슬롯 리스트\r\n    public List<InventorySlot> equipmentSlots = new();  // 장비\r\n    public List<InventorySlot> runeSlots = new();  // 룬\r\n    public List<InventorySlot> consumableSlots = new();  // 소비템\r\n    public List<InventorySlot> othersSlots = new();  // 기타\r\n\r\n    // public List<InventorySlot> slots = new();\r\n}\r\n"
+    },
+    {
+      "Name": "InventorySlot.cs",
+      "RelativePath": "Assets/3_DataScripts/Player/InventorySlot.cs",
+      "Summary": "",
+      "Content": "[System.Serializable]\r\npublic class InventorySlot\r\n{\r\n    public string itemId;\r\n    public int count;\r\n}\r\n"
+    },
+    {
+      "Name": "PlayerBaseStats.cs",
+      "RelativePath": "Assets/3_DataScripts/Player/PlayerBaseStats.cs",
+      "Summary": "",
+      "Content": "[System.Serializable]\r\npublic class PlayerBaseStats\r\n{\r\n    public float attack;\r\n    public float hp = 1000f;\r\n    public float critRate;\r\n    public float critDamage;\r\n    public float attackSpeed;\r\n    public float bigFishChance;\r\n    public float rareFishChance;\r\n}\r\n"
+    },
+    {
+      "Name": "PlayerData.cs",
+      "RelativePath": "Assets/3_DataScripts/Player/PlayerData.cs",
+      "Summary": "",
+      "Content": "using System.Collections.Generic;\r\n\r\n[System.Serializable]\r\npublic class PlayerData\r\n{\r\n    public string playerId;\r\n    public string nickname;\r\n    public PlayerBaseStats baseStats;\r\n    public EquippedData equipped;\r\n    public List<string> equippedPetIds = new List<string>\r\n    {\r\n        \"cat_knight\",\r\n        \"cat_origin\",\r\n        \"cat_wizard\",\r\n        \"cat_priest\"\r\n    };\r\n\r\n    public InventoryData inventory = new InventoryData();\r\n}\r\n\r\n"
+    },
+    {
+      "Name": "PlayerDataDebug.cs",
+      "RelativePath": "Assets/3_DataScripts/Player/PlayerDataDebug.cs",
+      "Summary": "PlayerDataManager 로직으로 완전 대체",
+      "Content": "using UnityEngine;\r\nusing System.IO;\r\n\r\npublic class PlayerDataDebug : MonoBehaviour\r\n{\r\n    public static PlayerDataDebug Instance { get; private set; }\r\n\r\n    void Awake()\r\n    {\r\n        if (Instance == null) { Instance = this; DontDestroyOnLoad(gameObject); }\r\n        else Destroy(gameObject);\r\n    }\r\n\r\n    // PlayerDataManager 로직으로 완전 대체\r\n    public void SavePlayerData()\r\n    {\r\n        PlayerDataManager.Instance.Save();\r\n        Debug.Log(\"▶ PlayerData saved.\");\r\n    }\r\n\r\n    public void LoadPlayerData()\r\n    {\r\n        PlayerDataManager.Instance.Load();\r\n        var pd = PlayerDataManager.Instance.playerData;\r\n        //Debug.Log($\"▶ PlayerData loaded. Nickname: {pd.nickname}, Inventory slots: {pd.inventory.slots.Count}\");\r\n    }\r\n\r\n    // 인벤토리 테스트 메서드\r\n    public void AddTestItem(string itemId, int qty)\r\n    {\r\n        bool success = InventoryManager.Instance.AddItem(itemId, qty);\r\n        Debug.Log($\"▶ AddItem({itemId}, {qty}) => {success}\");\r\n    }\r\n\r\n    public void RemoveTestItem(string itemId, int qty)\r\n    {\r\n        bool success = InventoryManager.Instance.RemoveItem(itemId, qty);\r\n        Debug.Log($\"▶ RemoveItem({itemId}, {qty}) => {success}\");\r\n    }\r\n\r\n    public void Additem()\r\n    {\r\n        AddTestItem(\"1\", 1);\r\n    }\r\n\r\n    public void Removeitem()\r\n    {\r\n        RemoveTestItem(\"1\", 1);\r\n    }\r\n}\r\n"
+    },
+    {
       "Name": "SkillSO.cs",
       "RelativePath": "Assets/3_DataScripts/Skill/SkillSO.cs",
       "Summary": "",
       "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Skill/Skill\")]\r\npublic class SkillSO : ScriptableObject\r\n{\r\n    public string skillId;\r\n    public string skillName;\r\n    public float manaCost;\r\n    public float cooldown;\r\n    public float damageMultiplier = 1.0f; // 배율\r\n    public int castCount = 1;             // 시전 횟수\r\n\r\n    [Header(\"Visual & Timing\")]\r\n    public GameObject effectPrefab;     // VFX / 애니메이션 프리팹\r\n    public string animTriggerName;   // Animator에서 사용할 Trigger 이름\r\n    public Vector3 effectOffset;        // ← 여기에 오프셋 정보 추가\r\n\r\n    [Header(\"Animation\")]\r\n    public AnimatorOverrideController overrideController;\r\n}\r\n"
+    },
+    {
+      "Name": "ConsumableSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Consumable/ConsumableSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Game/Item/ConsumableSO\")]\r\npublic class ConsumableSO : ItemSO\r\n{\r\n    \r\n}\r\n"
+    },
+    {
+      "Name": "EquipmentBaseSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Equipment/EquipmentBaseSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\npublic abstract class EquipmentBaseSO : ScriptableObject\r\n{\r\n    public string id;\r\n    public string displayName;\r\n    public Sprite icon;\r\n}\r\n"
+    },
+    {
+      "Name": "EquipmentSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Equipment/EquipmentSO.cs",
+      "Summary": "…추가 스탯 필드…",
+      "Content": "using UnityEngine;\r\n\r\npublic enum EquipPartType { Float, Hook, Line, Reel, Rod }\r\n\r\n[CreateAssetMenu(menuName = \"Game/Item/EquipmentSO\")]\r\npublic class EquipmentSO : ItemSO\r\n{\r\n    [Header(\"장비 종류\")]\r\n    public EquipPartType partType;\r\n\r\n    [Header(\"장비 스탯\")]\r\n    public int attack;\r\n    // …추가 스탯 필드…\r\n}\r\n"
+    },
+    {
+      "Name": "FloatSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Equipment/FloatSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Float\")]\r\npublic class FloatSO : ItemSO\r\n{\r\n    public float bigFishChance;\r\n    public float rareFishChance;\r\n}\r\n"
+    },
+    {
+      "Name": "HookSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Equipment/HookSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Hook\")]\r\npublic class HookSO : ItemSO\r\n{\r\n    public int criticalRate;\r\n}\r\n"
+    },
+    {
+      "Name": "LineSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Equipment/LineSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Line\")]\r\npublic class LineSO : ItemSO\r\n{\r\n    public int HP;\r\n}\r\n"
+    },
+    {
+      "Name": "ReelSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Equipment/ReelSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Reel\")]\r\npublic class ReelSO : ItemSO\r\n{\r\n    public int attackSpeed;\r\n}\r\n"
+    },
+    {
+      "Name": "RodSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Equipment/RodSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Equipment/Rod\")]\r\npublic class RodSO : ItemSO\r\n{\r\n    public int attack;\r\n}\r\n"
+    },
+    {
+      "Name": "OthersSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Others/OthersSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Game/Item/OthersSO\")]\r\npublic class OthersSO : ItemSO\r\n{\r\n    \r\n}\r\n"
+    },
+    {
+      "Name": "RuneSO.cs",
+      "RelativePath": "Assets/3_DataScripts/Item/Rune/RuneSO.cs",
+      "Summary": "",
+      "Content": "using UnityEngine;\r\n\r\n[CreateAssetMenu(menuName = \"Game/Item/RuneSO\")]\r\npublic class RuneSO : ItemSO\r\n{\r\n    \r\n}\r\n"
     }
   ]
 }

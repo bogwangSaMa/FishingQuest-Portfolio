@@ -14,9 +14,9 @@ public class SkillButtonManager : MonoBehaviour
     /// <summary>
     /// 스킬SO를 받아서 실제로 데미지를 적용하는 코어 메서드
     /// </summary>
-    public void CastSkill(SkillSO skill)
+/*    public void CastSkill(ActiveSkillSO skill)
     {
-        float attack = PlayerManager.Instance.GetFinalAttack();
+        float attack = PlayerController.Instance.GetTotalDamage();
         // FishingCycleManager의 코루틴으로 데미지 계산·효과 실행
         FishingCycleManager.Instance.StartCoroutine(
             DamageResolver.Instance.ApplySkillEffect(
@@ -25,6 +25,22 @@ public class SkillButtonManager : MonoBehaviour
                 attack
             )
         );
+    }*/
+
+    public void CastSkill(ActiveSkillSO skill)
+    {
+        float attack = PlayerController.Instance.GetTotalDamage(); // 또는 GetTotalDamage()
+        var fish = DamageResolver.Instance.GetCurrentFightingFish();
+        var ctx = new CombatContext
+        {
+            Host = PlayerController.Instance,    // 코루틴·Animator 트리거용
+            Target = fish,
+            BaseAttack = attack,
+            TargetPosition = baitManager.GetCurrentBaitPosition(),
+            EventType = TriggerType.Manual,
+            Skill = skill
+        };
+        skill.Activate(ctx);
     }
 
     /// <summary>
@@ -37,9 +53,9 @@ public class SkillButtonManager : MonoBehaviour
         if (slotIndex >= petIds.Count) return false;
 
         var pet = PetManager.Instance.GetPetById(petIds[slotIndex]);
-        if (pet == null || pet.skill == null) return false;
+        if (pet == null || pet.activeSkill == null) return false;
 
-        CastSkill(pet.skill);
+        CastSkill(pet.activeSkill);
         return true;
     }
 }

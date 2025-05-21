@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29f439c571593ed449f335e1bbee4ee9, type: 3}
+  m_Name: BatmanCat
+  m_EditorClassIdentifier: 
+  id: BatmanCat
+  petName: BatmanCat
+  icon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+  description: BatmanCat
+  activeSkill: {fileID: 11400000, guid: 014271a382553b442b5fca532809f65c, type: 2}
+  passiveSkills:
+  - {fileID: 11400000, guid: 5041ac4f065f4b745a42a3374091d250, type: 2}
+  - {fileID: 11400000, guid: 3672a07bfdfbd264eae5de6e9913c1b7, type: 2}
+  - {fileID: 11400000, guid: f7e7381add165364898b8107d064460d, type: 2}
+  category: 0
+  baseStats:
+    ATK: 0
+    DMG: 0
+    STR: 10
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  statsPerLevel:
+    ATK: 0
+    DMG: 0
+    STR: 0
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  tiers:
+  - starCount: 1
+    tierName: BatmanCat_1
+    tierDescription: BatmanCat_1
+    tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 2
+    tierName: BatmanCat_2
+    tierDescription: BatmanCat_2
+    tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 3
+    tierName: BatmanCat_3
+    tierDescription: BatmanCat_3
+    tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 1
+  - starCount: 4
+    tierName: BatmanCat_4
+    tierDescription: BatmanCat_4
+    tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 2
+  - starCount: 5
+    tierName: BatmanCat_5
+    tierDescription: BatmanCat_5
+    tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 3

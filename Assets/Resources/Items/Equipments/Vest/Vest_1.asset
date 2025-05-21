@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dab05f5b2c6c2843b055c3ae2f25e65, type: 3}
+  m_Name: Vest_1
+  m_EditorClassIdentifier: 
+  id: Vest_1
+  displayName: Vest_1
+  icon: {fileID: -2098102728402703421, guid: 565702bb9e1468b45986d1736eeeffbf, type: 3}
+  category: 0
+  maxStack: 1
+  equipmentType: 8
+  baseStats:
+  - type: 2
+    value:
+      flat: 100
+      percent: 0
+  potentialStatPool: []

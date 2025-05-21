@@ -9,10 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f543ee43610b9a540a79a7983bb7e3c1, type: 3}
+  m_Script: {fileID: 11500000, guid: 7dab05f5b2c6c2843b055c3ae2f25e65, type: 3}
   m_Name: Rod_1
   m_EditorClassIdentifier: 
   id: Rod_1
   displayName: Rod_1
-  icon: {fileID: 0}
-  attack: 150
+  icon: {fileID: -2251896801272215516, guid: 59de68f11205db644b7f3f121c2bf023, type: 3}
+  category: 0
+  maxStack: 1
+  equipmentType: 0
+  baseStats:
+  - type: 0
+    value:
+      flat: 100
+      percent: 10
+  - type: 1
+    value:
+      flat: 0
+      percent: 10
+  - type: 5
+    value:
+      flat: 0
+      percent: 10
+  - type: 2
+    value:
+      flat: 0
+      percent: 10
+  potentialStatPool: []

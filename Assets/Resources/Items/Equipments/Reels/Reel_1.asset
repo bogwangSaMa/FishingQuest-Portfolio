@@ -9,10 +9,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93afb9e9f7c87c541b80aa1d82607469, type: 3}
+  m_Script: {fileID: 11500000, guid: 7dab05f5b2c6c2843b055c3ae2f25e65, type: 3}
   m_Name: Reel_1
   m_EditorClassIdentifier: 
   id: Reel_1
   displayName: Reel_1
-  icon: {fileID: 0}
-  attackSpeed: 1
+  icon: {fileID: 2207542514069055423, guid: 565702bb9e1468b45986d1736eeeffbf, type: 3}
+  category: 0
+  maxStack: 1
+  equipmentType: 2
+  baseStats:
+  - type: 0
+    value:
+      flat: 100
+      percent: 0
+  - type: 5
+    value:
+      flat: 10
+      percent: 0
+  potentialStatPool: []

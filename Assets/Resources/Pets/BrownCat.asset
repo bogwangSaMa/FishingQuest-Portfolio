@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29f439c571593ed449f335e1bbee4ee9, type: 3}
+  m_Name: BrownCat
+  m_EditorClassIdentifier: 
+  id: BrownCat
+  petName: BrownCat
+  icon: {fileID: -980797939, guid: df9e0d2928dabce4dbf121cd6e17f904, type: 3}
+  description: BrownCat
+  activeSkill: {fileID: 11400000, guid: 355d2655aafbf744fb378a20af97e5eb, type: 2}
+  passiveSkills:
+  - {fileID: 11400000, guid: 5041ac4f065f4b745a42a3374091d250, type: 2}
+  - {fileID: 11400000, guid: 5041ac4f065f4b745a42a3374091d250, type: 2}
+  - {fileID: 11400000, guid: 5041ac4f065f4b745a42a3374091d250, type: 2}
+  category: 2
+  baseStats:
+    ATK: 0
+    DMG: 0
+    STR: 10
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  statsPerLevel:
+    ATK: 0
+    DMG: 0
+    STR: 0
+    CRIT: 0
+    CRIT_DMG: 0
+    PEN: 0
+    CTRL: 0
+    RARE_C: 0
+    BIG_C: 0
+  tiers:
+  - starCount: 1
+    tierName: BrownCat_1
+    tierDescription: BrownCat_1
+    tierIcon: {fileID: -980797939, guid: df9e0d2928dabce4dbf121cd6e17f904, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 2
+    tierName: BrownCat_2
+    tierDescription: BrownCat_2
+    tierIcon: {fileID: -980797939, guid: df9e0d2928dabce4dbf121cd6e17f904, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 0
+  - starCount: 3
+    tierName: BrownCat_3
+    tierDescription: BrownCat_3
+    tierIcon: {fileID: -980797939, guid: df9e0d2928dabce4dbf121cd6e17f904, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 1
+  - starCount: 4
+    tierName: BrownCat_4
+    tierDescription: BrownCat_4
+    tierIcon: {fileID: -980797939, guid: df9e0d2928dabce4dbf121cd6e17f904, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 2
+  - starCount: 5
+    tierName: BrownCat_5
+    tierDescription: BrownCat_5
+    tierIcon: {fileID: -980797939, guid: df9e0d2928dabce4dbf121cd6e17f904, type: 3}
+    promotionBonus:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    statsPerLevel:
+      ATK: 0
+      DMG: 0
+      STR: 0
+      CRIT: 0
+      CRIT_DMG: 0
+      PEN: 0
+      CTRL: 0
+      RARE_C: 0
+      BIG_C: 0
+    passiveSlotsUnlocked: 3

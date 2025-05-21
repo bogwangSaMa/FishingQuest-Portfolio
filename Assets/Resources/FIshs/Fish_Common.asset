@@ -20,7 +20,7 @@ MonoBehaviour:
   maxSize: 50
   moveSpeed: 10
   rarity: 0
-  maxHp: 10000
+  maxHp: 100000
   tensionPower: 0.02
   preferredBaits: []
   rewards: []

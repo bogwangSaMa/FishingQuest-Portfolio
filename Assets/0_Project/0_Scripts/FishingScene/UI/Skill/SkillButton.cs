@@ -16,11 +16,15 @@ public class SkillButton : MonoBehaviour, IPointerDownHandler
     private float cooldownTimer = 0f;
     private bool isCoolingDown = false;
 
-    public void SetSkill(SkillSO skill)
+    public void SetSkill(ActiveSkillSO skill)
     {
         this.skill = skill;
         cooldownTimer = 0f;
         isCoolingDown = false;
+
+        if (skill != null && skill.icon != null)
+            buttonImage.sprite = skill.icon;
+
         UpdateUI();
     }
 

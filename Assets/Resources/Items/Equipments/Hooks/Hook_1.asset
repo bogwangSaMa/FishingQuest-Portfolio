@@ -9,10 +9,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ac41a99a321e9b4f915278f38677ad6, type: 3}
+  m_Script: {fileID: 11500000, guid: 7dab05f5b2c6c2843b055c3ae2f25e65, type: 3}
   m_Name: Hook_1
   m_EditorClassIdentifier: 
   id: Hook_1
   displayName: Hook_1
-  icon: {fileID: 0}
-  criticalRate: 30
+  icon: {fileID: 6583640327969536809, guid: 59de68f11205db644b7f3f121c2bf023, type: 3}
+  category: 0
+  maxStack: 1
+  equipmentType: 3
+  baseStats:
+  - type: 1
+    value:
+      flat: 0
+      percent: 10
+  - type: 3
+    value:
+      flat: 0
+      percent: 20
+  - type: 4
+    value:
+      flat: 0
+      percent: 10
+  potentialStatPool: []

@@ -5,7 +5,7 @@ public class SkillManager : MonoBehaviour
 {
     public static SkillManager Instance { get; private set; }
 
-    private Dictionary<string, SkillSO> skillDict = new();
+    private Dictionary<string, ActiveSkillSO> skillDict = new();
 
     private void Awake()
     {
@@ -23,7 +23,7 @@ public class SkillManager : MonoBehaviour
 
     private void LoadAllSkills()
     {
-        SkillSO[] skills = Resources.LoadAll<SkillSO>("Skills"); // 폴더명 기준
+        ActiveSkillSO[] skills = Resources.LoadAll<ActiveSkillSO>("Skills"); // 폴더명 기준
         foreach (var skill in skills)
         {
             if (!skillDict.ContainsKey(skill.skillId))
@@ -35,7 +35,7 @@ public class SkillManager : MonoBehaviour
         Debug.Log($"[SkillManager] 총 {skillDict.Count}개의 스킬 로드 완료");
     }
 
-    public SkillSO GetSkillById(string id)
+    public ActiveSkillSO GetSkillById(string id)
     {
         skillDict.TryGetValue(id, out var skill);
         return skill;
