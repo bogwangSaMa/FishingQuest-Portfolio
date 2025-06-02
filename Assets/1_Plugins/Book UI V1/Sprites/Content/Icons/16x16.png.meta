@@ -362,10 +362,10 @@ TextureImporter:
       name: 16x16_5
       rect:
         serializedVersion: 2
-        x: 81
-        y: 64
-        width: 14
-        height: 14
+        x: 82
+        y: 65
+        width: 12
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -384,10 +384,10 @@ TextureImporter:
       name: 16x16_6
       rect:
         serializedVersion: 2
-        x: 97
-        y: 64
-        width: 13
-        height: 13
+        x: 98
+        y: 65
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -406,10 +406,10 @@ TextureImporter:
       name: 16x16_7
       rect:
         serializedVersion: 2
-        x: 113
-        y: 64
-        width: 15
-        height: 13
+        x: 114
+        y: 65
+        width: 13
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -428,10 +428,10 @@ TextureImporter:
       name: 16x16_8
       rect:
         serializedVersion: 2
-        x: 1
-        y: 48
-        width: 13
-        height: 13
+        x: 2
+        y: 49
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -450,10 +450,10 @@ TextureImporter:
       name: 16x16_9
       rect:
         serializedVersion: 2
-        x: 17
-        y: 48
-        width: 15
-        height: 13
+        x: 18
+        y: 49
+        width: 13
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -472,10 +472,10 @@ TextureImporter:
       name: 16x16_10
       rect:
         serializedVersion: 2
-        x: 34
-        y: 48
-        width: 13
-        height: 13
+        x: 35
+        y: 49
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -494,10 +494,10 @@ TextureImporter:
       name: 16x16_11
       rect:
         serializedVersion: 2
-        x: 51
-        y: 48
-        width: 11
-        height: 13
+        x: 52
+        y: 49
+        width: 9
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -516,10 +516,10 @@ TextureImporter:
       name: 16x16_12
       rect:
         serializedVersion: 2
-        x: 64
-        y: 48
-        width: 15
-        height: 15
+        x: 65
+        y: 49
+        width: 13
+        height: 13
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -538,10 +538,10 @@ TextureImporter:
       name: 16x16_13
       rect:
         serializedVersion: 2
-        x: 81
-        y: 48
-        width: 13
-        height: 14
+        x: 82
+        y: 49
+        width: 11
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -560,10 +560,10 @@ TextureImporter:
       name: 16x16_14
       rect:
         serializedVersion: 2
-        x: 96
-        y: 48
-        width: 15
-        height: 15
+        x: 97
+        y: 49
+        width: 13
+        height: 13
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -604,10 +604,10 @@ TextureImporter:
       name: 16x16_16
       rect:
         serializedVersion: 2
-        x: 1
-        y: 32
-        width: 13
-        height: 13
+        x: 2
+        y: 33
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -626,10 +626,10 @@ TextureImporter:
       name: 16x16_17
       rect:
         serializedVersion: 2
-        x: 17
-        y: 32
-        width: 15
-        height: 13
+        x: 18
+        y: 33
+        width: 13
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -648,10 +648,10 @@ TextureImporter:
       name: 16x16_18
       rect:
         serializedVersion: 2
-        x: 34
-        y: 32
-        width: 13
-        height: 13
+        x: 35
+        y: 33
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -670,10 +670,10 @@ TextureImporter:
       name: 16x16_19
       rect:
         serializedVersion: 2
-        x: 51
-        y: 32
-        width: 11
-        height: 13
+        x: 52
+        y: 33
+        width: 9
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -692,10 +692,10 @@ TextureImporter:
       name: 16x16_20
       rect:
         serializedVersion: 2
-        x: 65
-        y: 32
-        width: 13
-        height: 15
+        x: 66
+        y: 33
+        width: 11
+        height: 13
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -714,10 +714,10 @@ TextureImporter:
       name: 16x16_21
       rect:
         serializedVersion: 2
-        x: 81
-        y: 32
-        width: 13
-        height: 13
+        x: 82
+        y: 33
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -736,10 +736,10 @@ TextureImporter:
       name: 16x16_22
       rect:
         serializedVersion: 2
-        x: 97
-        y: 32
-        width: 13
-        height: 15
+        x: 98
+        y: 33
+        width: 11
+        height: 13
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -758,10 +758,10 @@ TextureImporter:
       name: 16x16_23
       rect:
         serializedVersion: 2
-        x: 115
-        y: 32
-        width: 11
-        height: 13
+        x: 116
+        y: 33
+        width: 9
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -780,10 +780,10 @@ TextureImporter:
       name: 16x16_24
       rect:
         serializedVersion: 2
-        x: 1
-        y: 16
-        width: 13
-        height: 13
+        x: 2
+        y: 17
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -802,10 +802,10 @@ TextureImporter:
       name: 16x16_25
       rect:
         serializedVersion: 2
-        x: 17
-        y: 16
-        width: 15
-        height: 13
+        x: 18
+        y: 17
+        width: 13
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -824,10 +824,10 @@ TextureImporter:
       name: 16x16_26
       rect:
         serializedVersion: 2
-        x: 34
-        y: 16
-        width: 13
-        height: 13
+        x: 35
+        y: 17
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -846,10 +846,10 @@ TextureImporter:
       name: 16x16_27
       rect:
         serializedVersion: 2
-        x: 51
-        y: 16
-        width: 11
-        height: 13
+        x: 52
+        y: 17
+        width: 9
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -868,10 +868,10 @@ TextureImporter:
       name: 16x16_28
       rect:
         serializedVersion: 2
-        x: 65
-        y: 16
-        width: 14
-        height: 14
+        x: 66
+        y: 17
+        width: 12
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -890,10 +890,10 @@ TextureImporter:
       name: 16x16_29
       rect:
         serializedVersion: 2
-        x: 81
-        y: 16
-        width: 13
-        height: 14
+        x: 82
+        y: 17
+        width: 11
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -912,10 +912,10 @@ TextureImporter:
       name: 16x16_30
       rect:
         serializedVersion: 2
-        x: 97
-        y: 16
-        width: 14
-        height: 14
+        x: 98
+        y: 17
+        width: 12
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -934,10 +934,10 @@ TextureImporter:
       name: 16x16_31
       rect:
         serializedVersion: 2
-        x: 114
-        y: 16
-        width: 12
-        height: 14
+        x: 115
+        y: 17
+        width: 10
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -956,10 +956,10 @@ TextureImporter:
       name: 16x16_32
       rect:
         serializedVersion: 2
-        x: 1
-        y: 0
-        width: 13
-        height: 13
+        x: 2
+        y: 1
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -978,10 +978,10 @@ TextureImporter:
       name: 16x16_33
       rect:
         serializedVersion: 2
-        x: 17
-        y: 0
-        width: 15
-        height: 13
+        x: 18
+        y: 1
+        width: 13
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1000,10 +1000,10 @@ TextureImporter:
       name: 16x16_34
       rect:
         serializedVersion: 2
-        x: 34
-        y: 0
-        width: 13
-        height: 13
+        x: 35
+        y: 1
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1022,10 +1022,10 @@ TextureImporter:
       name: 16x16_35
       rect:
         serializedVersion: 2
-        x: 51
-        y: 0
-        width: 11
-        height: 13
+        x: 52
+        y: 1
+        width: 9
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1041,35 +1041,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 16x16_36
-      rect:
-        serializedVersion: 2
-        x: 65
-        y: 6
-        width: 15
-        height: 8
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 07084492e4710c1a0800000000000000
-      internalID: -6791402613607464848
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: 16x16_37
       rect:
         serializedVersion: 2
         x: 66
-        y: 0
+        y: 1
         width: 13
-        height: 7
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1088,10 +1066,10 @@ TextureImporter:
       name: 16x16_38
       rect:
         serializedVersion: 2
-        x: 81
-        y: 0
-        width: 13
-        height: 13
+        x: 82
+        y: 1
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1110,10 +1088,10 @@ TextureImporter:
       name: 16x16_39
       rect:
         serializedVersion: 2
-        x: 97
-        y: 6
-        width: 15
-        height: 8
+        x: 98
+        y: 1
+        width: 13
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1129,35 +1107,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 16x16_40
-      rect:
-        serializedVersion: 2
-        x: 98
-        y: 0
-        width: 13
-        height: 7
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8bf9a6cfcb141c2e0800000000000000
-      internalID: -2107330870688178248
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: 16x16_41
       rect:
         serializedVersion: 2
-        x: 113
-        y: 0
-        width: 14
-        height: 14
+        x: 114
+        y: 1
+        width: 12
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

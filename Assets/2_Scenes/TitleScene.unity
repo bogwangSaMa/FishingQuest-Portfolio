@@ -1589,6 +1589,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 317d6fca67746914c93c3b7989bebf44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  strPerLevelFlat: 5
+  strWeight: 0.2
+  dmgWeight: 1.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

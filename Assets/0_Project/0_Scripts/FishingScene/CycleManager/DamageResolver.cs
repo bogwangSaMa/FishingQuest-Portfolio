@@ -10,7 +10,7 @@ public class DamageResolver
     public static DamageResolver Instance { get; } = new DamageResolver();
 
     private FishEntity currentFish;
-    private bool rewardTriggered = false;
+    //private bool rewardTriggered = false; 과거의 잔재. 문제없다면 테스트 할때 없애도록
 
     private DamageResolver() { }
 
@@ -25,7 +25,7 @@ public class DamageResolver
     public void SetCurrentFightingFish(FishEntity fish)
     {
         currentFish = fish;
-        rewardTriggered = false;
+        //rewardTriggered = false;
     }
 
     /// <summary>

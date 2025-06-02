@@ -1,89 +1,89 @@
+// PetManagerUI.cs
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
-public class PetManagerUI : MonoBehaviour
+public class PetManagerUI : MonoBehaviour, IDropHandler
 {
     [Header("탭 버튼들")]
     public List<PetTabButtonUI> tabButtons;
 
-    [Header("펫 슬롯")]
-    public RectTransform content;
+    [Header("펫 슬롯 컨테이너")]
+    public RectTransform content;      // 드롭 영역이 될 ScrollView Content
     public GameObject petSlotPrefab;
 
     private FilterCategory _currentFilter = FilterCategory.All;
+    public static PetManagerUI Instance { get; private set; }
 
-    void Start()
+    void Awake()
     {
-        SelectTab(FilterCategory.All);
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
     }
 
-    /// <summary>
-    /// TabButtonUI.OnClicked() 에서 호출됨
-    /// </summary>
+    void Start() => SelectTab(FilterCategory.All);
+    void OnEnable() => SelectTab(FilterCategory.All);
+
     public void SelectTab(FilterCategory filter)
     {
         _currentFilter = filter;
-
-        // 1) 탭 비주얼 전환
         foreach (var tb in tabButtons)
             tb.SetSelected(tb.category == filter);
-
-        // 2) 리스트 갱신
         RefreshList();
     }
 
     public void RefreshList()
     {
-        // 1) 기존 슬롯 모두 제거
-        foreach (Transform t in content)
-            Destroy(t.gameObject);
-
-        // 2) JSON에서 가져온 원본 리스트 & 원본 인덱스 결합
-        var rawList = PlayerDataManager.Instance.playerData.playerPets;
-        var indexed = rawList
-            .Select((pd, idx) => new { pd, idx });
-
-        // 3) 필터링: All이 아니면 카테고리 일치하는 것만
-        var filtered = indexed.Where(x =>
-        {
-            if (_currentFilter == FilterCategory.All)
-                return true;
-            if (!PlayerDataManager.Instance.petTemplates.TryGetValue(x.pd.petId, out var so))
-                return false;
-            return so.category.ToString() == _currentFilter.ToString();
-        });
-
-        // 4) 정렬: ★ 내림, 레벨 내림, 원본 인덱스 오름
-        var sorted = filtered
-            .OrderByDescending(x => x.pd.starCount)
-            .ThenByDescending(x => x.pd.level)
-            .ThenBy(x => x.idx)
-            .Select(x => x.pd);
-
-        // 5) UI 슬롯 인스턴스화 및 세팅
-        foreach (var pd in sorted)
+        foreach (Transform t in content) Destroy(t.gameObject);
+        var list = PetService.Instance.GetFilteredSortedPets(_currentFilter);
+        foreach (var pd in list)
         {
             if (!PlayerDataManager.Instance.petTemplates.TryGetValue(pd.petId, out var so))
                 continue;
 
             var slot = Instantiate(petSlotPrefab, content);
             var ui = slot.GetComponent<PetSlotUI>();
-            ui.Setup(
-                pd.petId,
-                so.icon,
-                pd.level,
-                pd.starCount
-            );
-            slot.GetComponent<Button>()
-            .onClick.AddListener(() => ShowDetail(pd.petId));
+            ui.Setup(pd.petId, so.icon, pd.Level, pd.starCount);
+            slot.GetComponent<Button>().onClick
+                .AddListener(() => ShowDetail(pd.petId));
         }
     }
 
-
     private void ShowDetail(string petId)
     {
-        // 상세 UI 로직…
+        PetDetailController.Instance.ShowDetail(petId);
+    }
+
+    // ───────────────────────────────────────────────────────────────────
+    // IDropHandler 구현: 이 컨테이너 어디에든 드롭하면 '장착 해제'
+    // ───────────────────────────────────────────────────────────────────
+    public void OnDrop(PointerEventData eventData)
+    {
+        // 드래그 중이던 고스트 먼저 제거
+        var dragged = eventData.pointerDrag?.GetComponent<PetSlotUI>();
+        if (dragged == null) return;
+        dragged.CancelDrag();
+
+        // 장착 리스트에서 지우기
+        var pm = PlayerDataManager.Instance;
+        var equipped = pm.playerData.equippedPetIds;
+        // Remove가 true면 실제 지워진 것
+        if (equipped.Remove(dragged.PetId))
+        {
+            // 저장 & UI 갱신
+            pm.playerData.equippedPetIds = equipped;
+            pm.SavePlayerData();
+            EquippedPetsPanelController.Instance.RefreshSlots();
+            RefreshList();
+
+            PlayerDataManager.Instance.NotifyStatsChanged();
+        }
+
+        
     }
 }

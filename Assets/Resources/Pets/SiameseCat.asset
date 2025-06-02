@@ -16,152 +16,420 @@ MonoBehaviour:
   petName: SiameseCat
   icon: {fileID: 1019053402, guid: 594d101bf657d1b4695a2c093135d208, type: 3}
   description: SiameseCat
-  activeSkill: {fileID: 11400000, guid: 8274e531464818d46953ee5b98c22976, type: 2}
-  passiveSkills: []
+  activeSkill: {fileID: 11400000, guid: 014271a382553b442b5fca532809f65c, type: 2}
+  passiveSkills:
+  - {fileID: 11400000, guid: 5041ac4f065f4b745a42a3374091d250, type: 2}
+  - {fileID: 11400000, guid: 3672a07bfdfbd264eae5de6e9913c1b7, type: 2}
+  - {fileID: 11400000, guid: f7e7381add165364898b8107d064460d, type: 2}
   category: 0
   baseStats:
-    ATK: 0
-    DMG: 0
-    STR: 10
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 3
+    value:
+      flat: 0
+      percent: 11
   statsPerLevel:
-    ATK: 0
-    DMG: 0
-    STR: 0
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 3
+    value:
+      flat: 0
+      percent: 1
   tiers:
   - starCount: 1
     tierName: SiameseCat_1
     tierDescription: SiameseCat_1
     tierIcon: {fileID: 1019053402, guid: 594d101bf657d1b4695a2c093135d208, type: 3}
+    maxLevel: 20
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 2
     tierName: SiameseCat_2
     tierDescription: SiameseCat_2
     tierIcon: {fileID: 1019053402, guid: 594d101bf657d1b4695a2c093135d208, type: 3}
+    maxLevel: 30
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 3
     tierName: SiameseCat_3
     tierDescription: SiameseCat_3
     tierIcon: {fileID: 1019053402, guid: 594d101bf657d1b4695a2c093135d208, type: 3}
+    maxLevel: 40
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 1
   - starCount: 4
     tierName: SiameseCat_4
     tierDescription: SiameseCat_4
     tierIcon: {fileID: 1019053402, guid: 594d101bf657d1b4695a2c093135d208, type: 3}
+    maxLevel: 50
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 2
   - starCount: 5
     tierName: SiameseCat_5
     tierDescription: SiameseCat_5
     tierIcon: {fileID: 1019053402, guid: 594d101bf657d1b4695a2c093135d208, type: 3}
+    maxLevel: 60
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 3

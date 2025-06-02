@@ -23,148 +23,413 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f7e7381add165364898b8107d064460d, type: 2}
   category: 1
   baseStats:
-    ATK: 0
-    DMG: 0
-    STR: 10
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 2
+    value:
+      flat: 111
+      percent: 0
   statsPerLevel:
-    ATK: 0
-    DMG: 0
-    STR: 0
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 2
+    value:
+      flat: 1
+      percent: 0
   tiers:
   - starCount: 1
     tierName: BlackCat_1
     tierDescription: BlackCat_1
     tierIcon: {fileID: -521512606, guid: 49875d9f040e3634787cad9bbb0f3849, type: 3}
+    maxLevel: 20
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 2
     tierName: BlackCat_2
     tierDescription: BlackCat_2
     tierIcon: {fileID: -521512606, guid: 49875d9f040e3634787cad9bbb0f3849, type: 3}
+    maxLevel: 30
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 3
     tierName: BlackCat_3
     tierDescription: BlackCat_3
     tierIcon: {fileID: -521512606, guid: 49875d9f040e3634787cad9bbb0f3849, type: 3}
+    maxLevel: 40
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 1
   - starCount: 4
     tierName: BlackCat_4
     tierDescription: BlackCat_4
     tierIcon: {fileID: -521512606, guid: 49875d9f040e3634787cad9bbb0f3849, type: 3}
+    maxLevel: 50
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 2
   - starCount: 5
     tierName: BlackCat_5
     tierDescription: BlackCat_5
     tierIcon: {fileID: -521512606, guid: 49875d9f040e3634787cad9bbb0f3849, type: 3}
+    maxLevel: 60
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 3

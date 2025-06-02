@@ -348,3 +348,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   iconImg: {fileID: 1763352340645003460}
   countText: {fileID: 798909086069925992}
+  backgroundImg: {fileID: 6389452236022806079}
+  commonBG: {fileID: -6270953770400647376, guid: 821881cf749ea0a44aeaaf9cac900e72, type: 3}
+  uncommonBG: {fileID: -482402018232274050, guid: 9fea027bd1099704490d8a17c7abc63d, type: 3}
+  rareBG: {fileID: -1937555851702403715, guid: d7d4a908c6901224aa9b313d75a39d1b, type: 3}
+  epicBG: {fileID: -103892641176029460, guid: d12a6bd2a2714444885bf7a5f2a39081, type: 3}
+  legendaryBG: {fileID: 574644335803195889, guid: fad9fc35e7baa2741bd4d9ffb9198693, type: 3}

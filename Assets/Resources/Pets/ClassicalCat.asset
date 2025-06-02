@@ -23,148 +23,413 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3672a07bfdfbd264eae5de6e9913c1b7, type: 2}
   category: 3
   baseStats:
-    ATK: 0
-    DMG: 0
-    STR: 10
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 2
+    value:
+      flat: 111
+      percent: 0
   statsPerLevel:
-    ATK: 0
-    DMG: 0
-    STR: 0
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 2
+    value:
+      flat: 1
+      percent: 0
   tiers:
   - starCount: 1
     tierName: ClassicalCat_1
     tierDescription: ClassicalCat_1
     tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    maxLevel: 20
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 2
     tierName: ClassicalCat_2
     tierDescription: ClassicalCat_2
     tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    maxLevel: 30
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 3
     tierName: ClassicalCat_3
     tierDescription: ClassicalCat_3
     tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    maxLevel: 40
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 1
   - starCount: 4
     tierName: ClassicalCat_4
     tierDescription: ClassicalCat_4
     tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    maxLevel: 50
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 2
   - starCount: 5
     tierName: ClassicalCat_5
     tierDescription: ClassicalCat_5
     tierIcon: {fileID: -1190730233, guid: 47ef85e922a8645459471e5d6c3d4e72, type: 3}
+    maxLevel: 60
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 3

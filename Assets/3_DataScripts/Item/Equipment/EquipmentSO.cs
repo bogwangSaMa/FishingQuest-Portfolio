@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,24 +20,50 @@ public enum StatType
     BIG_C       // 대어 등장 확률
 }
 
+public enum Rarity
+{
+    Common,     // 일반
+    Uncommon,   // 고급
+    Rare,       // 레어
+    Epic,       // 에픽
+    Legendary   // 레전드
+}
+
+
 [System.Serializable]
-public class StatValue
+public struct StatValue
 {
     public float flat;    // 고정 수치
     public float percent; // 퍼센트 수치
 }
 
-[System.Serializable]
+/*[System.Serializable]
 public class StatEntry
 {
     public StatType type;
     public StatValue value;
+}*/
+
+[Serializable]
+public struct StatEntry
+{
+    public StatType type;
+    public StatValue value;
+
+    public StatEntry(StatType type, float flat = 0, float percent = 0)
+    {
+        this.type = type;
+        value = new StatValue { flat = flat, percent = percent };
+    }
 }
 
 [CreateAssetMenu(menuName = "Item/Equipment")]
 public class EquipmentSO : ItemSO
 {
     public EquipmentType equipmentType;
+
+    [Header("레어도")]
+    public Rarity rarity;
 
     [Header("기본 스탯")]
     public List<StatEntry> baseStats;

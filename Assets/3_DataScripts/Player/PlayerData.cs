@@ -9,13 +9,7 @@ public class PlayerData
     public float exp;
     public PlayerBaseStats baseStats;
     public EquippedData equipped;
-    public List<string> equippedPetIds = new List<string>
-    {
-        "cat_knight",
-        "cat_origin",
-        "cat_wizard",
-        "cat_priest"
-    };
+    public List<string> equippedPetIds;
     public List<PlayerPetData> playerPets;
 
     public InventoryData inventory = new InventoryData();

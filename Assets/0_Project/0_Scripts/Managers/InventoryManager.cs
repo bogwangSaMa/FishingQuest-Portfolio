@@ -142,4 +142,14 @@ public class InventoryManager : MonoBehaviour
     /// </summary>
     public bool TryGetItemSO(string itemId, out ItemSO so)
         => _itemDatabase.TryGetValue(itemId, out so);
+
+
+    /// <summary>
+    /// id로 ItemSO를 반환하는 헬퍼 (null 반환 가능)
+    /// </summary>
+    public ItemSO GetItemSO(string itemId)
+    {
+        _itemDatabase.TryGetValue(itemId, out var so);
+        return so;
+    }
 }

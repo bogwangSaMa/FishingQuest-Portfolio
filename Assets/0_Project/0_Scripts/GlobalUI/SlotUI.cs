@@ -12,6 +12,15 @@ public class SlotUI : MonoBehaviour, IPointerClickHandler
     [Tooltip("아이템 개수를 표시할 Text 컴포넌트")]
     [SerializeField] private TMP_Text countText;
 
+
+    [SerializeField] private Image backgroundImg; // 레어도별 배경 이미지
+    [SerializeField] private Sprite commonBG;
+    [SerializeField] private Sprite uncommonBG;
+    [SerializeField] private Sprite rareBG;
+    [SerializeField] private Sprite epicBG;
+    [SerializeField] private Sprite legendaryBG;
+
+
     // 추가: 현재 이 UI가 참조하고 있는 InventorySlot
     private InventorySlot currentSlot;
 
@@ -40,6 +49,33 @@ public class SlotUI : MonoBehaviour, IPointerClickHandler
         currentCount = invSlot.count;
         iconImg.sprite = so.icon;
         countText.text = so.maxStack > 1 ? invSlot.count.ToString() : "";
+
+        // ③ UI 세팅
+        currentSO = so;
+        currentCount = invSlot.count;
+        iconImg.sprite = so.icon;
+        countText.text = so.maxStack > 1 ? invSlot.count.ToString() : "";
+
+        // ④ 레어도 배경 처리 (장비 아이템만)
+        if (so.category == ItemCategory.Equipment)
+        {
+            if (so is EquipmentSO equipSO)
+            {
+                switch (equipSO.rarity)
+                {
+                    case Rarity.Common: backgroundImg.sprite = commonBG; break;
+                    case Rarity.Uncommon: backgroundImg.sprite = uncommonBG; break;
+                    case Rarity.Rare: backgroundImg.sprite = rareBG; break;
+                    case Rarity.Epic: backgroundImg.sprite = epicBG; break;
+                    case Rarity.Legendary: backgroundImg.sprite = legendaryBG; break;
+                }
+            }
+        }
+        else
+        {
+            backgroundImg.sprite = commonBG; // 기본값 또는 비활성화
+        }
+
     }
 
     /// <summary>

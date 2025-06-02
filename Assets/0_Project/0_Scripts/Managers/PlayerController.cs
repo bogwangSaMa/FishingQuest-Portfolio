@@ -32,6 +32,8 @@ public class PlayerController : MonoBehaviour
     private float _totalPower;
     private List<ActiveSkillSO> _activePetSkills;
 
+    public event Action OnStatsUpdated;
+
     void Awake()
     {
         if (Instance == null)
@@ -40,6 +42,11 @@ public class PlayerController : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
         else Destroy(gameObject);
+
+        PlayerDataManager.Instance.OnStatsChanged += () => {
+            ApplyEquippedModifiers();
+            RecalculateAllStats();
+        };
     }
 
     void Start()
@@ -48,7 +55,6 @@ public class PlayerController : MonoBehaviour
 
         // ▶ 게임 시작 직후, JSON에 저장된 '현재 장착된' 장비·펫 보너스 미리 적용
         ApplyEquippedModifiers();
-
         RecalculateAllStats();
     }
 
@@ -58,9 +64,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private float GetStatValue(StatType type)
     {
-        var entry = _data.baseStats.stats.FirstOrDefault(e => e.type == type);
-        float jsonFlat = entry?.value.flat ?? 0f;
-        float jsonPercent = entry?.value.percent ?? 0f;
+        var entry = _data.baseStats.stats.First(e => e.type == type);
+        float jsonFlat = entry.value.flat;
+        float jsonPercent = entry.value.percent;
 
         // 레벨 보너스: STR만 레벨당 flat 증가
         if (type == StatType.STR)
@@ -91,6 +97,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     public void RecalculateAllStats()
     {
+
         // 1) 총 데미지 계산: ATK, STR, DMG만 사용
         float atk = GetStatValue(StatType.ATK);
         float str = GetStatValue(StatType.STR);
@@ -145,6 +152,8 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void ApplyEquippedModifiers()
     {
+        runtimeModifiers.Clear();
+
         // 1) 장비
         foreach (EquipmentType type in Enum.GetValues(typeof(EquipmentType)))
         {
@@ -157,8 +166,12 @@ public class PlayerController : MonoBehaviour
                 AddStatEntries(slot.currentStats);
         }
 
-        // 2) (선택) 장착된 펫의 패시브 스탯, 액티브 스킬 보너스 등도 이곳에서 추가 가능
-        //    예: foreach (var petId in _data.equippedPetIds) { … }
+        // 2) 펫 보너스
+        //    이미 Merge되어 있는 딕셔너리를 가져와 StatModifier로 변환해 한 번에 추가
+        var petBonuses = PetStatCalculator.CalculateAllEquippedBonuses();
+        var petMods = petBonuses
+            .Select(kv => new StatModifier(kv.Key, kv.Value.flat, kv.Value.percent));
+        AddModifiers(petMods);
     }
 
     // 외부 조회용 Getter
@@ -201,6 +214,19 @@ public class PlayerController : MonoBehaviour
     public void ClearModifiers()
     {
         runtimeModifiers.Clear();
+    }
+
+    /// <summary>
+    /// 스탯 변경이 발생했을 때, 반드시 이 함수를 호출하세요.
+    /// 런타임 보너스 재적용 및 스탯 재계산을 수행합니다.
+    /// </summary>
+    public void RefreshAllStats()
+    {
+        ClearModifiers();
+        ApplyEquippedModifiers();
+        RecalculateAllStats();
+
+        OnStatsUpdated?.Invoke();
     }
 
 

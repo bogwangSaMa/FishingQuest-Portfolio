@@ -23,148 +23,413 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f7e7381add165364898b8107d064460d, type: 2}
   category: 0
   baseStats:
-    ATK: 0
-    DMG: 0
-    STR: 10
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 2
+    value:
+      flat: 111
+      percent: 0
   statsPerLevel:
-    ATK: 0
-    DMG: 0
-    STR: 0
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 2
+    value:
+      flat: 1
+      percent: 0
   tiers:
   - starCount: 1
     tierName: BatmanCat_1
     tierDescription: BatmanCat_1
     tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    maxLevel: 20
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 2
     tierName: BatmanCat_2
     tierDescription: BatmanCat_2
     tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    maxLevel: 30
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 3
     tierName: BatmanCat_3
     tierDescription: BatmanCat_3
     tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    maxLevel: 40
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 1
   - starCount: 4
     tierName: BatmanCat_4
     tierDescription: BatmanCat_4
     tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    maxLevel: 50
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 2
   - starCount: 5
     tierName: BatmanCat_5
     tierDescription: BatmanCat_5
     tierIcon: {fileID: -1232962594, guid: e0e2b17b74a7bd249824b79b73c87f93, type: 3}
+    maxLevel: 60
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 3

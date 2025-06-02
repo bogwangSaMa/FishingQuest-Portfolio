@@ -60,13 +60,11 @@ public class PlayerDataManager : MonoBehaviour
         {
             string json = File.ReadAllText(filePath);
             playerData = JsonUtility.FromJson<PlayerData>(json);
-            Debug.Log($"[Load] PlayerData loaded. Nickname: {playerData.nickname}");
         }
         else
         {
             playerData = CreateDefaultData();
             Save();
-            Debug.Log($"[Load] No file found. Created new PlayerData at {filePath}");
         }
     }
 
@@ -75,7 +73,14 @@ public class PlayerDataManager : MonoBehaviour
     {
         string json = JsonUtility.ToJson(playerData, true);
         File.WriteAllText(filePath, json);
-        Debug.Log($"[Save] PlayerData saved to {filePath}");
+    }
+
+    /// <summary>
+    /// 외부에서 통계 변경을 알릴 때 호출하세요.
+    /// </summary>
+    public void NotifyStatsChanged()
+    {
+        OnStatsChanged?.Invoke();
     }
 
     /// <summary>인벤토리 슬롯 GUID를 받아 그 슬롯을 해당 타입에 장착</summary>
@@ -121,7 +126,11 @@ public class PlayerDataManager : MonoBehaviour
         OnStatsChanged?.Invoke();
     }
 
-
+    public void SavePlayerData()
+    {
+        var json = JsonUtility.ToJson(playerData, true);
+        File.WriteAllText(filePath, json);
+    }
 
 
     private PlayerData CreateDefaultData()
@@ -135,13 +144,7 @@ public class PlayerDataManager : MonoBehaviour
             baseStats = new PlayerBaseStats(),
             equipped = new EquippedData(),
             inventory = new InventoryData(),
-            equippedPetIds = new List<string>
-            {
-                "BamanCat",
-                "BlackCat",
-                "BrownCat",
-                "ClassicalCat"
-            },
+            equippedPetIds = new List<string>(),
             playerPets = new List<PlayerPetData>()
         };
 
@@ -188,8 +191,7 @@ public class PlayerDataManager : MonoBehaviour
             data.playerPets.Add(new PlayerPetData
             {
                 petId = petSO.id,
-                level = 1,    // 기본 레벨
-                currentExp = 0,     // 기본 경험치
+                currentXp = 0,     // 기본 경험치
                 starCount = 1    // 기본 1★ 로 설정
             });
         }

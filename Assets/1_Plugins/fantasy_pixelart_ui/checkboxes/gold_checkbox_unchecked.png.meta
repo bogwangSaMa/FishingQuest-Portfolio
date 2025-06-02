@@ -129,12 +129,12 @@ TextureImporter:
       name: gold_checkbox_unchecked_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 15
-        height: 16
+        x: 1
+        y: 1
+        width: 13
+        height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8cf46f14d55e29649939d579e1e47718
     internalID: 0
     vertices: []
     indices: 

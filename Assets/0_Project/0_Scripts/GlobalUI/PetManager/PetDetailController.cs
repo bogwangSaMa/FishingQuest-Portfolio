@@ -8,147 +8,180 @@ public class PetDetailController : MonoBehaviour
 {
     public static PetDetailController Instance { get; private set; }
 
-    [Header("패널")]
-    public GameObject panel;          // DetailPanel 루트 (inactive 상태)
-    public GameObject overlay;        // 불투명 검은 배경 패널
+    [Header("패널")] public GameObject panel;
+    [Header("오버레이")] public GameObject overlay;
 
-    [Header("버튼")]
-    public Button backButton;         // 닫기 버튼
+    [Header("버튼")] public Button backButton;
+    public Button add100Button, add1000Button, add10000Button, add100000Button, add1000000Button;
+    public Button resetXpButton, promoteButton;
 
     [Header("Header")]
     public Image petIcon;
     public TMP_Text nameText;
     public Image[] starImages;
-    public TMP_Text levelText;
-    public TMP_Text expText;
+    public TMP_Text levelText, expText;
 
     [Header("본문")]
     public TMP_Text descriptionText;
 
-    [Header("스탯")]
-    public RectTransform statContainer;    // VerticalLayoutGroup
-    public GameObject statEntryPrefab;     // StatEntryUI(prefab)
+    [Header("스탯 컨테이너")]
+    public RectTransform statContainer;
+    public GameObject statEntryPrefab;  // 프리팹: 이름·값 TMP 두 개
 
-    [Header("스킬")]                             // 새로 추가
-    public GameObject[] skillPanels;          // 4개의 스킬 패널 (액티브1, 패시브3)
-    public Image[] skillIcons;                // 각 패널에 표시할 아이콘
+    [Header("스킬")]
+    public GameObject[] skillPanels;    // 0=Active, 1~3=Passive
+    public Image[] skillIcons;
+    [Header("패시브 락 오버레이")]
+    public Image[] lockOverlayImages;
+    public TMP_Text[] lockOverlayTexts;
+
+    private PlayerPetData currentPetData;
+    private PetSO currentPetSO;
+    private PetTier currentTier;
 
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            panel.SetActive(false);
-            overlay.SetActive(false);
+            panel.SetActive(false); overlay.SetActive(false);
             backButton.onClick.AddListener(HideDetail);
-
-            var ovBtn = overlay.GetComponent<Button>();
-            if (ovBtn != null)
-                ovBtn.onClick.AddListener(HideDetail);
+            overlay.GetComponent<Button>()?.onClick.AddListener(HideDetail);
+            add100Button.onClick.AddListener(() => OnAddXp(100));
+            add1000Button.onClick.AddListener(() => OnAddXp(1000));
+            add10000Button.onClick.AddListener(() => OnAddXp(10000));
+            add100000Button.onClick.AddListener(() => OnAddXp(100000));
+            add1000000Button.onClick.AddListener(() => OnAddXp(1000000));
+            resetXpButton.onClick.AddListener(OnResetXp);
+            promoteButton.onClick.AddListener(OnPromote);
         }
         else Destroy(gameObject);
     }
 
-    /// <summary>
-    /// petId 기준으로 상세 내용 채워서 열기
-    /// </summary>
     public void ShowDetail(string petId)
     {
-        // 1) 데이터 가져오기
-        var pd = PlayerDataManager.Instance
-                    .playerData.playerPets
-                    .First(x => x.petId == petId);
-        var so = PlayerDataManager.Instance.petTemplates[petId];
-        var tier = so.tiers.First(t => t.starCount == pd.starCount);
+        var pdList = PlayerDataManager.Instance.playerData.playerPets;
+        currentPetData = pdList.First(x => x.petId == petId);
+        currentPetSO = PlayerDataManager.Instance.petTemplates[petId];
+        currentTier = currentPetSO.tiers.First(t => t.starCount == currentPetData.starCount);
+        RefreshUI(); panel.SetActive(true); overlay.SetActive(true);
+    }
 
-        // 2) Header 세팅
-        petIcon.sprite = tier.tierIcon != null ? tier.tierIcon : so.icon;
-        nameText.text = !string.IsNullOrEmpty(tier.tierName)
-                             ? tier.tierName
-                             : so.petName;
-        for (int i = 0; i < starImages.Length; i++)
-            starImages[i].gameObject.SetActive(i < pd.starCount);
+    private void RefreshUI()
+    {
+        petIcon.sprite = currentTier.tierIcon ?? currentPetSO.icon;
+        nameText.text = string.IsNullOrEmpty(currentTier.tierName) ? currentPetSO.petName : currentTier.tierName;
+        for (int i = 0; i < starImages.Length; i++) starImages[i].gameObject.SetActive(i < currentPetData.starCount);
 
-        levelText.text = $"Lv.{pd.level}";
-        expText.text = $"{pd.currentExp}/{GetNextLevelExp(pd.level)}";
+        int lvl = currentPetData.Level;
+        levelText.text = $"Lv.{lvl}";
+        int xpStart = LevelSystem.GetTotalXpForLevel(lvl);
+        int xpNext = LevelSystem.GetXpForNextLevel(lvl);
+        int xpInto = Mathf.Clamp(currentPetData.currentXp - xpStart, 0, xpNext);
+        expText.text = $"{xpInto} / {xpNext} XP";
 
-        // 3) 설명
-        descriptionText.text = !string.IsNullOrEmpty(tier.tierDescription)
-                                  ? tier.tierDescription
-                                  : so.description;
+        descriptionText.text = string.IsNullOrEmpty(currentTier.tierDescription)
+            ? currentPetSO.description
+            : currentTier.tierDescription;
 
-        // 4) 스탯 리스트 갱신
-        RefreshStats(so, pd, tier);
-
-        // 5) 스킬 리스트 갱신
-        RefreshSkills(so, pd);
-
-        // 6) 패널 활성화
-        overlay.SetActive(true);
-        panel.SetActive(true);
+        RefreshStats();
+        RefreshSkills();
     }
 
     public void HideDetail()
     {
-        panel.SetActive(false);
-        overlay.SetActive(false);
+        panel.SetActive(false); overlay.SetActive(false);
+        PetManagerUI.Instance.RefreshList();
+        EquippedPetsPanelController.Instance.RefreshSlots();
     }
 
-    private void RefreshStats(PetSO so, PlayerPetData pd, PetTier tier)
+    private void RefreshStats()
     {
-        foreach (Transform t in statContainer)
-            Destroy(t.gameObject);
+        // 기존 항목 제거
+        foreach (Transform child in statContainer) Destroy(child.gameObject);
 
-        var stats = so.baseStats;
-        var entries = new (string name, string value)[]
-        {
-            ("ATK",      stats.ATK.ToString()),
-            ("DMG",      stats.DMG.ToString("F2")),
-            ("STR",      stats.STR.ToString()),
-            ("CRIT",     stats.CRIT.ToString("P0")),
-            ("CRIT_DMG", stats.CRIT_DMG.ToString("P0")),
-            ("PEN",      stats.PEN.ToString("P0")),
-            ("CTRL",     stats.CTRL.ToString()),
-            ("RARE_C",   stats.RARE_C.ToString("P0")),
-            ("BIG_C",    stats.BIG_C.ToString("P0"))
-        };
+        // 새로운 보너스 딕셔너리 가져오기
+        var bonuses = PetStatCalculator.CalculatePetBonus(currentPetSO, currentPetData);
+        // 원하는 순서로 표시
+        StatType[] order = { StatType.ATK, StatType.DMG, StatType.STR, StatType.CRIT,
+                             StatType.CRIT_DMG, StatType.PEN, StatType.CTRL,
+                             StatType.RARE_C, StatType.BIG_C };
 
-        foreach (var e in entries)
+        foreach (var type in order)
         {
+            if (!bonuses.TryGetValue(type, out var val)) continue;
+            string disp = "";
+            if (Mathf.Abs(val.flat) > 0.0001f)
+                disp += $"+{val.flat:F0} ";
+            if (Mathf.Abs(val.percent) > 0.0001f)
+                disp += $"+{val.percent:F0}%";
+            if (string.IsNullOrWhiteSpace(disp)) continue;
+
             var go = Instantiate(statEntryPrefab, statContainer);
-            var ui = go.GetComponent<StatEntryUI>();
-            ui.Setup(e.name, e.value);
+            var texts = go.GetComponentsInChildren<TMP_Text>();
+            texts[0].text = type.ToString();
+            texts[1].text = disp.Trim();
         }
     }
 
-    private void RefreshSkills(PetSO so, PlayerPetData pd)
+    private void RefreshSkills()
     {
-        // 모든 패널 숨기기
-        for (int i = 0; i < skillPanels.Length; i++)
-            skillPanels[i].SetActive(false);
-
-        // 1) 액티브 스킬
-        var skillList = new List<SkillSO>();
-        if (so.activeSkill != null)
-            skillList.Add(so.activeSkill);
-
-        // 2) 패시브 스킬
-        if (so.passiveSkills != null)
-            skillList.AddRange(so.passiveSkills);
-
-        // 3) 최대 4개까지 표시
-        for (int i = 0; i < skillList.Count && i < skillPanels.Length; i++)
+        // 액티브 슬롯
+        if (currentPetSO.activeSkill != null)
         {
-            skillPanels[i].SetActive(true);
-            // 아이콘 세팅
-            var icon = skillIcons[i];
-            icon.sprite = skillList[i].icon;
-            icon.preserveAspect = true;
+            skillPanels[0].SetActive(true);
+            skillIcons[0].sprite = currentPetSO.activeSkill.icon;
+            skillIcons[0].preserveAspect = true;
+        }
+        else skillPanels[0].SetActive(false);
+
+        int star = currentPetData.starCount;
+        for (int i = 0; i < lockOverlayImages.Length; i++)
+        {
+            int requirement = i + 3;
+            bool unlocked = star >= requirement;
+            lockOverlayImages[i].gameObject.SetActive(!unlocked);
+            lockOverlayTexts[i].gameObject.SetActive(!unlocked);
+            if (unlocked && i < currentPetSO.passiveSkills.Count)
+            {
+                skillIcons[i + 1].sprite = currentPetSO.passiveSkills[i].icon;
+                skillIcons[i + 1].preserveAspect = true;
+            }
+            else lockOverlayTexts[i].text = $"Unlock at {requirement}★";
         }
     }
 
-    private int GetNextLevelExp(int level)
+    private void OnAddXp(int amount)
     {
-        return level * 100;
+        currentPetData.AddXp(amount);
+        PlayerDataManager.Instance.SavePlayerData();
+        RefreshUI();
+
+        if (PlayerDataManager.Instance.playerData.equippedPetIds.Contains(currentPetData.petId))
+            PlayerController.Instance.RefreshAllStats();
+    }
+
+    private void OnResetXp()
+    {
+        currentPetData.currentXp = 0;
+        currentPetData.starCount = 1;
+        PlayerDataManager.Instance.SavePlayerData();
+        currentTier = currentPetSO.tiers.First(t => t.starCount == 1);
+        RefreshUI();
+    }
+
+    private void OnPromote()
+    {
+        if (currentPetData.Level >= currentTier.maxLevel)
+        {
+            currentPetData.starCount = Mathf.Min(currentPetData.starCount + 1, currentPetSO.tiers.Count);
+            PlayerDataManager.Instance.SavePlayerData();
+            currentTier = currentPetSO.tiers.First(t => t.starCount == currentPetData.starCount);
+            RefreshUI();
+
+            if (PlayerDataManager.Instance.playerData.equippedPetIds.Contains(currentPetData.petId))
+                PlayerController.Instance.RefreshAllStats();
+        }
+        else Debug.LogWarning("Level must reach max before promotion.");
     }
 }

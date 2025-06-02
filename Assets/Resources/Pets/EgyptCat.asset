@@ -16,152 +16,420 @@ MonoBehaviour:
   petName: EgyptCat
   icon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
   description: EgyptCat
-  activeSkill: {fileID: 11400000, guid: 8274e531464818d46953ee5b98c22976, type: 2}
-  passiveSkills: []
+  activeSkill: {fileID: 11400000, guid: 014271a382553b442b5fca532809f65c, type: 2}
+  passiveSkills:
+  - {fileID: 11400000, guid: 5041ac4f065f4b745a42a3374091d250, type: 2}
+  - {fileID: 11400000, guid: 3672a07bfdfbd264eae5de6e9913c1b7, type: 2}
+  - {fileID: 11400000, guid: f7e7381add165364898b8107d064460d, type: 2}
   category: 5
   baseStats:
-    ATK: 0
-    DMG: 0
-    STR: 10
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 0
+    value:
+      flat: 50
+      percent: 0
   statsPerLevel:
-    ATK: 0
-    DMG: 0
-    STR: 0
-    CRIT: 0
-    CRIT_DMG: 0
-    PEN: 0
-    CTRL: 0
-    RARE_C: 0
-    BIG_C: 0
+  - type: 0
+    value:
+      flat: 0.5
+      percent: 0
   tiers:
   - starCount: 1
     tierName: EgyptCat_1
     tierDescription: EgyptCat_1
     tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    maxLevel: 20
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 2
     tierName: EgyptCat_2
     tierDescription: EgyptCat_2
     tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    maxLevel: 30
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 0
   - starCount: 3
     tierName: EgyptCat_3
     tierDescription: EgyptCat_3
     tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    maxLevel: 40
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 1
   - starCount: 4
     tierName: EgyptCat_4
     tierDescription: EgyptCat_4
     tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    maxLevel: 50
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 2
   - starCount: 5
     tierName: EgyptCat_5
     tierDescription: EgyptCat_5
     tierIcon: {fileID: 1099301701, guid: 6c4c2adb299e25a46bbddb3a841e4f96, type: 3}
+    maxLevel: 60
     promotionBonus:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     statsPerLevel:
-      ATK: 0
-      DMG: 0
-      STR: 0
-      CRIT: 0
-      CRIT_DMG: 0
-      PEN: 0
-      CTRL: 0
-      RARE_C: 0
-      BIG_C: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
+    - type: 0
+      value:
+        flat: 0
+        percent: 0
     passiveSlotsUnlocked: 3

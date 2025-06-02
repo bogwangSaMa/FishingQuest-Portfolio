@@ -40,12 +40,12 @@ public class InventoryUIController : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            //DontDestroyOnLoad(gameObject);
             inventory.OnInventoryChanged += RefreshUI;
         }
         else
         {
-            Destroy(gameObject);
+            //Destroy(gameObject);
             return;
         }
     }
@@ -99,22 +99,23 @@ public class InventoryUIController : MonoBehaviour
         var pc = PlayerController.Instance;
         var pd = pdm.playerData;
 
-        // (A) 1) 런타임 모디파이어 전량 초기화
-        pc.ClearModifiers();
+        /*        // (A) 1) 런타임 모디파이어 전량 초기화
+                pc.ClearModifiers();
 
-        // (B) 2) 현재 장착된 모든 EquipmentSlot에 대해 모디파이어 재적용
-        foreach (EquipmentType type in Enum.GetValues(typeof(EquipmentType)))
-        {
-            string guid = pd.equipped.GetSlotGuid(type);
-            if (string.IsNullOrEmpty(guid)) continue;
+                // (B) 2) 현재 장착된 모든 EquipmentSlot에 대해 모디파이어 재적용
+                foreach (EquipmentType type in Enum.GetValues(typeof(EquipmentType)))
+                {
+                    string guid = pd.equipped.GetSlotGuid(type);
+                    if (string.IsNullOrEmpty(guid)) continue;
 
-            var slot = InventoryManager.Instance.GetSlotByGuid(guid);
-            if (slot != null && slot.currentStats != null)
-                pc.AddStatEntries(slot.currentStats);
-        }
+                    var slot = InventoryManager.Instance.GetSlotByGuid(guid);
+                    if (slot != null && slot.currentStats != null)
+                        pc.AddStatEntries(slot.currentStats);
+                }
 
-        // (C) 3) 최종 스탯 계산
-        pc.RecalculateAllStats();
+                // (C) 3) 최종 스탯 계산
+                pc.RecalculateAllStats();*/
+        pc.RefreshAllStats();
 
         // (D) 4) 레벨·전투력 표시
         if (levelText != null)
@@ -185,6 +186,20 @@ public class InventoryUIController : MonoBehaviour
         // 선택된 카테고리 콘텐츠 조회
         ItemCategory category = tabs != null ? tabs.currentCategory : ItemCategory.Equipment;
         List<InventorySlot> slots = inventory.GetSlotsByCategory(category);
+
+        // Equipment 카테고리인 경우, 레어도 순으로 정렬
+        if (category == ItemCategory.Equipment)
+        {
+            slots = slots
+                .Where(slot => inventory.TryGetItemSO(slot.itemId, out var so) && so is EquipmentSO)
+                .OrderByDescending(slot =>
+                {
+                    var so = inventory.GetItemSO(slot.itemId) as EquipmentSO;
+                    return so != null ? so.rarity : Rarity.Common;
+                })
+                .ToList();
+        }
+
 
         // 슬롯 생성
         foreach (var data in slots)
