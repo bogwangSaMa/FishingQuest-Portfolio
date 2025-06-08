@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c19ff698bfa2f29499b02c40b53fcfae, type: 3}
+  m_Name: Fish_swordfish
+  m_EditorClassIdentifier: 
+  id: swordfish
+  fishName: "\uD669\uC0C8\uCE58"
+  sprite: {fileID: 8708513110101033968, guid: 003a03e70292efd4a9b6c02669a995f1, type: 3}
+  description: "\uB2E8\uB2E8\uD558\uACE0 \uC539\uB294 \uB9DB\uC774 \uAC15\uD558\uBA70
+    \uB3C5\uD2B9\uD55C \uC678\uD615 \uB355\uBD84\uC5D0 \uD2B9\uBCC4\uD55C \uC6A9\uB3C4\uB85C
+    \uB9CE\uC774 \uC0AC\uC6A9"
+  minSize: 50
+  maxSize: 200
+  moveSpeed: 30
+  rarity: 2
+  maxHp: 500000
+  tensionPower: 0.05
+  preferredBaits: []
+  rewards:
+  - item: {fileID: 11400000, guid: cd625dee0fb126e4a8de94218c7959ec, type: 2}
+    minAmount: 1
+    maxAmount: 5
+    dropRate: 1
+  bonusStatRanges:
+  - type: 0
+    minFlat: 60
+    maxFlat: 300
+    minPercent: 6
+    maxPercent: 30
+  patternPool:
+  - pattern: {fileID: 11400000, guid: 6c5c4c587ed917842b938d00b1541693, type: 2}
+    weight: 70
+  - pattern: {fileID: 11400000, guid: 497d4ce4f9ec97543b06e835d6e48ed9, type: 2}
+    weight: 20
+  - pattern: {fileID: 11400000, guid: dac044244aae5614182aa6414f309cb7, type: 2}
+    weight: 10
+  - pattern: {fileID: 11400000, guid: 8147f4e32cccf09458e9784c33113fc9, type: 2}
+    weight: 0

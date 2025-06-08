@@ -122,6 +122,7 @@ public class FishingLineController : MonoBehaviour
             Debug.LogWarning("낚싯줄이 끊어졌습니다!");
             BaitManager.Instance.RetrieveCurrentBait();
             FishingCycleManager.Instance.ResetCycle();
+            FishingEventManager.RaiseFishingCycleEnded();
             // TODO: 게임 오버/낚시 실패 처리 호출
             enabled = false;
         }

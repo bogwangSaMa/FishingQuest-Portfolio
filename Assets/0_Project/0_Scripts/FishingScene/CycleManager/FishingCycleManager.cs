@@ -1,8 +1,12 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
-using UnityEditor.Experimental.GraphView;
+//using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
+
 
 /// <summary>
 /// 낚시의 전반적인 상태 전환 및 흐름을 관리하는 매니저.
@@ -48,6 +52,9 @@ public class FishingCycleManager : MonoBehaviour
     private DamageResolver damageResolver;
     private Coroutine fightingCoroutine;
 
+    // 2초간 입력을 차단할 플래그
+    private bool inputBlocked = false;
+
     private void Awake()
     {
         Instance = this;
@@ -75,23 +82,27 @@ public class FishingCycleManager : MonoBehaviour
 
     private void HandleReelPressed()
     {
+        if (inputBlocked) return;
+
         switch (currentState)
         {
             case FishingState.Idle:
                 currentState = FishingState.Casting;
                 FishingEventManager.RaiseFishingCycleStarted();
-                Object.FindFirstObjectByType<PlayerAnimationController>()?.PlayCastAnimation();
+                FindFirstObjectByType<PlayerAnimationController>()?.PlayCastAnimation();
                 return;
 
             case FishingState.WaitingBite:
-                currentState = FishingState.Bating;
-                Object.FindFirstObjectByType<PlayerAnimationController>()?.PlayHooksetAnimation();
+                currentState = FishingState.Idle;
+                FindFirstObjectByType<PlayerAnimationController>()?.PlayHooksetAnimation();
                 baitManager.RetrieveCurrentBait();
+                ResetCycle();
+                FishingEventManager.RaiseFishingCycleEnded();
                 return;
 
             case FishingState.Bite:
                 currentState = FishingState.Bating;
-                Object.FindFirstObjectByType<PlayerAnimationController>()?.PlayHooksetAnimation();
+                FindFirstObjectByType<PlayerAnimationController>()?.PlayHooksetAnimation();
                 baitingElapsedTime = Time.time - baitingStartTime;
 
                 float baseAttack = PlayerController.Instance.GetTotalDamage();
@@ -120,7 +131,7 @@ public class FishingCycleManager : MonoBehaviour
                                     )
                                 );*/
 
-                var host = Object.FindFirstObjectByType<PlayerAnimationController>();
+                var host = FindFirstObjectByType<PlayerAnimationController>();
                 var ctx = new CombatContext
                 {
                     Host = host,
@@ -192,13 +203,15 @@ public class FishingCycleManager : MonoBehaviour
     {
         currentState = FishingState.Bite;
         baitingStartTime = Time.time;
-        Object.FindFirstObjectByType<FishingLineController>()
+        FindFirstObjectByType<FishingLineController>()
               ?.SnapToStraight();
         Debug.Log("[FishingCycleManager] 상태 전환 → Bite");
     }
 
     public void ResetCycle()
     {
+        // ─────────────────────────────────────────
+        // 기존 ResetCycle 로직
         currentState = FishingState.Idle;
         skillButtonController.ResetAllCooldowns();
         TensionController.Instance.StopReeling();
@@ -206,26 +219,35 @@ public class FishingCycleManager : MonoBehaviour
         TensionController.Instance.ResetTension();
         energyUIController.ResetEnergy();
         fightingUI.ResetUI();
-        Debug.Log("낚시 사이클 리셋");
 
-        // 파괴된 오브젝트가 아닌지 확인하려면 'if (bait)'를 사용
         var bait = baitManager.GetCurrentBait();
-        if (bait != null && bait)  // Unity의 == 연산자가 Destroyed 객체도 null로 간주
+        if (bait != null)
         {
             var baitUI = bait.GetComponent<BaitUIController>();
             if (baitUI != null)
                 baitUI.HidePatternUI();
         }
+        // ─────────────────────────────────────────
+
+        // 2초간 입력 차단 코루틴 시작
+        StartCoroutine(UnblockInputAfterDelay());
+    }
+
+    private IEnumerator UnblockInputAfterDelay()
+    {
+        inputBlocked = true;
+        yield return new WaitForSeconds(1.5f);
+        inputBlocked = false;
     }
 
     public void EnterRewardState(FishEntity fishEntity)
     {
         fightingUI.Hide();
         currentState = FishingState.Reward;
-        Debug.Log($"[FishingCycleManager] 상태 전환 → Reward ({fishEntity.FishName})");
-
         baitManager.RetrieveCurrentBait();
-        rewardUI.ShowReward(fishEntity.Data);
+
+        // fishEntity만 넘겨줍니다
+        rewardUI.ShowReward(fishEntity);
     }
 
     public void EnterFightingState(FishEntity fishEntity)
@@ -238,5 +260,47 @@ public class FishingCycleManager : MonoBehaviour
         var executor = bait.GetComponentInChildren<PatternExecutor>();
         executor.Initialize(fishEntity);
         executor.Activate();
+    }
+
+    /// <summary>
+    /// 물고기가 제압되면 호출됩니다.
+    /// FishEntity 하나만 넘겨받아서, UI 띄우고, JSON에 기록까지 처리합니다.
+    /// </summary>
+    public void OnFishDefeated(FishEntity fishEntity)
+    {
+        // ────────────────────────────────────────────────
+        // 1) 인벤토리에 드랍 아이템 추가
+        // ────────────────────────────────────────────────
+        foreach (var (item, count) in fishEntity.Drops)
+        {
+            // item.id 와 count 를 넘겨서 슬롯에 추가 & 자동 저장
+            if (count > 0)
+                InventoryManager.Instance.AddItem(item.id, count);
+        }
+
+        // ────────────────────────────────────────────────
+        // 2) 보상 UI 띄우기
+        // ────────────────────────────────────────────────
+        EnterRewardState(fishEntity);
+
+        // ────────────────────────────────────────────────
+        // 3) 플레이어 JSON에 낚은 물고기 기록
+        // ────────────────────────────────────────────────
+        var record = new PlayerFishData
+        {
+            instanceId = System.Guid.NewGuid().ToString(),
+            fishId = fishEntity.Data.id,
+            fishName = fishEntity.FishName,
+            rarity = fishEntity.Rarity,
+            length = fishEntity.Size,
+            bonusStats = fishEntity.BonusStats.ToList()
+        };
+
+
+        // 1) 플레이어 데이터에 기록
+        PlayerDataManager.Instance.RecordCaughtFish(record);
+
+        // 2) QuestManager에도 알림 (필요하면)
+        QuestManager.Instance.OnFishDefeated(fishEntity);
     }
 }

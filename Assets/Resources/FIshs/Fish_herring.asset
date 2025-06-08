@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c19ff698bfa2f29499b02c40b53fcfae, type: 3}
+  m_Name: Fish_herring
+  m_EditorClassIdentifier: 
+  id: herring
+  fishName: "\uCCAD\uC5B4"
+  sprite: {fileID: -8250445676313766353, guid: 003a03e70292efd4a9b6c02669a995f1, type: 3}
+  description: "\uAC00\uACA9\uC774 \uC800\uB834\uD558\uBA70 \uB2E4\uC591\uD55C \uD615\uD0DC\uB85C
+    \uAC00\uACF5 \uAC00\uB2A5\uD55C \uC2E4\uC6A9\uC801\uC774\uACE0 \uD754\uD55C \uBB3C\uACE0\uAE30"
+  minSize: 100
+  maxSize: 400
+  moveSpeed: 40
+  rarity: 3
+  maxHp: 1000000
+  tensionPower: 0.1
+  preferredBaits: []
+  rewards:
+  - item: {fileID: 11400000, guid: ed8268491b99c9d4c99c3ed3566ced7c, type: 2}
+    minAmount: 1
+    maxAmount: 5
+    dropRate: 1
+  bonusStatRanges:
+  - type: 0
+    minFlat: 80
+    maxFlat: 400
+    minPercent: 8
+    maxPercent: 40
+  patternPool:
+  - pattern: {fileID: 11400000, guid: 6c5c4c587ed917842b938d00b1541693, type: 2}
+    weight: 40
+  - pattern: {fileID: 11400000, guid: 497d4ce4f9ec97543b06e835d6e48ed9, type: 2}
+    weight: 30
+  - pattern: {fileID: 11400000, guid: dac044244aae5614182aa6414f309cb7, type: 2}
+    weight: 30
+  - pattern: {fileID: 11400000, guid: 8147f4e32cccf09458e9784c33113fc9, type: 2}
+    weight: 0

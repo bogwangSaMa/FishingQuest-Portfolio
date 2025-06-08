@@ -95,7 +95,7 @@ public class BaitManager : MonoBehaviour
     {
         if (currentBait != null) Destroy(currentBait);
         if (currentFishingLine != null) Destroy(currentFishingLine);
-        FishingEventManager.RaiseFishingCycleEnded();
+        //FishingEventManager.RaiseFishingCycleEnded();
     }
 
     public void RetrieveCurrentBait()

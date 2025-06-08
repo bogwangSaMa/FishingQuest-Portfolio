@@ -167,8 +167,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08c91d38ef258eb4c8504e57f4d825c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiManager: {fileID: 0}
-  npcID: 
+  npcID: marius_001
+  affinitySigma: 1.4
 --- !u!70 &7490407757570506780
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

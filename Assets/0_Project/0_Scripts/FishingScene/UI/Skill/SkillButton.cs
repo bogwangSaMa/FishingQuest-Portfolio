@@ -19,14 +19,22 @@ public class SkillButton : MonoBehaviour, IPointerDownHandler
     public void SetSkill(ActiveSkillSO skill)
     {
         this.skill = skill;
-        cooldownTimer = 0f;
         isCoolingDown = false;
+        cooldownTimer = 0f;
 
         if (skill != null && skill.icon != null)
+        {
+            buttonImage.enabled = true;
             buttonImage.sprite = skill.icon;
-
+        }
+        else
+        {
+            buttonImage.enabled = false;   // ¾ÆÀÌÄÜ ¿ÏÀüÈ÷ ¼û±è
+            buttonImage.sprite = null;
+        }
         UpdateUI();
     }
+
 
     private void Update()
     {

@@ -28,6 +28,7 @@ public class FishManager : MonoBehaviour
         Debug.Log($"[FishManager] Loaded {allFish.Count} fish");
     }
 
+    /// <summary>랜덤으로 FishSO 하나 반환</summary>
     public FishSO GetRandomFish()
     {
         if (allFish == null || allFish.Count == 0) return null;
@@ -35,4 +36,15 @@ public class FishManager : MonoBehaviour
         return allFish[index];
     }
 
+    /// <summary>
+    /// id에 해당하는 FishSO를 찾아 반환합니다.
+    /// </summary>
+    public FishSO GetFishSOById(string id)
+    {
+        if (allFish == null) return null;
+        var so = allFish.FirstOrDefault(f => f.id == id);
+        if (so == null)
+            Debug.LogWarning($"[FishManager] FishSO not found for id: {id}");
+        return so;
+    }
 }

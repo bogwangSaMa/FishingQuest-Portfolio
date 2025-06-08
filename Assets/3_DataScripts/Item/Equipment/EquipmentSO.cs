@@ -37,12 +37,12 @@ public struct StatValue
     public float percent; // 퍼센트 수치
 }
 
-/*[System.Serializable]
-public class StatEntry
+[Serializable]
+public struct CraftMaterial
 {
-    public StatType type;
-    public StatValue value;
-}*/
+    public OthersSO material;    // 재료로 쓸 OthersSO :contentReference[oaicite:0]{index=0}
+    public int requiredCount;    // 필요 개수
+}
 
 [Serializable]
 public struct StatEntry
@@ -70,4 +70,8 @@ public class EquipmentSO : ItemSO
 
     [Header("잠재 능력 스탯 풀")]
     public List<StatEntry> potentialStatPool;
+
+    [Header("제작 정보")]
+    public bool isCraftable;                // 제작 가능 여부
+    public List<CraftMaterial> recipe;      // 재료 목록
 }

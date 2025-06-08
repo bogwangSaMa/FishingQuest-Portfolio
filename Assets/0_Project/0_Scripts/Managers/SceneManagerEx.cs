@@ -7,7 +7,7 @@ public class SceneManagerEx : MonoBehaviour
     public static string NextSceneName;
 
     // 전역으로 사용할 DB 데이터
-    public SpotInfoDatabase spotInfoDB;
+    public SpotInfoSO spotInfoDB;
 
     void Awake()
     {
@@ -19,7 +19,7 @@ public class SceneManagerEx : MonoBehaviour
             // DB 데이터 전역 로드
             if (spotInfoDB == null)
             {
-                spotInfoDB = Resources.Load<SpotInfoDatabase>("Data/SpotInfoData");
+                spotInfoDB = Resources.Load<SpotInfoSO>("Data/SpotInfoData");
                 if (spotInfoDB == null)
                     Debug.LogError("[SceneManagerEx] SpotInfoDatabase를 불러오지 못했습니다.");
             }

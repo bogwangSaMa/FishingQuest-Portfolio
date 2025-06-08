@@ -70,6 +70,7 @@ public class InventoryManager : MonoBehaviour
 
     public bool AddItem(string itemId, int qty)
     {
+        // 1) SO 읽어오기
         if (!_itemDatabase.TryGetValue(itemId, out var so))
         {
             Debug.LogWarning($"AddItem 실패: '{itemId}' 아이템 없음");
@@ -78,33 +79,53 @@ public class InventoryManager : MonoBehaviour
 
         var inv = PlayerDataManager.Instance.playerData.inventory;
         var list = GetList(so.category);
-        bool exists = list.Exists(s => s.itemId == itemId);
-        int used = GetAllSlots().Count;
-        bool canAdd = exists || used < inv.maxSlots;
+
+        // 2) 스택 가능 여부 판단
+        bool isStackable = so.maxStack > 1;
+        InventorySlot slot = isStackable
+            ? list.Find(s => s.itemId == itemId)
+            : null;
+
+        // 3) 슬롯 여유 체크
+        int usedSlots = GetAllSlots().Count;
+        bool canAdd = (slot != null) || (usedSlots < inv.maxSlots);
         if (!canAdd)
         {
             Debug.LogWarning("인벤토리가 가득 찼습니다.");
             return false;
         }
 
-        if (exists)
+        // 4) 스택 처리
+        if (slot != null)
         {
-            var slot = list.Find(s => s.itemId == itemId);
+            // 스택 가능한 아이템만 이 브랜치로 옴
             slot.count = Mathf.Min(slot.count + qty, so.maxStack);
         }
         else
         {
-            // 새 슬롯 생성 시 GUID·currentStats·equipmentType 세팅
-            var newSlot = new InventorySlot
+            // 비스택 아이템 또는 신규 스택 슬롯 생성
+            // qty가 1보다 클 경우를 대비해 반복 처리
+            for (int i = 0; i < qty; i++)
             {
-                itemId = itemId,
-                count = Mathf.Min(qty, so.maxStack),
-                guid = Guid.NewGuid().ToString(),
-                currentStats = so is EquipmentSO eq ? new List<StatEntry>(eq.baseStats) : new List<StatEntry>(),
-            };
-            list.Add(newSlot);
+                if (GetAllSlots().Count >= inv.maxSlots)
+                    break;
+
+                var newSlot = new InventorySlot
+                {
+                    itemId = itemId,
+                    count = isStackable
+                                     ? Mathf.Min(qty, so.maxStack)
+                                     : 1,
+                    guid = Guid.NewGuid().ToString(),
+                    currentStats = so is EquipmentSO eq
+                                     ? new List<StatEntry>(eq.baseStats)
+                                     : new List<StatEntry>(),
+                };
+                list.Add(newSlot);
+            }
         }
 
+        // 5) 변경 알림 및 저장
         OnInventoryChanged?.Invoke();
         PlayerDataManager.Instance.Save();
         return true;
@@ -151,5 +172,15 @@ public class InventoryManager : MonoBehaviour
     {
         _itemDatabase.TryGetValue(itemId, out var so);
         return so;
+    }
+
+    /// <summary>
+    /// 지정한 아이템 ID의 현재 보유 수량을 반환합니다.
+    /// </summary>
+    public int GetItemCount(string itemId)
+    {
+        return GetAllSlots()
+            .Where(s => s.itemId == itemId)
+            .Sum(s => s.count);
     }
 }

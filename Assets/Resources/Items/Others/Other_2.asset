@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: Other_2
   displayName: Other_2
-  icon: {fileID: -6635789574072789560, guid: 565702bb9e1468b45986d1736eeeffbf, type: 3}
+  icon: {fileID: 1925134326, guid: 565702bb9e1468b45986d1736eeeffbf, type: 3}
   category: 3
   maxStack: 99

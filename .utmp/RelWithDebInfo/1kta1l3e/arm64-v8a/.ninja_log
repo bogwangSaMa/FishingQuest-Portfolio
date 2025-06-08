@@ -1,0 +1,23 @@
+# ninja log v5
+1	2058	7708352384779796	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	f87f37d230cd5a3d
+122	544	7708352369658410	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	c7c454454feee5e3
+546	781	7708352371987082	C:/ALLFILE/PROJECT/FishingQuest/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1kta1l3e/obj/arm64-v8a/libswappywrapper.so	4588976b11ce2cf0
+57	1535	7708352379493406	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	74163878939051cb
+42	1539	7708352379553718	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	fe7f0da0306b15fe
+9	1779	7708352382021052	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	b6a6b1e131452071
+97	1580	7708352379962680	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	e9c8b47423cbe596
+82	1716	7708352381223678	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	d6f6facdb4ae4d89
+18	1589	7708352380068646	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	ae984613b785ec
+30	1934	7708352383605873	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	500e0d6e612d1874
+2058	2201	7708352386263992	C:/ALLFILE/PROJECT/FishingQuest/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1kta1l3e/obj/arm64-v8a/libgame.so	b783f4d6a91df606
+66	214	7708407876420815	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	c7c454454feee5e3
+215	366	7708407877936534	C:/ALLFILE/PROJECT/FishingQuest/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1kta1l3e/obj/arm64-v8a/libswappywrapper.so	4588976b11ce2cf0
+43	772	7708407881958480	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	74163878939051cb
+31	785	7708407882101212	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	fe7f0da0306b15fe
+10	814	7708407882396974	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	ae984613b785ec
+50	833	7708407882578466	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	e9c8b47423cbe596
+26	905	7708407883317798	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	b6a6b1e131452071
+58	912	7708407883370719	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	d6f6facdb4ae4d89
+37	1043	7708407884691585	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	500e0d6e612d1874
+5	1149	7708407885740294	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	f87f37d230cd5a3d
+1149	1259	7708407886885165	C:/ALLFILE/PROJECT/FishingQuest/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1kta1l3e/obj/arm64-v8a/libgame.so	b783f4d6a91df606

@@ -1,58 +1,72 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class MapUIManager : MonoBehaviour
 {
-    public static MapUIManager Instance;
+    public static MapUIManager Instance { get; private set; }
 
-    // 더 이상 직접 DB를 관리하지 않고, 전역 DB를 참조함
-    // public SpotInfoDatabase spotInfoDB;  // 제거
+    [Header("Map Pages")]
+    [SerializeField] private List<GameObject> mapPages;
 
-    public List<GameObject> mapPages; // 페이지별 지도 묶음
-    public GameObject infoPanel; // Spot 정보창
-    public Text nameText;
-    public Text descriptionText;
-    public Image spotImage; // Spot 이미지
-    public Button moveButton;
+    [Header("Spot Info UI")]
+    [SerializeField] private GameObject infoPanel;
+    [SerializeField] private Text nameText;
+    [SerializeField] private Text descriptionText;
+    [SerializeField] private Image spotImage;
+    [SerializeField] private Button moveButton;
+    [SerializeField] private Button spotInfoBackButton;
 
     private int currentPage = 0;
     private string currentSceneName;
 
-    void Awake()
+    private void Awake()
     {
-        Instance = this;
+        // 싱글턴 설정
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
 
-        // 전역 DB가 정상 로드되었는지 확인
-        if (SceneManagerEx.Instance.spotInfoDB == null)
-            Debug.LogError("[MapUIManager] 전역 SpotInfoDatabase가 null입니다.");
+        // 초기 상태
+        infoPanel.SetActive(false);
+
+        // SpotInfo 닫기 버튼
+        spotInfoBackButton.onClick.AddListener(CloseInfoPanel);
     }
 
-    void Start()
+    private void Start()
     {
         UpdatePage();
-        infoPanel.SetActive(false);
     }
 
+    /// <summary>
+    /// 페이징용 버튼에서 호출
+    /// </summary>
     public void ChangePage(int delta)
     {
-        currentPage += delta;
-        currentPage = Mathf.Clamp(currentPage, 0, mapPages.Count - 1);
+        currentPage = Mathf.Clamp(currentPage + delta, 0, mapPages.Count - 1);
         UpdatePage();
     }
 
-    void UpdatePage()
+    private void UpdatePage()
     {
         for (int i = 0; i < mapPages.Count; i++)
-        {
             mapPages[i].SetActive(i == currentPage);
-        }
     }
 
+    /// <summary>
+    /// 지도에서 스팟을 클릭했을 때 호출
+    /// </summary>
     public void OnSpotSelected(string spotId)
     {
-        // 전역 DB를 통해 정보 가져오기
-        SpotInfo info = SceneManagerEx.Instance.spotInfoDB.GetSpotInfoById(spotId);
+        var info = SceneManagerEx.Instance.spotInfoDB.GetSpotInfoById(spotId);
         if (info == null) return;
 
         nameText.text = info.spotName;
@@ -61,16 +75,19 @@ public class MapUIManager : MonoBehaviour
         currentSceneName = info.sceneToLoad;
 
         infoPanel.SetActive(true);
+
         moveButton.onClick.RemoveAllListeners();
         moveButton.onClick.AddListener(() => MoveToScene(currentSceneName));
     }
 
-    void MoveToScene(string sceneName)
+    private void MoveToScene(string sceneName)
     {
-        Debug.Log($"[MapUIManager] Loading scene: {sceneName}");
         SceneManagerEx.Instance.LoadScene(sceneName);
     }
 
+    /// <summary>
+    /// SpotInfo 패널 닫기
+    /// </summary>
     public void CloseInfoPanel()
     {
         infoPanel.SetActive(false);

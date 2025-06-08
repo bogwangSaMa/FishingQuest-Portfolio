@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dab05f5b2c6c2843b055c3ae2f25e65, type: 3}
+  m_Name: Rod_Craft_4
+  m_EditorClassIdentifier: 
+  id: Rod_Craft_4
+  displayName: Rod_Craft_4
+  icon: {fileID: -1365629863, guid: cd4e2bfe7e660e04094621d6320002fd, type: 3}
+  category: 0
+  maxStack: 1
+  equipmentType: 0
+  rarity: 3
+  baseStats:
+  - type: 0
+    value:
+      flat: 400
+      percent: 40
+  potentialStatPool: []
+  isCraftable: 1
+  recipe:
+  - material: {fileID: 11400000, guid: ed8268491b99c9d4c99c3ed3566ced7c, type: 2}
+    requiredCount: 5

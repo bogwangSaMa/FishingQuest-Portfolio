@@ -10,6 +10,11 @@ public class PlayerDataManager : MonoBehaviour
     public PlayerData playerData { get; private set; }
     public event Action OnStatsChanged;
 
+    /// <summary>
+    /// 플레이어가 잡은 물고기 목록이 변경되었음을 알립니다.
+    /// </summary>
+    public event Action OnCaughtFishesChanged;
+
     public Dictionary<string, PetSO> petTemplates { get; private set; }
 
     private string fileName = "player_data.json";
@@ -132,6 +137,17 @@ public class PlayerDataManager : MonoBehaviour
         File.WriteAllText(filePath, json);
     }
 
+    /// <summary>
+    /// 물고기 잡힘을 기록하고, JSON 저장 후 이벤트 발생
+    /// </summary>
+    public void RecordCaughtFish(PlayerFishData record)
+    {
+        playerData.caughtFishes.Add(record);
+        SavePlayerData();
+        OnCaughtFishesChanged?.Invoke();
+    }
+
+
 
     private PlayerData CreateDefaultData()
     {
@@ -180,9 +196,11 @@ public class PlayerDataManager : MonoBehaviour
         // 4) 기타 카테고리 기본 슬롯
         data.inventory.othersSlots.AddRange(new[]
         {
-        new InventorySlot { itemId = "Other_1",   count = 10 },
-        new InventorySlot { itemId = "Other_2",  count = 8 },
-        new InventorySlot { itemId = "Other_3", count = 12 }
+        new InventorySlot { itemId = "Other_1",   count = 50 },
+        new InventorySlot { itemId = "Other_2",  count = 50 },
+        new InventorySlot { itemId = "Other_3", count = 50 },
+        new InventorySlot { itemId = "Other_4", count = 50 },
+        new InventorySlot { itemId = "Other_5", count = 50 }
     });
         // ② 테스트용: Resources/Resources/Pets 폴더의 모든 PetSO 로딩
         PetSO[] petSOs = Resources.LoadAll<PetSO>("Pets");

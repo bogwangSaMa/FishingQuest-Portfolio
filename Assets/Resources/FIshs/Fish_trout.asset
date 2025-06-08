@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c19ff698bfa2f29499b02c40b53fcfae, type: 3}
+  m_Name: Fish_trout
+  m_EditorClassIdentifier: 
+  id: trout
+  fishName: "\uC1A1\uC5B4"
+  sprite: {fileID: -8678512119192725907, guid: 003a03e70292efd4a9b6c02669a995f1, type: 3}
+  description: "\uB2F4\uBC31\uD558\uACE0 \uBD80\uB4DC\uB7EC\uC6B4 \uB9DB\uC73C\uB85C
+    \uB204\uAD6C\uC5D0\uAC8C\uB098 \uC0AC\uB791\uBC1B\uB294 \uB300\uC911\uC801\uC778
+    \uBB3C\uACE0\uAE30"
+  minSize: 10
+  maxSize: 50
+  moveSpeed: 10
+  rarity: 0
+  maxHp: 100000
+  tensionPower: 0.02
+  preferredBaits: []
+  rewards:
+  - item: {fileID: 11400000, guid: fbef250835e56da4d9a22e8c77de91bb, type: 2}
+    minAmount: 1
+    maxAmount: 5
+    dropRate: 1
+  bonusStatRanges:
+  - type: 0
+    minFlat: 20
+    maxFlat: 100
+    minPercent: 2
+    maxPercent: 10
+  patternPool:
+  - pattern: {fileID: 11400000, guid: 6c5c4c587ed917842b938d00b1541693, type: 2}
+    weight: 100
+  - pattern: {fileID: 11400000, guid: 8147f4e32cccf09458e9784c33113fc9, type: 2}
+    weight: 0

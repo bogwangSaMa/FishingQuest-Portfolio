@@ -1,80 +1,109 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-/// 펫 도메인 로직 전담 서비스
+/// 펫 도메인 전담 서비스
 /// </summary>
 public class PetService
 {
     public static PetService Instance { get; } = new PetService();
     private PlayerDataManager _repo => PlayerDataManager.Instance;
 
-    /// <summary>JSON에서 로드된 모든 펫 데이터(PlayerPetData) 반환 (원본 순서)</summary>
+    /*──────────────────────────── ① 이벤트 정의 ────────────────────────────*/
+    /// <summary>장착 펫이 바뀌어 액티브 스킬 리스트가 달라졌음을 알리는 이벤트</summary>
+    public event Action OnActiveSkillsChanged;
+
+    /*──────────────────────────── ② 조회 계열 메서드 ──────────────────────*/
     public IReadOnlyList<PlayerPetData> GetAllPets() => _repo.playerData.playerPets;
 
-    /// <summary>
-    /// 필터 카테고리에 따른 펫 필터링 및 장착된 펫 우선 → ★ 내림 → 레벨 내림 → 원본 인덱스 오름 정렬
-    /// </summary>
     public IReadOnlyList<PlayerPetData> GetFilteredSortedPets(FilterCategory filter)
     {
-        // 1) 원본 리스트에 인덱스 결합
         var allWithIdx = GetAllPets().Select((pd, idx) => (pd, idx));
-
-        // 2) 필터링
         var filtered = allWithIdx.Where(x =>
         {
-            if (filter == FilterCategory.All)
-                return true;
-            if (!_repo.petTemplates.TryGetValue(x.pd.petId, out var so))
-                return false;
-            return so.category.ToString() == filter.ToString();
+            if (filter == FilterCategory.All) return true;
+            return _repo.petTemplates.TryGetValue(x.pd.petId, out var so) &&
+                   so.category.ToString() == filter.ToString();
         });
 
-        // 3) 장착된 펫 우선 그룹
         var equippedIds = _repo.playerData.equippedPetIds;
-        var equipped = filtered
-            .Where(x => equippedIds.Contains(x.pd.petId))
-            .OrderByDescending(x => x.pd.starCount)
-            .ThenByDescending(x => x.pd.Level)
-            .Select(x => x.pd);
 
-        // 4) 나머지 펫 정렬 (★ → 레벨 → 원본 순)
-        var unequipped = filtered
-            .Where(x => !equippedIds.Contains(x.pd.petId))
-            .OrderByDescending(x => x.pd.starCount)
-            .ThenByDescending(x => x.pd.Level)
-            .ThenBy(x => x.idx)
-            .Select(x => x.pd);
+        var equipped = filtered.Where(x => equippedIds.Contains(x.pd.petId))
+                                 .OrderByDescending(x => x.pd.starCount)
+                                 .ThenByDescending(x => x.pd.Level)
+                                 .Select(x => x.pd);
 
-        // 5) 최종 합치기
+        var unequipped = filtered.Where(x => !equippedIds.Contains(x.pd.petId))
+                                 .OrderByDescending(x => x.pd.starCount)
+                                 .ThenByDescending(x => x.pd.Level)
+                                 .ThenBy(x => x.idx)
+                                 .Select(x => x.pd);
+
         return equipped.Concat(unequipped).ToList();
     }
 
-    /// <summary>펫 레벨업 처리 후 저장</summary>
-/*    public void LevelUpPet(string petId)
-    {
-        var pet = _repo.playerData.playerPets.First(p => p.petId == petId);
-        pet.level++;
-        _repo.Save();
-    }*/
-
-    /// <summary>JSON으로 로드된 모든 PetSO 템플릿 반환</summary>
     public IReadOnlyList<PetSO> GetAllPetSOs() => _repo.petTemplates.Values.ToList();
+    public PetSO GetPetSO(string id) => _repo.petTemplates.TryGetValue(id, out var so) ? so : null;
 
-    /// <summary>ID에 해당하는 PetSO 템플릿 반환</summary>
-    public PetSO GetPetSO(string petId) => _repo.petTemplates.TryGetValue(petId, out var so) ? so : null;
-
-    /// <summary>장착된 펫 ID 순서대로 PetSO 리스트 반환</summary>
     public IReadOnlyList<PetSO> GetEquippedPetSOs() =>
         _repo.playerData.equippedPetIds
-             .Where(id => _repo.petTemplates.ContainsKey(id))
-             .Select(id => _repo.petTemplates[id])
-             .ToList();
+              .Where(id => _repo.petTemplates.ContainsKey(id))
+              .Select(id => _repo.petTemplates[id])
+              .ToList();
 
-    /// <summary>장착된 펫의 액티브 스킬만 모아 반환</summary>
     public IReadOnlyList<ActiveSkillSO> GetEquippedActiveSkills() =>
         GetEquippedPetSOs()
             .Where(so => so.activeSkill != null)
             .Select(so => so.activeSkill)
             .ToList();
+
+    /*──────────────────────────── ③ 쓰기(장착/해제) 계열 메서드 ────────────*/
+    /// <summary>
+    /// 특정 슬롯에 펫을 장착·교체합니다. (최대 4개 유지)
+    /// </summary>
+    public void EquipPet(string petId, int slotIndex)
+    {
+        var list = _repo.playerData.equippedPetIds;
+
+        // 리스트 크기 보정
+        while (list.Count <= slotIndex) list.Add(null);
+
+        list[slotIndex] = petId;
+
+        // 4개 초과 시 뒤에서 제거
+        if (list.Count > 4) list.RemoveAt(list.Count - 1);
+
+        SaveAndNotify();
+    }
+
+    /// <summary>
+    /// 지정 슬롯을 비웁니다.
+    /// </summary>
+    public void UnequipPet(int slotIndex)
+    {
+        var list = _repo.playerData.equippedPetIds;
+        if (slotIndex < list.Count)
+        {
+            list.RemoveAt(slotIndex);
+            SaveAndNotify();
+        }
+    }
+
+    /// <summary>
+    /// 펫 레벨업(또는 진화 등) 후에도 스킬 구성이 바뀔 수 있으므로 호출
+    /// </summary>
+    public void LevelUpPet(string petId)
+    {
+        var pet = _repo.playerData.playerPets.First(p => p.petId == petId);
+        //pet.level++;
+        SaveAndNotify();
+    }
+
+    /*──────────────────────────── ④ 내부 헬퍼 ────────────────────────────*/
+    private void SaveAndNotify()
+    {
+        _repo.SavePlayerData();          // 영구 저장
+        OnActiveSkillsChanged?.Invoke(); // 스킬 변경 알림
+    }
 }

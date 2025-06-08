@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Camera))]
 public class GuildCamera : MonoBehaviour
@@ -23,6 +24,12 @@ public class GuildCamera : MonoBehaviour
     [Tooltip("길드 내부로 들어올 때 카메라가 항상 이 좌표에서 시작")]
     public Vector2 initialPosition = Vector2.zero;
 
+    [Header("Zoom Settings")]
+    [Tooltip("길드 내부로 들어올 때 적용할 고정 줌(Orthographic Size)")]
+    public float fixedOrthoSize = 8.75f;
+
+    private float _prevOrthoSize;   // 외부맵에서 쓰던 줌 값 백업
+
     private bool isDragging = false;
     private Vector2 lastMousePosition;
     private float cameraVelocity = 0f; // 관성 속도 (X축)
@@ -39,11 +46,27 @@ public class GuildCamera : MonoBehaviour
 
     void OnEnable()
     {
-        // 활성화될 때마다 카메라 위치 초기화
+        if (cam == null) cam = Camera.main;
+
+        // 외부에서 쓰던 줌 값을 저장 후
+        _prevOrthoSize = cam.orthographicSize;
+        // 내부 고정 줌으로 덮어씌움
+        cam.orthographicSize = fixedOrthoSize;
+
+        // 위치 초기화(기존 코드)
         Vector3 pos = cam.transform.position;
         cam.transform.position = new Vector3(initialPosition.x, initialPosition.y, pos.z);
         cameraVelocity = 0f;
+
+        // 줌이 변했으므로 바로 Clamp
         ClampCameraX();
+    }
+
+    void OnDisable()
+    {
+        // 외부맵으로 돌아갈 때 원래 줌 복원
+        if (cam != null)
+            cam.orthographicSize = _prevOrthoSize;
     }
 
     void Update()
@@ -58,8 +81,11 @@ public class GuildCamera : MonoBehaviour
     /// </summary>
     private void HandleDrag()
     {
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+
 #if UNITY_EDITOR
-        if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0))
         {
             isDragging = true;
             cameraVelocity = 0f;
@@ -99,6 +125,9 @@ public class GuildCamera : MonoBehaviour
         if (Input.touchCount > 0)
         {
             Touch t = Input.GetTouch(0);
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(t.fingerId))
+                return;
+
             if (t.phase == TouchPhase.Began)
             {
                 isDragging = true;
@@ -142,6 +171,9 @@ public class GuildCamera : MonoBehaviour
     /// </summary>
     private void ApplyInertia()
     {
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+
         if (isDragging) return;
 
         if (Mathf.Abs(cameraVelocity) > inertiaThreshold)

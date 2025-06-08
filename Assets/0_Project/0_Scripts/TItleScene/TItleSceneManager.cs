@@ -14,9 +14,9 @@ public class TitleSceneManager : MonoBehaviour
     void Start()
     {
         // 임시로 넣은거임. 로딩 없애려고.
-        //StartCoroutine(LoadResources());
-        isReadyToStart = true;
-        touchBlocker.SetActive(false); // 클릭 허용
+        StartCoroutine(LoadResources());
+        //isReadyToStart = true;
+        //touchBlocker.SetActive(false); // 클릭 허용
     }
 
     IEnumerator LoadResources()
@@ -41,9 +41,21 @@ public class TitleSceneManager : MonoBehaviour
 
     void Update()
     {
-        if (isReadyToStart && Input.GetMouseButtonDown(0))
+        if (!isReadyToStart) return;
+
+#if UNITY_EDITOR
+        // 에디터에서는 마우스로 테스트
+        if (Input.GetMouseButtonDown(0))
         {
             GetComponent<TitleUI>().OnStartGame();
         }
+#else
+    // 모바일에서는 터치 입력으로
+    if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
+    {
+        GetComponent<TitleUI>().OnStartGame();
     }
+#endif
+    }
+
 }
