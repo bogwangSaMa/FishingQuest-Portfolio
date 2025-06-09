@@ -13,6 +13,7 @@ public class TitleSceneManager : MonoBehaviour
 
     void Start()
     {
+        Application.targetFrameRate = 60;
         // 임시로 넣은거임. 로딩 없애려고.
         StartCoroutine(LoadResources());
         //isReadyToStart = true;

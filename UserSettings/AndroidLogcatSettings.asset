@@ -3,7 +3,7 @@
     "m_SelectedProcess": {
         "deviceId": "R3CR20G0Y5P",
         "name": "com.DefaultCompany.com.unity.template.mobile2D",
-        "processId": 9660,
+        "processId": 7036,
         "exited": false
     },
     "m_SelectedPriority": 0,
@@ -60,6 +60,48 @@
             "deviceId": "R3CR20G0Y5P",
             "name": "com.DefaultCompany.com.unity.template.mobile2D",
             "processId": 9660,
+            "exited": false
+        },
+        {
+            "deviceId": "R3CR20G0Y5P",
+            "name": "com.DefaultCompany.com.unity.template.mobile2D",
+            "processId": 1593,
+            "exited": false
+        },
+        {
+            "deviceId": "R3CR20G0Y5P",
+            "name": "com.DefaultCompany.com.unity.template.mobile2D",
+            "processId": 14314,
+            "exited": false
+        },
+        {
+            "deviceId": "R3CR20G0Y5P",
+            "name": "com.DefaultCompany.com.unity.template.mobile2D",
+            "processId": 7036,
+            "exited": false
+        },
+        {
+            "deviceId": "R54W104RMZE",
+            "name": "com.DefaultCompany.com.unity.template.mobile2D",
+            "processId": 22401,
+            "exited": false
+        },
+        {
+            "deviceId": "R54W104RMZE",
+            "name": "com.DefaultCompany.com.unity.template.mobile2D",
+            "processId": 23653,
+            "exited": false
+        },
+        {
+            "deviceId": "R54W104RMZE",
+            "name": "com.DefaultCompany.com.unity.template.mobile2D",
+            "processId": 24575,
+            "exited": false
+        },
+        {
+            "deviceId": "R54W104RMZE",
+            "name": "com.DefaultCompany.com.unity.template.mobile2D",
+            "processId": 28329,
             "exited": false
         }
     ],

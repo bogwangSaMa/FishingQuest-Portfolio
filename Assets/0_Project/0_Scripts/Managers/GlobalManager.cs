@@ -22,6 +22,14 @@ public class GlobalManager : MonoBehaviour
         DontDestroyOnLoad(globalUIInstance);
         globalUIInstance.SetActive(false); // 처음엔 비활성화 (타이틀씬이니까)
 
+
+        var cam = GetComponent<Camera>();
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = Color.black;
+        cam.cullingMask = 0;          // 아무것도 렌더하지 않음
+        cam.depth = -100;       // LetterboxCamera 보다 먼저 실행
+        cam.rect = new Rect(0, 0, 1, 1);  // 전체 화면
+
     }
 
     public void ToggleGlobalUI(bool isOn)
