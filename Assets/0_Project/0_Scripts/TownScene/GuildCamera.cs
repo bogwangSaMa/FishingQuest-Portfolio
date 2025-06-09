@@ -28,162 +28,149 @@ public class GuildCamera : MonoBehaviour
     [Tooltip("길드 내부로 들어올 때 적용할 고정 줌(Orthographic Size)")]
     public float fixedOrthoSize = 8.75f;
 
-    private float _prevOrthoSize;   // 외부맵에서 쓰던 줌 값 백업
+    // 외부맵에서 쓰던 줌 값 백업
+    private float _prevOrthoSize;
 
+    // 통합 입력 처리용 내부 상태
     private bool isDragging = false;
-    private Vector2 lastMousePosition;
-    private float cameraVelocity = 0f; // 관성 속도 (X축)
+    private int activePointerId = -1;       // 터치 id, 마우스는 -1
+    private Vector2 lastPointerPos;
+    private float cameraVelocity = 0f;
 
     void Awake()
     {
         if (cam == null) cam = Camera.main;
-
-        if (_IsNotOrthographic())
-        {
-            cam.orthographic = true;
-        }
+        if (!cam.orthographic) cam.orthographic = true;
     }
 
     void OnEnable()
     {
         if (cam == null) cam = Camera.main;
 
-        // 외부에서 쓰던 줌 값을 저장 후
+        // 외부 줌 값 저장 후 내부 고정 줌 적용
         _prevOrthoSize = cam.orthographicSize;
-        // 내부 고정 줌으로 덮어씌움
         cam.orthographicSize = fixedOrthoSize;
 
-        // 위치 초기화(기존 코드)
+        // 시작 위치 초기화
         Vector3 pos = cam.transform.position;
         cam.transform.position = new Vector3(initialPosition.x, initialPosition.y, pos.z);
         cameraVelocity = 0f;
 
-        // 줌이 변했으므로 바로 Clamp
         ClampCameraX();
     }
 
     void OnDisable()
     {
-        // 외부맵으로 돌아갈 때 원래 줌 복원
+        // 원래 줌 복원
         if (cam != null)
             cam.orthographicSize = _prevOrthoSize;
     }
 
     void Update()
     {
-        HandleDrag();
+        HandleDragUnified();
         ApplyInertia();
     }
 
-    /// <summary>
-    /// 마우스/터치 드래그로 카메라를 좌우로 이동시키며,
-    /// 드래그 속도로 관성 속도를 업데이트
-    /// </summary>
-    private void HandleDrag()
+    // 마우스 + 터치 통합 드래그
+    private void HandleDragUnified()
     {
+        // UI 요소 위에서의 입력은 무시
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 
-#if UNITY_EDITOR
-            if (Input.GetMouseButtonDown(0))
+        // 입력 시작
+        if (Input.GetMouseButtonDown(0))
         {
-            isDragging = true;
-            cameraVelocity = 0f;
-            lastMousePosition = Input.mousePosition;
+            BeginDrag(Input.mousePosition, -1);
         }
-        else if (Input.GetMouseButtonUp(0))
+        else if (Input.touchCount > 0 && activePointerId < 0)
         {
-            isDragging = false;
-        }
-
-        if (Input.GetMouseButton(0) && isDragging)
-        {
-            Vector2 currentMousePos = Input.mousePosition;
-
-            Vector3 worldOld = cam.ScreenToWorldPoint(new Vector3(
-                lastMousePosition.x,
-                lastMousePosition.y,
-                cam.nearClipPlane));
-            Vector3 worldNew = cam.ScreenToWorldPoint(new Vector3(
-                currentMousePos.x,
-                currentMousePos.y,
-                cam.nearClipPlane));
-            Vector3 worldDelta = worldOld - worldNew;
-
-            // X축으로만 이동
-            cam.transform.position += new Vector3(worldDelta.x, 0f, 0f);
-
-            // 관성 속도 계산 (월드 단위 속도)
-            float deltaTime = Time.deltaTime > 0f ? Time.deltaTime : 0.02f;
-            cameraVelocity = worldDelta.x / deltaTime;
-
-            ClampCameraX();
-
-            lastMousePosition = currentMousePos;
-        }
-#else
-        if (Input.touchCount > 0)
-        {
-            Touch t = Input.GetTouch(0);
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(t.fingerId))
+            Touch t0 = Input.GetTouch(0);
+            // UI 위 터치는 무시
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(t0.fingerId))
                 return;
 
-            if (t.phase == TouchPhase.Began)
+            if (t0.phase == TouchPhase.Began)
+                BeginDrag(t0.position, t0.fingerId);
+        }
+
+        // 드래그 진행 또는 종료
+        if (isDragging)
+        {
+            bool dragEnded = false;
+            Vector2 currentPos = Vector2.zero;
+
+            if (activePointerId == -1)
             {
-                isDragging = true;
-                cameraVelocity = 0f;
-                lastMousePosition = t.position;
+                // 마우스 드래그
+                if (Input.GetMouseButton(0))
+                    currentPos = Input.mousePosition;
+                else
+                    dragEnded = true;
             }
-            else if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+            else
             {
+                // 터치 드래그
+                if (Input.touchCount == 0)
+                    dragEnded = true;
+                else
+                {
+                    Touch t = Input.GetTouch(0);
+                    if (t.fingerId != activePointerId) return;
+
+                    if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+                        dragEnded = true;
+                    else
+                        currentPos = t.position;
+                }
+            }
+
+            if (!dragEnded)
+                MoveCamera(currentPos);
+            else
+            {
+                // 드래그 종료 시 상태 초기화
                 isDragging = false;
-            }
-            else if ((t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary) && isDragging)
-            {
-                Vector2 currentTouchPos = t.position;
-
-                Vector3 worldOld = cam.ScreenToWorldPoint(new Vector3(
-                    lastMousePosition.x,
-                    lastMousePosition.y,
-                    cam.nearClipPlane));
-                Vector3 worldNew = cam.ScreenToWorldPoint(new Vector3(
-                    currentTouchPos.x,
-                    currentTouchPos.y,
-                    cam.nearClipPlane));
-                Vector3 worldDelta = worldOld - worldNew;
-
-                cam.transform.position += new Vector3(worldDelta.x, 0f, 0f);
-
-                float deltaTime = Time.deltaTime > 0f ? Time.deltaTime : 0.02f;
-                cameraVelocity = worldDelta.x / deltaTime;
-
-                ClampCameraX();
-
-                lastMousePosition = currentTouchPos;
+                activePointerId = -1;
             }
         }
-#endif
     }
 
-    /// <summary>
-    /// 드래그가 종료된 뒤 관성을 적용하여 카메라가 부드럽게 멈추도록 합니다.
-    /// ParallaxCamera와 동일한 로직
-    /// </summary>
+    private void BeginDrag(Vector2 screenPos, int pointerId)
+    {
+        isDragging = true;
+        activePointerId = pointerId;
+        cameraVelocity = 0f;
+        lastPointerPos = screenPos;
+    }
+
+    private void MoveCamera(Vector2 screenNow)
+    {
+        // 스크린 좌표 → 월드 좌표 변환
+        Vector3 worldOld = cam.ScreenToWorldPoint(new Vector3(lastPointerPos.x, lastPointerPos.y, cam.nearClipPlane));
+        Vector3 worldNew = cam.ScreenToWorldPoint(new Vector3(screenNow.x, screenNow.y, cam.nearClipPlane));
+        Vector3 delta = worldOld - worldNew;
+
+        // X축 이동
+        cam.transform.position += new Vector3(delta.x, 0f, 0f);
+        float dt = Time.deltaTime > 0f ? Time.deltaTime : 0.02f;
+        cameraVelocity = delta.x / dt;
+
+        ClampCameraX();
+        lastPointerPos = screenNow;
+    }
+
+    // 드래그 해제 후 관성 적용
     private void ApplyInertia()
     {
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            return;
-
         if (isDragging) return;
 
         if (Mathf.Abs(cameraVelocity) > inertiaThreshold)
         {
             float deltaX = cameraVelocity * Time.deltaTime;
             cam.transform.position += new Vector3(deltaX, 0f, 0f);
-
             ClampCameraX();
-
-            // 관성 감쇠 (Lerp 사용)
             cameraVelocity = Mathf.Lerp(cameraVelocity, 0f, inertiaDamping * Time.deltaTime);
         }
         else
@@ -192,24 +179,15 @@ public class GuildCamera : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 카메라 X 위치를 minX~maxX 범위로 고정합니다.
-    /// </summary>
+    // 카메라 X 좌표 Clamp
     private void ClampCameraX()
     {
-        float halfHeight = cam.orthographicSize;
-        float halfWidth = halfHeight * cam.aspect;
-
-        float clampMin = minX + halfWidth;
-        float clampMax = maxX - halfWidth;
-
-        float clampedX = Mathf.Clamp(cam.transform.position.x, clampMin, clampMax);
-        Vector3 p = cam.transform.position;
-        cam.transform.position = new Vector3(clampedX, p.y, p.z);
-    }
-
-    private bool _IsNotOrthographic()
-    {
-        return !cam.orthographic;
+        float halfH = cam.orthographicSize;
+        float halfW = halfH * cam.aspect;
+        float minClamp = minX + halfW;
+        float maxClamp = maxX - halfW;
+        Vector3 pos = cam.transform.position;
+        pos.x = Mathf.Clamp(pos.x, minClamp, maxClamp);
+        cam.transform.position = pos;
     }
 }

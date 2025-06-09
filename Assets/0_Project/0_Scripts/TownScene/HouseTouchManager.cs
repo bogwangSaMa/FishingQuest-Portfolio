@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(TilemapCollider2D))]
 public class HouseTouchManager : MonoBehaviour
@@ -24,205 +25,159 @@ public class HouseTouchManager : MonoBehaviour
     [Tooltip("ÇÏÀÌ¶óÀÌÆ®ÇÒ ¶§ °¢ Tilemap¿¡ Àû¿ëÇÒ Tint »ö»ó")]
     public Color highlightColor = new Color(0.8f, 0.8f, 0.8f, 1f);
 
-/*    [Header("ÀüÈ¯ÇÒ ´ë»ó Grid")]
-    public GameObject gridMain;       // ¿ÜºÎ ¸ÊÀÌ µé¾î ÀÖ´Â °ÔÀÓ¿ÀºêÁ§Æ® (Grid_Main)
-    public GameObject gridInterior;   // Áý ³»ºÎ°¡ µé¾î ÀÖ´Â °ÔÀÓ¿ÀºêÁ§Æ® (Grid_HouseInterior)*/
-
     // ÇÏÀÌ¶óÀÌÆ®µÈ Tilemap°ú ¿ø·¡ Tint »ö»óÀ» ÀúÀåÇÒ ±¸Á¶
-    private struct MapInfo
-    {
-        public Tilemap map;
-        public Color originalColor;
-    }
-    private System.Collections.Generic.List<MapInfo> highlightedMaps
-        = new System.Collections.Generic.List<MapInfo>();
+    private struct MapInfo { public Tilemap map; public Color originalColor; }
+    private readonly System.Collections.Generic.List<MapInfo> highlightedMaps =
+        new System.Collections.Generic.List<MapInfo>();
 
-    // »óÅÂ º¯¼ö
-    private bool touchHeld = false;  // ÅÍÄ¡(Å¬¸¯)°¡ ½ÃÀÛµÇ¾ú´ÂÁö
-    private bool isDragging = false;  // µå·¡±×·Î ºÐ±âµÆ´ÂÁö
-    private float touchStartTime;          // ÅÍÄ¡(Å¬¸¯) ½ÃÀÛ ½Ã°¢
-    private Vector2 touchStartPos;           // ÅÍÄ¡(Å¬¸¯) ½ÃÀÛ È­¸é ÁÂÇ¥
-    private int activeTouchId = -1;     // ÅÍÄ¡ ID (¸ÖÆ¼ÅÍÄ¡ ½Ã Ã¹ ¹øÂ°¸¸ Ã³¸®)
+    // ÅëÇÕ ÀÔ·Â Ã³¸®¿ë »óÅÂ º¯¼ö
+    private bool touchHeld = false;
+    private bool isDragging = false;
+    private float touchStartTime;
+    private Vector2 touchStartPos;
+    private int activePointerId = -1; // -1 = ¸¶¿ì½º
     private Camera mainCamera;
 
-    void Awake()
-    {
-        mainCamera = Camera.main;
-    }
+    void Awake() => mainCamera = Camera.main;
 
-    void Update()
-    {
-#if UNITY_EDITOR
-        HandleMouseInput();
-#else
-        HandleTouchInput();
-#endif
-    }
+    void Update() => HandlePointerUnified();
 
-    #region ¢º ¸¶¿ì½º ÀÔ·Â (¿¡µðÅÍ/PC Å×½ºÆ®)
-    private void HandleMouseInput()
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+    // ¨ç ¸¶¿ì½º + ÅÍÄ¡ ÅëÇÕ ÀÔ·Â
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+    private void HandlePointerUnified()
     {
+        // ÀÔ·Â ½ÃÀÛ
         if (Input.GetMouseButtonDown(0))
         {
-            StartTouch(Input.mousePosition, 0);
+            BeginPointer(Input.mousePosition, -1);
         }
-        if (Input.GetMouseButton(0) && touchHeld && !isDragging)
+        else if (Input.touchCount > 0 && activePointerId < 0)
         {
-            if (Vector2.Distance(Input.mousePosition, touchStartPos) > dragThreshold)
-            {
-                isDragging = true;
-            }
+            Touch t0 = Input.GetTouch(0);
+            if (t0.phase == TouchPhase.Began)
+                BeginPointer(t0.position, t0.fingerId);
         }
-        if (Input.GetMouseButtonUp(0) && touchHeld)
-        {
-            EndTouch(Input.mousePosition);
-        }
-    }
-    #endregion
 
-    #region ¢º ÅÍÄ¡ ÀÔ·Â (¸ð¹ÙÀÏ)
-    private void HandleTouchInput()
-    {
-        if (Input.touchCount == 0) return;
-        Touch t = Input.GetTouch(0);
-        if (t.phase == TouchPhase.Began)
+        if (!touchHeld) return;
+
+        // ÁøÇà / Á¾·á ÆÇ´Ü
+        Vector2 currentPos = Vector2.zero;
+        bool pointerEnded = false;
+
+        if (activePointerId == -1) // ¸¶¿ì½º
         {
-            StartTouch(t.position, t.fingerId);
-        }
-        else if (t.fingerId == activeTouchId && touchHeld && !isDragging)
-        {
-            if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary)
+            if (Input.GetMouseButton(0))
             {
-                if (Vector2.Distance(t.position, touchStartPos) > dragThreshold)
-                {
+                currentPos = Input.mousePosition;
+                if (!isDragging && Vector2.Distance(currentPos, touchStartPos) > dragThreshold)
                     isDragging = true;
-                }
             }
-            else if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+            else pointerEnded = true;
+        }
+        else // ÅÍÄ¡
+        {
+            if (Input.touchCount == 0) pointerEnded = true;
+            else
             {
-                EndTouch(t.position);
+                Touch t = Input.GetTouch(0);
+                if (t.fingerId != activePointerId) return;
+
+                currentPos = t.position;
+                if (!isDragging &&
+                    (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary) &&
+                    Vector2.Distance(currentPos, touchStartPos) > dragThreshold)
+                    isDragging = true;
+
+                if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+                    pointerEnded = true;
             }
         }
-    }
-    #endregion
 
-    #region ¢º ÅÍÄ¡/Å¬¸¯ ½ÃÀÛ(StartTouch)
-    private void StartTouch(Vector2 screenPos, int touchId)
+        if (pointerEnded)
+        {
+            EndPointer(currentPos);
+        }
+    }
+
+    private void BeginPointer(Vector2 screenPos, int pointerId)
     {
         touchHeld = true;
-        activeTouchId = touchId;
+        activePointerId = pointerId;
         isDragging = false;
         touchStartPos = screenPos;
         touchStartTime = Time.time;
 
-        Debug.Log($"[HouseTouchManager] StartTouch: screenPos={screenPos}, touchId={touchId}");
+        // ¿øº» StartTouch ·ÎÁ÷
+        StartTouch(screenPos, pointerId);
+    }
 
-        // 1) È­¸é ÁÂÇ¥ ¡æ ¿ùµå ÁÂÇ¥
+    private void EndPointer(Vector2 screenPos)
+    {
+        // ¿øº» EndTouch ·ÎÁ÷
+        EndTouch(screenPos);
+
+        // »óÅÂ ÃÊ±âÈ­
+        touchHeld = false;
+        isDragging = false;
+        activePointerId = -1;
+    }
+
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+    // ¿øº» StartTouch (ÅÍÄ¡/Å¬¸¯ ½ÃÀÛ) ·ÎÁ÷ ±×´ë·Î
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+    private void StartTouch(Vector2 screenPos, int touchId)
+    {
+        // È­¸é ÁÂÇ¥ ¡æ ¿ùµå ÁÂÇ¥
         Vector3 worldPoint = mainCamera.ScreenToWorldPoint(screenPos);
         worldPoint.z = 0f;
-        Debug.Log($"[HouseTouchManager]  WorldPoint = {worldPoint}");
 
-        // 2) Raycast·Î HouseLayer¿¡ ¼ÓÇÑ TilemapCollider2D °¨Áö
+        // Raycast·Î TilemapCollider2D °¨Áö
         RaycastHit2D hit = Physics2D.Raycast(worldPoint, Vector2.zero, Mathf.Infinity, houseLayerMask);
-        if (hit.collider == null)
-        {
-            Debug.Log("[HouseTouchManager]  Raycast hit NOTHING on HouseLayer.");
-            return;
-        }
+        if (hit.collider == null) return;
 
-        Debug.Log($"[HouseTouchManager]  Raycast hit collider: {hit.collider.name}");
+        var hitCollider = hit.collider.GetComponent<TilemapCollider2D>();
+        if (hitCollider == null || !hitCollider.transform.IsChildOf(this.transform)) return;
 
-        // 3) È÷Æ®µÈ Collider°¡ TilemapCollider2DÀÎÁö °Ë»ç
-        TilemapCollider2D hitCollider = hit.collider.GetComponent<TilemapCollider2D>();
-        if (hitCollider == null)
-        {
-            Debug.Log("[HouseTouchManager]  Hit collider is NOT a TilemapCollider2D.");
-            return;
-        }
-        Debug.Log($"[HouseTouchManager]  Hit Collider is TilemapCollider2D on {hitCollider.gameObject.name}");
-
-        // 4) ÀÌ TilemapCollider2D°¡ ¡°House¡± ¿ÀºêÁ§Æ®(=this.transform)ÀÇ ÀÚ½Ä °èÃþÀÎÁö °Ë»ç
-        if (!hitCollider.transform.IsChildOf(this.transform))
-        {
-            Debug.Log("[HouseTouchManager]  Hit is NOT a child of this House.");
-            return;
-        }
-        Debug.Log("[HouseTouchManager]  Hit is indeed under this House.");
-
-        // 5) Screen¡æWorld¡æCell ·Î ÅÍÄ¡µÈ ¼¿ ÁÂÇ¥ °è»ê
+        // ÅÍÄ¡µÈ ¼¿ ÁÂÇ¥
         Tilemap tilemap = hitCollider.GetComponent<Tilemap>();
-        Vector3Int tappedCell = tilemap.WorldToCell(worldPoint);
-        Debug.Log($"[HouseTouchManager]  tappedCell = {tappedCell}");
+        Vector3Int cell = tilemap.WorldToCell(worldPoint);
+        if (!tilemap.HasTile(cell)) return;
 
-        // 6) ½ÇÁ¦·Î ÇØ´ç ¼¿¿¡ Å¸ÀÏÀÌ ÀÖ´ÂÁö °Ë»ç
-        bool hasTile = tilemap.HasTile(tappedCell);
-        Debug.Log($"[HouseTouchManager]  tilemap.HasTile({tappedCell}) = {hasTile}");
-        if (!hasTile) return;
-
-        // 7) ¡°House¡± ¾Æ·¡ ¸ðµç Tilemap¿¡ ´ëÇØ
-        //    ¡°Å¸ÀÏÀÌ ÇÏ³ª¶óµµ ±ò·Á ÀÖ´Â ¸Ê¡±¸¸ ÇÏÀÌ¶óÀÌÆ®(ÀüÃ¼ Tint) Ã³¸®
-        Tilemap[] houseMaps = this.transform.GetComponentsInChildren<Tilemap>();
-        Debug.Log($"[HouseTouchManager]  Found {houseMaps.Length} child Tilemaps under House.");
-
+        // ÇÏÀÌ¶óÀÌÆ®
         highlightedMaps.Clear();
-        int mapCount = 0;
-
-        foreach (var map in houseMaps)
+        foreach (var map in this.transform.GetComponentsInChildren<Tilemap>())
         {
-            // ¢º ¡°½ÇÁ¦·Î Å¸ÀÏÀÌ ÇÏ³ª ÀÌ»ó ÀÖ´ÂÁö¡± Ã¼Å©
-            var bounds = map.cellBounds;
-            bool anyTile = false;
-            foreach (var cellPos in bounds.allPositionsWithin)
+            foreach (var pos in map.cellBounds.allPositionsWithin)
             {
-                if (map.HasTile(cellPos))
+                if (map.HasTile(pos))
                 {
-                    anyTile = true;
+                    highlightedMaps.Add(new MapInfo { map = map, originalColor = map.color });
+                    map.color = highlightColor;
                     break;
                 }
             }
-            if (!anyTile)
-            {
-                Debug.Log($"[HouseTouchManager]  {map.gameObject.name} has no tiles, skip.");
-                continue;
-            }
-
-            // ¢º ¿ø·¡ Tint »ö ÀúÀå ÈÄ, ÀüÃ¼¸¦ highlightColor·Î Tint
-            MapInfo info = new MapInfo
-            {
-                map = map,
-                originalColor = map.color
-            };
-            map.color = highlightColor;
-
-            highlightedMaps.Add(info);
-            Debug.Log($"[HouseTouchManager]  {map.gameObject.name} tinted to {highlightColor}");
-            mapCount++;
         }
-
-        Debug.Log($"[HouseTouchManager]  Total highlighted Tilemaps = {mapCount}");
     }
-    #endregion
 
-    #region ¢º ÅÍÄ¡/Å¬¸¯ Á¾·á(EndTouch)
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+    // ¿øº» EndTouch (ÅÍÄ¡/Å¬¸¯ Á¾·á) ·ÎÁ÷ ±×´ë·Î
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
     private void EndTouch(Vector2 screenPos)
     {
         float heldTime = Time.time - touchStartTime;
-
         if (!isDragging && highlightedMaps.Count > 0 && heldTime <= maxTapTime)
         {
-            // ÂªÀº ÅÇÀÌ¸é ³»ºÎ ÁøÀÔ
             OnHouseTapped();
         }
 
         // ÇÏÀÌ¶óÀÌÆ® º¹¿ø
         CancelHighlight();
-        touchHeld = false;
-        isDragging = false;
-        activeTouchId = -1;
     }
-    #endregion
 
-    #region ¢º ÇÏÀÌ¶óÀÌÆ® º¹¿ø(CancelHighlight)
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+    // ¿øº» ÇÏÀÌ¶óÀÌÆ® º¹¿ø
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
     private void CancelHighlight()
     {
         foreach (var info in highlightedMaps)
@@ -231,21 +186,13 @@ public class HouseTouchManager : MonoBehaviour
         }
         highlightedMaps.Clear();
     }
-    #endregion
 
-    #region ¢º Áý ÅÇ ½Ã ·ÎÁ÷(OnHouseTapped)
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+    // ¿øº» Áý ÅÇ ½Ã ·ÎÁ÷
+    //¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
     private void OnHouseTapped()
     {
-        Debug.Log($"House '{houseID}' tapped! Entering interior...");
-
         if (uiManager != null)
-        {
             uiManager.EnterHouse(houseID);
-        }
-        else
-        {
-            Debug.LogWarning("[HouseTouchManager] uiManager°¡ ÇÒ´çµÇÁö ¾Ê¾Ò½À´Ï´Ù!");
-        }
     }
-    #endregion
 }

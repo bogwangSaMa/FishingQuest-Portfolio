@@ -50,14 +50,14 @@ public class ParallaxCamera : MonoBehaviour
     public ParallaxLayer[] layers;
 
     // 내부 상태 변수
+    private bool isDragging = false;            // 드래그 중인지
+    private int activePointerId = -1;           // 터치 id (마우스는 -1)
+    private Vector2 lastPointerPos = Vector2.zero; // 마지막 포인터 위치
+    private float cameraVelocity = 0f;          // 관성 속도 (X축)
+
     private Vector3 prevCamPos;      // 이전 프레임 카메라 위치 (파랄랙스용)
     private float defaultOrthoSize;  // 초기 Orthographic Size (줌 기준)
-    private float prevZoomRatio;     // 이전 프레임의 (defaultOrthoSize / oldOrthoSize)
-
-    private bool isDragging = false; // 드래그 중인지
-    private Vector2 lastMousePosition; // 드래그 중 마지막 입력 위치
-
-    private float cameraVelocity = 0f; // 관성(inertia) 속도 (X축)
+    private float prevZoomRatio;     // 이전 프레임의 줌 배율
 
     void Awake()
     {
@@ -70,36 +70,18 @@ public class ParallaxCamera : MonoBehaviour
 
     void Update()
     {
-        // 1) 드래그 처리 (마우스/터치 공통)
-        HandleDrag();
-
-        // 2) 줌 처리 (마우스 휠 혹은 터치 확대/축소)
-        HandleZoom();
-
-        // 3) 드래그가 끝난 뒤 남은 관성 이동
-        if (!isDragging && Mathf.Abs(cameraVelocity) > inertiaThreshold)
-        {
-            float deltaX = cameraVelocity * Time.deltaTime;
-            cam.transform.position += new Vector3(deltaX, 0f, 0f);
-
-            // 관성 감쇠
-            cameraVelocity = Mathf.Lerp(cameraVelocity, 0f, inertiaDamping * Time.deltaTime);
-
-            ClampCameraX();
-        }
-        else if (!isDragging)
-        {
-            cameraVelocity = 0f;
-        }
+        HandleDragUnified();   // 드래그 처리 (마우스+터치 통합)
+        HandleZoom();          // 줌 처리
+        ApplyInertia();        // 관성 적용
     }
 
     void LateUpdate()
     {
-        // (A) 카메라 X 이동량 계산 (드래그 + 관성 반영)
+        // 카메라 X 이동량 계산
         Vector3 currentCamPos = cam.transform.position;
         float deltaX = currentCamPos.x - prevCamPos.x;
 
-        // (B) 패럴랙스 적용 (각 레이어별로 moveFactor 곱해서 이동)
+        // 패럴랙스 X 이동 적용
         foreach (var layer in layers)
         {
             if (layer.layerTransform == null) continue;
@@ -108,89 +90,110 @@ public class ParallaxCamera : MonoBehaviour
             layer.layerTransform.localPosition = lp;
         }
 
-        // (C) 줌 배율 계산 (defaultOrthoSize / 현재 orthoSize)
+        // 줌 배율 계산
         float currZoomRatio = defaultOrthoSize / cam.orthographicSize;
 
-        // (D) 패럴랙스 줌 (groundY pivot 기준으로 스케일·위치 보정)
+        // 패럴랙스 줌 적용 (groundY pivot 기준)
         ApplyParallaxZoomWithGroundPivot(prevZoomRatio, currZoomRatio);
 
-        // (E) 상태 저장
+        // 상태 저장
         prevCamPos = currentCamPos;
         prevZoomRatio = currZoomRatio;
     }
 
-    #region ▶ 드래그 처리 (마우스/터치 공통)
-    private void HandleDrag()
+    // 마우스 + 터치 통합 드래그
+    private void HandleDragUnified()
     {
-        // 마우스 왼쪽 버튼 혹은 터치 하나만 처리
-#if UNITY_EDITOR
+        // 드래그 시작
         if (Input.GetMouseButtonDown(0))
         {
-            isDragging = true;
-            lastMousePosition = Input.mousePosition;
+            BeginDrag(Input.mousePosition, -1);
         }
-        else if (Input.GetMouseButton(0) && isDragging)
-        {
-            DragCamera(Input.mousePosition);
-        }
-        else if (Input.GetMouseButtonUp(0))
-        {
-            isDragging = false;
-        }
-#else
-        if (Input.touchCount > 0)
+        else if (Input.touchCount > 0 && activePointerId < 0)
         {
             Touch t = Input.GetTouch(0);
             if (t.phase == TouchPhase.Began)
+                BeginDrag(t.position, t.fingerId);
+        }
+
+        // 드래그 중
+        if (isDragging)
+        {
+            bool dragEnded = false;
+            Vector2 currentPos = Vector2.zero;
+
+            if (activePointerId == -1) // 마우스
             {
-                isDragging = true;
-                lastMousePosition = t.position;
+                if (Input.GetMouseButton(0))
+                    currentPos = Input.mousePosition;
+                else
+                    dragEnded = true;
             }
-            else if ((t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary) && isDragging)
+            else // 터치
             {
-                DragCamera(t.position);
+                if (Input.touchCount == 0)
+                    dragEnded = true;
+                else
+                {
+                    Touch t = Input.GetTouch(0);
+                    if (t.fingerId != activePointerId) return;
+                    if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+                        dragEnded = true;
+                    else
+                        currentPos = t.position;
+                }
             }
-            else if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+
+            if (!dragEnded)
+                MoveCameraByPointer(currentPos);
+            else
             {
+                // 드래그 종료 시 상태 초기화
                 isDragging = false;
+                activePointerId = -1;
             }
         }
-#endif
     }
 
-    private void DragCamera(Vector2 currentScreenPos)
+    private void BeginDrag(Vector2 screenPos, int pointerId)
     {
-        // 스크린 좌표 → 월드 좌표 변환
-        Vector3 worldBefore = cam.ScreenToWorldPoint(new Vector3(
-            lastMousePosition.x,
-            lastMousePosition.y,
-            cam.nearClipPlane));
-        Vector3 worldAfter = cam.ScreenToWorldPoint(new Vector3(
-            currentScreenPos.x,
-            currentScreenPos.y,
-            cam.nearClipPlane));
+        isDragging = true;
+        activePointerId = pointerId;
+        cameraVelocity = 0f;
+        lastPointerPos = screenPos;
+    }
 
+    private void MoveCameraByPointer(Vector2 screenPosNow)
+    {
+        Vector3 worldBefore = cam.ScreenToWorldPoint(new Vector3(lastPointerPos.x, lastPointerPos.y, cam.nearClipPlane));
+        Vector3 worldAfter = cam.ScreenToWorldPoint(new Vector3(screenPosNow.x, screenPosNow.y, cam.nearClipPlane));
         Vector3 worldDelta = worldBefore - worldAfter;
 
-        // x축 이동만
         cam.transform.position += new Vector3(worldDelta.x, 0f, 0f);
+        cameraVelocity = worldDelta.x / (Time.deltaTime > 0f ? Time.deltaTime : 0.02f);
 
-        // 관성 속도 업데이트
-        cameraVelocity = worldDelta.x / Time.deltaTime;
-
-        // 이동 시 경계 제한
         ClampCameraX();
-
-        // ★ 이전(prev) 카메라 위치를 여기서 갱신하지 않습니다!  
-        //    // prevCamPos = cam.transform.position;  <- 이 코드를 제거하세요.
-
-        // 마지막 드래그 위치 저장
-        lastMousePosition = currentScreenPos;
+        lastPointerPos = screenPosNow;
     }
 
-    #endregion
+    // 관성 적용
+    private void ApplyInertia()
+    {
+        if (isDragging) return;
 
-    #region ▶ 줌 처리 (groundY Pivot + X Clamp)
+        if (Mathf.Abs(cameraVelocity) > inertiaThreshold)
+        {
+            cam.transform.position += new Vector3(cameraVelocity * Time.deltaTime, 0f, 0f);
+            ClampCameraX();
+            cameraVelocity = Mathf.Lerp(cameraVelocity, 0f, inertiaDamping * Time.deltaTime);
+        }
+        else
+        {
+            cameraVelocity = 0f;
+        }
+    }
+
+    // 줌 처리 (groundY pivot 기준 + X clamp)
     private void HandleZoom()
     {
         float scroll = Input.GetAxis("Mouse ScrollWheel");
@@ -200,8 +203,7 @@ public class ParallaxCamera : MonoBehaviour
             Vector3 camPos = cam.transform.position;
 
             float pivotNormY = (groundY - camPos.y) / (2f * oldOrtho);
-            float targetOrtho = oldOrtho - scroll * zoomSpeed;
-            targetOrtho = Mathf.Clamp(targetOrtho, minOrthoSize, maxOrthoSize);
+            float targetOrtho = Mathf.Clamp(oldOrtho - scroll * zoomSpeed, minOrthoSize, maxOrthoSize);
             cam.orthographicSize = targetOrtho;
 
             float newCamY = groundY - pivotNormY * (2f * targetOrtho);
@@ -210,13 +212,11 @@ public class ParallaxCamera : MonoBehaviour
             ClampCameraX();
         }
     }
-    #endregion
 
-    #region ▶ 패럴랙스 줌 (groundY Pivot 기준 스케일·위치 보정)
+    // 패럴랙스 줌 적용
     private void ApplyParallaxZoomWithGroundPivot(float oldZoomRatio, float newZoomRatio)
     {
         Vector3 pivot = new Vector3(cam.transform.position.x, groundY, cam.transform.position.z);
-
         foreach (var layer in layers)
         {
             if (layer.layerTransform == null) continue;
@@ -235,9 +235,8 @@ public class ParallaxCamera : MonoBehaviour
             t.position = newWorldPos;
         }
     }
-    #endregion
 
-    #region ▶ 카메라 X 좌표 Clamp
+    // 카메라 X 좌표 Clamp
     private void ClampCameraX()
     {
         float halfHeight = cam.orthographicSize;
@@ -250,5 +249,4 @@ public class ParallaxCamera : MonoBehaviour
         Vector3 p = cam.transform.position;
         cam.transform.position = new Vector3(clampedX, p.y, p.z);
     }
-    #endregion
 }
