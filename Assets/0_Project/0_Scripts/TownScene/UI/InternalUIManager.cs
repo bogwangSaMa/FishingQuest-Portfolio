@@ -27,7 +27,10 @@ public class InternalUIManager : MonoBehaviour
 
     [Header("응답 JSON (σ 조절)")] public float responseSigma = 3f;
 
-    // JSON 파싱 결과: score → 응답 리스트
+    [Header("혼잣말 버블 프리팹")]
+    [SerializeField] GameObject _mutteringPrefab;
+
+    // JSON 파싱 결과: score → 응답 리스트 (기존 ResponseEntry 그대로)
     private Dictionary<int, List<ResponseEntry>> responsesByScore;
 
     // NPC 대화 컨텍스트
@@ -38,6 +41,12 @@ public class InternalUIManager : MonoBehaviour
     private Coroutine typingCoroutine;
     private string currentFullText;
 
+    // NPCController별 인스턴스 관리
+    Dictionary<NPCController, MutteRingBubbleController> _bubbles
+        = new Dictionary<NPCController, MutteRingBubbleController>();
+
+    float _prevFixedDelta;
+
     void Awake()
     {
         Instance = this;
@@ -46,17 +55,48 @@ public class InternalUIManager : MonoBehaviour
         responsePanel.SetActive(false);
     }
 
-    void Start()
-    {
-        var asset = Resources.Load<TextAsset>("NPC/feeling_group");
-        var tmp = JsonConvert.DeserializeObject<Dictionary<string, List<ResponseEntry>>>(asset.text);
-        responsesByScore = tmp.ToDictionary(kv => int.Parse(kv.Key), kv => kv.Value);
-    }
+    /*    void Start()
+        {
+            // 1) 새로운 feeling JSON 로드 (Resources/NPC/npc_marius_feeling.json)
+            var asset = Resources.Load<TextAsset>("NPC/marius/npc_marius_feeling");
+            if (asset == null)
+            {
+                Debug.LogError("[InternalUIManager] npc_marius_feeling.json을 찾을 수 없습니다.");
+                return;
+            }
+
+            // 2) NPCFeelingData로 파싱
+            var feelingData = JsonConvert.DeserializeObject<NPCFeelingData>(asset.text);
+
+            // 3) Dictionary<int,List<ResponseEntry>>로 매핑
+            responsesByScore = feelingData.ByScore
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value
+                               .Select(fr => new ResponseEntry
+                               {
+                                   id = fr.ResponseId,
+                                   refined = fr.Text,
+                                   score = kvp.Key
+                               })
+                               .ToList()
+                );
+        }*/
 
     /// <summary>NPC 대화 시작</summary>
     public void StartDialogue(NPCController npc)
     {
+        PauseGame();
         activeNPC = npc;
+
+        // 기존처럼 감정 데이터를 로드
+        LoadFeelingData(npc.npcID);
+
+        // 두 텍스트를 즉시 초기화
+        ShowAffinity(npc.AffinityLevel, npc.AffinityTotal);
+        // 필요하다면 레벨·확률도 바로 보여주기
+        ShowLevelInfo(npc.CurrentAffinityLevel, npc.CurrentAffinityProbability);
+
         dialogueOverlay.SetActive(true);
         speechBubble.SetActive(true);
         DebugUIManager.Instance.Show(npc);
@@ -86,14 +126,13 @@ public class InternalUIManager : MonoBehaviour
     /// <summary>플레이어 선택지 3개 생성</summary>
     public void ShowPlayerChoices()
     {
-        // 1) NPC 참조 유지 후, 샘플링 위해 호감도 획득
         var npc = activeNPC;
-        int affinity = npc.npcData.affinity_level;
+        int affinity = npc.CurrentAffinityLevel;
 
-        // 2) 3개 응답 샘플링
-        lastSamples = SampleResponses(affinity, 3);
+        // 3개 샘플링
+        lastSamples = SampleResponses(affinity, responseButtons.Length);
 
-        // 3) 버튼/텍스트 설정
+        // 버튼 세팅
         for (int i = 0; i < responseButtons.Length; i++)
         {
             var entry = i < lastSamples.Count ? lastSamples[i] : null;
@@ -112,25 +151,25 @@ public class InternalUIManager : MonoBehaviour
     /// <summary>플레이어 선택 후 NPC 응답 출력</summary>
     private void OnPlayerSelected(int index)
     {
-        // 1) 퀘스트 수락 저장
+        // (1) 퀘스트 수락
         activeNPC.AcceptQuest();
 
-        // 2) 버튼 패널 감추기
+        // (2) 선택지 숨기기
         responsePanel.SetActive(false);
 
-        // 3) NPC 후속 반응 (예: affinity_response) 출력
+        // (3) NPC 후속 반응
         int score = lastSamples[index].score;
         string reply = activeNPC.GetAffinityResponse(score);
         ShowText(reply);
 
-        // 4) 이후 클릭하면 대화 종료되도록 activeNPC = null
+        // (4) 종료 대기
         activeNPC = null;
     }
 
     /// <summary>말풍선 클릭 처리</summary>
     public void OnDialogueClicked()
     {
-        // 1) 타이핑 중이면 즉시 완성
+        // 1) 타이핑 중 즉시 완성
         if (typingCoroutine != null)
         {
             StopCoroutine(typingCoroutine);
@@ -139,18 +178,18 @@ public class InternalUIManager : MonoBehaviour
             return;
         }
 
-        // 2) 플레이어 선택지 열려 있을 땐 무시
+        // 2) 선택지 열려있으면 무시
         if (responsePanel.activeSelf)
             return;
 
-        // 3) NPC 초기 대화 중이면 다음 문장
+        // 3) 대화 진행
         if (activeNPC != null)
         {
             activeNPC.AdvanceDialogue();
             return;
         }
 
-        // 4) final NPC 응답 이후 → 완전 종료
+        // 4) 완전 종료
         HideOverlay();
     }
 
@@ -162,11 +201,11 @@ public class InternalUIManager : MonoBehaviour
             activeNPC.CancelConversation();
             activeNPC = null;
         }
-
         dialogueOverlay.SetActive(false);
         speechBubble.SetActive(false);
         responsePanel.SetActive(false);
         DebugUIManager.Instance.Hide();
+        ResumeGame();
     }
 
     private IEnumerator TypeTextRoutine(string msg)
@@ -175,14 +214,13 @@ public class InternalUIManager : MonoBehaviour
         foreach (char c in msg)
         {
             dialogueText.text += c;
-            yield return new WaitForSeconds(typingSpeed);
+            yield return new WaitForSecondsRealtime(typingSpeed);
+            //yield return new WaitForSeconds(typingSpeed);
         }
         typingCoroutine = null;
     }
 
-    /// <summary>
-    /// 호감도 기준 가중 샘플링
-    /// </summary>
+    /// <summary>호감도 기준 가중 샘플링</summary>
     private List<ResponseEntry> SampleResponses(int affinity, int count)
     {
         var scores = responsesByScore.Keys.ToList();
@@ -220,5 +258,70 @@ public class InternalUIManager : MonoBehaviour
         }
 
         return chosen;
+    }
+
+    private void LoadFeelingData(string npcID)
+    {
+        // 폴더와 파일명을 npcID에 맞춰 자동으로 구성
+        // Resources/NPC/{npcID}/{npcID}_feeling.json
+        var asset = Resources.Load<TextAsset>($"NPC/{npcID}/npc_{npcID}_feeling");
+        if (asset == null)
+        {
+            Debug.LogError($"[InternalUIManager] Resources/NPC/{npcID}/{npcID}_feeling.json not found");
+            return;
+        }
+
+        var feelingData = JsonConvert.DeserializeObject<NPCFeelingData>(asset.text);
+        responsesByScore = feelingData.ByScore
+            .ToDictionary(
+                kv => kv.Key,
+                kv => kv.Value
+                           .Select(fr => new ResponseEntry
+                           {
+                               id = fr.ResponseId,
+                               refined = fr.Text,
+                               score = kv.Key
+                           })
+                           .ToList()
+            );
+    }
+
+    public void RegisterMutteringBubble(NPCController npc, Camera cam, Vector3 worldOffset)
+    {
+        if (_bubbles.ContainsKey(npc)) return;
+        var go = Instantiate(_mutteringPrefab, this.transform);
+        go.transform.SetAsFirstSibling();
+        var ctrl = go.GetComponent<MutteRingBubbleController>();
+        ctrl.Initialize(npc.transform, cam, worldOffset);
+        _bubbles[npc] = ctrl;
+    }
+
+    public void ShowMuttering(NPCController npc, string message)
+    {
+        if (!_bubbles.ContainsKey(npc)) return;
+        _bubbles[npc].Show(message);
+    }
+
+    public void HideMuttering(NPCController npc)
+    {
+        if (!_bubbles.ContainsKey(npc)) return;
+        _bubbles[npc].Hide();
+    }
+
+    public void PauseGame()
+    {
+        // 1) 이전 값 백업
+        _prevFixedDelta = Time.fixedDeltaTime;
+        // 2) 타임스케일 0 으로 설정
+        Time.timeScale = 0f;
+        Time.fixedDeltaTime = 0f;
+    }
+
+    public void ResumeGame()
+    {
+        // 1) 타임스케일 복원
+        Time.timeScale = 1f;
+        // 2) FixedDelta 복원
+        Time.fixedDeltaTime = _prevFixedDelta;
     }
 }

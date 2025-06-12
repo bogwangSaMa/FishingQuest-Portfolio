@@ -1,4 +1,4 @@
-using System;
+/*using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
@@ -139,7 +139,7 @@ public class PreferredResponseSummary
     public List<string> negative_traits;
 }
 
-[Serializable]
+*//*[Serializable]
 public class AffinityResponseEntry
 {
     [JsonProperty("score")]
@@ -147,7 +147,7 @@ public class AffinityResponseEntry
 
     [JsonProperty("text")]
     public string text;
-}
+}*//*
 
 [Serializable]
 public class ItemOpinion
@@ -158,3 +158,4 @@ public class ItemOpinion
     [JsonProperty("opinion")]
     public List<string> opinion;
 }
+*/

@@ -4,14 +4,8 @@ using UnityEngine;
 public class GuildManager : MonoBehaviour
 {
     [Header("NPC 스폰 관련")]
-    [Tooltip("스폰할 NPC 프리팹 (NPC_Base.prefab)")]
-    public GameObject npcPrefab;
-
-    [Tooltip("스폰할 NPC 최소 개수")]
-    public int minNPCCount = 1;
-
-    [Tooltip("스폰할 NPC 최대 개수")]
-    public int maxNPCCount = 3;
+    [Tooltip("스폰할 NPC 프리팹 리스트 (각 NPC별로 하나씩)")]
+    public List<GameObject> npcPrefabs;
 
     [Header("스폰 위치 범위")]
     [Tooltip("NPC 스폰 시 고정되는 Y 좌표 (전부 동일)")]
@@ -29,43 +23,35 @@ public class GuildManager : MonoBehaviour
     /// <summary>
     /// 집 내부 진입 시 호출합니다.
     /// 이전에 스폰된 NPC가 있으면 모두 삭제하고,
-    /// 1~3개 사이로 랜덤 개수만큼 스폰합니다.
+    /// npcPrefabs에 있는 프리팹을 모두 스폰합니다.
     /// </summary>
     public void SpawnNPCs()
     {
         // (1) 이전에 스폰했던 NPC들 모두 정리
         foreach (var go in spawnedNPCs)
-        {
             if (go != null) Destroy(go);
-        }
         spawnedNPCs.Clear();
 
-        // (2) 스폰할 개수 결정 (최소 1, 최대 3)
-        int count = Random.Range(minNPCCount, maxNPCCount + 1);
-
-        for (int i = 0; i < count; i++)
+        // (2) npcPrefabs에 등록된 만큼 순회하며 스폰
+        foreach (var prefab in npcPrefabs)
         {
-            // (3) X 좌표는 spawnMinX ~ spawnMaxX 사이에서 랜덤
+            // X 좌표 랜덤 (필요 없으면 고정값으로 대체 가능)
             float randomX = Random.Range(spawnMinX, spawnMaxX);
-
-            // (4) 실제 월드 좌표로 변환
             Vector3 spawnPos = new Vector3(randomX, spawnY, 0f);
 
-            // (5) NPC 프리팹을 스폰
-            GameObject npc = Instantiate(npcPrefab, spawnPos, Quaternion.identity, this.transform);
+            // 프리팹 인스턴스화
+            var npc = Instantiate(prefab, spawnPos, Quaternion.identity, this.transform);
             spawnedNPCs.Add(npc);
         }
     }
 
     /// <summary>
-    /// 나중에 “집에서 나갈 때” 호출하여 내부 NPC들을 한꺼번에 정리할 수 있습니다.
+    /// 집에서 나갈 때 호출하여 내부 NPC들을 한꺼번에 정리합니다.
     /// </summary>
     public void ClearNPCs()
     {
         foreach (var go in spawnedNPCs)
-        {
             if (go != null) Destroy(go);
-        }
         spawnedNPCs.Clear();
     }
 }

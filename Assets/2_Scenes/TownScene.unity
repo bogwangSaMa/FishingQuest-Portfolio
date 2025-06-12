@@ -8632,6 +8632,7 @@ MonoBehaviour:
   affinityText: {fileID: 445447802}
   levelInfoText: {fileID: 717705389}
   responseSigma: 3
+  _mutteringPrefab: {fileID: 334463450508941417, guid: cefe8e09bb304d944b456c39aa3759fa, type: 3}
 --- !u!114 &213509404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49294,9 +49295,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f92ef024576770f45a0707969bde4b4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  npcPrefab: {fileID: 5854827898323613914, guid: c4a39af1ea1c26943b8807060e4b094c, type: 3}
-  minNPCCount: 1
-  maxNPCCount: 1
+  npcPrefabs:
+  - {fileID: 5854827898323613914, guid: c4a39af1ea1c26943b8807060e4b094c, type: 3}
+  - {fileID: 5854827898323613914, guid: 8770abc779eedae4db3002ce6a65cbd9, type: 3}
   spawnY: -4
   spawnMinX: -10
   spawnMaxX: 10

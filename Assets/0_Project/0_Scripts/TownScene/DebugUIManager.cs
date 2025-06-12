@@ -4,7 +4,7 @@ using UnityEngine.UI;
 /// <summary>
 /// 디버그 전용 UI와 로직.
 /// 테스트 중에만 DebugPanel을 켜두면,
-/// NPC 대사 리셋, 응답 리롤, 호감도 조절 기능을 제공합니다.
+/// NPC 대사 재생성, 응답 리롤 기능을 제공합니다.
 /// </summary>
 public class DebugUIManager : MonoBehaviour
 {
@@ -30,15 +30,30 @@ public class DebugUIManager : MonoBehaviour
 
     void Start()
     {
-        // 버튼 리스너 등록 (activeNPC 셋팅 후에만 동작)
-        resetDialogueButton.onClick.AddListener(() => activeNPC?.ResetDialogue());
-        rerollButton.onClick.AddListener(() => InternalUIManager.Instance.ShowPlayerChoices());
-        plus10.onClick.AddListener(() => activeNPC?.AdjustAffinity(+10));
-        plus100.onClick.AddListener(() => activeNPC?.AdjustAffinity(+100));
-        plus1000.onClick.AddListener(() => activeNPC?.AdjustAffinity(+1000));
-        minus10.onClick.AddListener(() => activeNPC?.AdjustAffinity(-10));
-        minus100.onClick.AddListener(() => activeNPC?.AdjustAffinity(-100));
-        minus1000.onClick.AddListener(() => activeNPC?.AdjustAffinity(-1000));
+        // 대사 재생성
+        resetDialogueButton.onClick.AddListener(() => {
+            if (activeNPC == null) return;
+            // 대사 풀 새로 생성
+            activeNPC.GenerateDialogue();
+            // UI 다시 열기
+            InternalUIManager.Instance.StartDialogue(activeNPC);
+            // 첫 줄부터 보여주기
+            InternalUIManager.Instance.ShowText(activeNPC.GetCurrentLine());
+        });
+
+        // 플레이어 선택지 리롤
+        rerollButton.onClick.AddListener(() => {
+            if (activeNPC == null) return;
+            InternalUIManager.Instance.ShowPlayerChoices();
+        });
+
+        // Affinity 조절 기능 제거
+        plus10.onClick.AddListener(() => Adjust(10));
+        plus100.onClick.AddListener(() => Adjust(100));
+        plus1000.onClick.AddListener(() => Adjust(1000));
+        minus10.onClick.AddListener(() => Adjust(-10));
+        minus100.onClick.AddListener(() => Adjust(-100));
+        minus1000.onClick.AddListener(() => Adjust(-1000));
     }
 
     /// <summary>
@@ -58,4 +73,12 @@ public class DebugUIManager : MonoBehaviour
         panel.SetActive(false);
         activeNPC = null;
     }
+
+    void Adjust(int delta)
+    {
+        if (activeNPC == null) return;
+        activeNPC.AdjustAffinity(delta);
+    }
+
+
 }

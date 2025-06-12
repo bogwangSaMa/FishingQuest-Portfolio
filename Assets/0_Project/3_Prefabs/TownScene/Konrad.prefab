@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 357134158326934406}
   - component: {fileID: 7490407757570506780}
   m_Layer: 7
-  m_Name: SteamMan
+  m_Name: Konrad
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_Sprite: {fileID: 8988942790070139723, guid: 22c7046f2a72b184a8cbf11476726a1c, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5707547, g: 0.8409169, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -167,8 +167,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08c91d38ef258eb4c8504e57f4d825c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  npcID: marius_001
+  npcID: konrad_001
   affinitySigma: 1.4
+  muteOffTime: 5
+  muteOnTime: 2
+  bubbleOffset: {x: 0, y: 2, z: 0}
+  interactionRange: 4
+  interactionAngle: 45
 --- !u!70 &7490407757570506780
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
