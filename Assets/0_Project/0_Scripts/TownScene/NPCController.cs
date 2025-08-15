@@ -108,7 +108,11 @@ public class NPCController : MonoBehaviour
     }
     void OnDestroy()
     {
-        // 언레지스트리
+        // 1) 말풍선 먼저 정리
+        if (_uiMgr != null)
+            _uiMgr.UnregisterMutteringBubble(this);
+
+        // 2) 전역 리스트에서 제거
         AllNPCs.Remove(this);
     }
 

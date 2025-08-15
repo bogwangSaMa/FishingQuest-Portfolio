@@ -324,4 +324,18 @@ public class InternalUIManager : MonoBehaviour
         // 2) FixedDelta 복원
         Time.fixedDeltaTime = _prevFixedDelta;
     }
+
+    /// <summary>
+    /// NPC가 사라질 때 호출해서 버블을 제거합니다.
+    /// </summary>
+    public void UnregisterMutteringBubble(NPCController npc)
+    {
+        if (_bubbles.TryGetValue(npc, out var bubbleCtrl))
+        {
+            // 말풍선 GameObject 파괴
+            Destroy(bubbleCtrl.gameObject);
+            // 딕셔너리에서 제거
+            _bubbles.Remove(npc);
+        }
+    }
 }

@@ -3,9 +3,9 @@ using UnityEngine;
 public enum ItemCategory
 {
     Equipment,        // 장비
-    Rune,             // 룬 (추후 스킬석 등)
-    Consumable,       // 소비템(포션, 음식 등)
-    Others            // 그 외(제작재료 등)
+    Rune,             // 룬
+    Consumable,       // 소비템
+    Others            // 그 외(제작재료)
 }
 [CreateAssetMenu(menuName = "FishingQuest/Item/Base")]
 public class ItemSO : ScriptableObject

@@ -10209,7 +10209,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 123456
+  m_text: 999999
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a7cbd3dd7c867ac44a118bbc75c12912, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 4c3dad2fb06783d4fb2df482e5383943, type: 2}
@@ -11163,7 +11163,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 123456
+  m_text: 999999
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a7cbd3dd7c867ac44a118bbc75c12912, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 4c3dad2fb06783d4fb2df482e5383943, type: 2}
